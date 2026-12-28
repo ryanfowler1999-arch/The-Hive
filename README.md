@@ -34,3 +34,12 @@ unlimited practice (signed cookie, no accounts). Unconfigured Stripe env
 shows "coming soon" and the game works fully. Setup: `docs-premium-stripe.md`.
 Env vars: `HIVE_GAME_SECRET` (required), `STRIPE_SECRET_KEY`,
 `STRIPE_PRICE_ID` (optional).
+
+## Ads (Google AdSense, code-ready)
+
+House-promo slots (post-Q4 interstitial + results banner, never during a
+timed question, hidden for premium) render AdSense units when
+`NEXT_PUBLIC_ADSENSE_CLIENT_ID`, `NEXT_PUBLIC_ADSENSE_SLOT_RESULTS`, and
+`NEXT_PUBLIC_ADSENSE_SLOT_INTERSTITIAL` are set; unconfigured slots keep
+the house promo and `/ads.txt` 404s with an explanation. Setup:
+`docs-adsense.md`.

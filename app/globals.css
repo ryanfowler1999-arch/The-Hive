@@ -666,3 +666,14 @@ footer a { color: inherit; }
   .bee-buddy, .verdict, .descending-text { animation: none !important; }
   .world-rays, .world-vignette { transition: none; }
 }
+
+/* ===== Hive ads (Build D: AdSense units) =====
+   House-promo fallback reuses .house-ad above unchanged. AdSense units
+   reserve height so the results/interstitial layout doesn't jump when
+   the ad fills, and collapse entirely when Google reports no fill
+   (data-ad-status="unfilled": no ad available, blocked, or pre-approval)
+   instead of leaving an empty labeled box. */
+.adsense-ad { min-height: 7rem; display: grid; align-items: center; }
+.adsense-ad .adsbygoogle { width: 100%; }
+.adsense-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
+/* ===== end Hive ads (Build D) ===== */

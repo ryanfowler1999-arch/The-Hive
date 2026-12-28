@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { ArrowRight, Check, Crown, Hexagon, Share2 } from "lucide-react";
 import { HiveWorld, QueenBee, QueenBelowHint } from "./hive-world";
+import { AdSlot } from "./ads"; // Hive ads (Build D) — see app/ads.tsx
 
 type Result = {
   prompt: string;
@@ -39,14 +40,18 @@ function verdict(tier: number) {
   return verdicts[tier] ?? verdicts[3];
 }
 
+// ===== Hive ads (Build D: AdSense) — integration note =====================
+// HouseAd keeps its name/signature so the call sites below are untouched:
+// interstitial = post-Q4 review only, dismissible via adDismissed; results
+// = results screen only; both already gated on !board.premium, so premium
+// never mounts an ad (or the AdSense script) and no ad ever shows during a
+// timed question. AdSlot renders a Google AdSense unit when configured via
+// NEXT_PUBLIC_ADSENSE_* env vars, else the original house promo. All ad
+// logic lives in app/ads.tsx + app/ads-config.ts; setup in docs-adsense.md.
 function HouseAd({ slot }: { slot: "results" | "interstitial" }) {
-  return (
-    <aside className={`house-ad ${slot}`} aria-label="Advertisement">
-      <span className="ad-label">Ad</span>
-      <p><strong>🐝 Go Premium — $5 once.</strong> Remove ads, unlock the archive and unlimited practice.</p>
-    </aside>
-  );
+  return <AdSlot slot={slot} />;
 }
+// ===== end Hive ads (Build D) ==============================================
 
 function spellingSuggestion(guess: string) {
   // Shared vocabulary, independent of the current question or its scoring.
