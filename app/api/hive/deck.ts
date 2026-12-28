@@ -1,6 +1,6 @@
 type Prompt = [string, string, string, string, ...string[]];
 
-// Keep board order stable so the UTC day always selects the same board.
+// Keep board order stable so the Central day always selects the same board.
 export const boards: Prompt[][] = [
   [
     ["Name a fruit with a large pit.","Peach","Plum","Cherry","Apricot","Nectarine"],

@@ -1911,5 +1911,2045 @@ export const publishedBoards = [
         }
       ]
     }
-  ]
+  ],
+[
+  {
+    "prompt": "Name an item of clothing that you would not lend to someone.",
+    "responses": [
+      {
+        "label": "underwear",
+        "count": 84,
+        "aliases": [
+          "bikini",
+          "boxer",
+          "boxers",
+          "bra",
+          "bras",
+          "brassiere",
+          "breeches",
+          "briefs",
+          "lingerie",
+          "panties",
+          "pants",
+          "panty",
+          "pantyhose",
+          "support",
+          "underpant",
+          "underpants"
+        ]
+      },
+      {
+        "label": "shirt",
+        "count": 5,
+        "aliases": [
+          "sweater"
+        ]
+      },
+      {
+        "label": "sock",
+        "count": 5,
+        "aliases": [
+          "socks"
+        ]
+      },
+      {
+        "label": "tie",
+        "count": 3,
+        "aliases": [
+          "sunglasses",
+          "watch"
+        ]
+      }
+    ]
+  },
+  {
+    "prompt": "Instead of going to college, name something a person might do after high school.",
+    "responses": [
+      {
+        "label": "work",
+        "count": 68,
+        "aliases": [
+          "get a job",
+          "job",
+          "jobs",
+          "labor",
+          "start to work",
+          "start working",
+          "take a job",
+          "to the job",
+          "to work",
+          "woked",
+          "work at a fast food restaurant",
+          "working"
+        ]
+      },
+      {
+        "label": "sport",
+        "count": 10,
+        "aliases": [
+          "drink alcohol",
+          "enjoy",
+          "go to the movies",
+          "play",
+          "play soccer",
+          "sports"
+        ]
+      },
+      {
+        "label": "courses",
+        "count": 5,
+        "aliases": [
+          "course",
+          "online course",
+          "summer course"
+        ]
+      },
+      {
+        "label": "sleep",
+        "count": 3,
+        "aliases": []
+      },
+      {
+        "label": "travel",
+        "count": 3,
+        "aliases": []
+      },
+      {
+        "label": "study",
+        "count": 2,
+        "aliases": []
+      },
+      {
+        "label": "military",
+        "count": 2,
+        "aliases": [
+          "serve your country"
+        ]
+      },
+      {
+        "label": "start a business",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name somewhere that has a pole.",
+    "responses": [
+      {
+        "label": "street",
+        "count": 56,
+        "aliases": [
+          "avenue",
+          "avenues",
+          "corner",
+          "corner of avenue",
+          "electric fences",
+          "highway",
+          "new york",
+          "new york city",
+          "parking lot",
+          "sidewalk",
+          "square",
+          "streets",
+          "the street",
+          "the streets",
+          "traffic light"
+        ]
+      },
+      {
+        "label": "strip club",
+        "count": 12,
+        "aliases": [
+          "bar",
+          "disco",
+          "movie theater",
+          "night club",
+          "nightclub",
+          "striptease",
+          "striptease club"
+        ]
+      },
+      {
+        "label": "north pole",
+        "count": 7,
+        "aliases": [
+          "the north pole"
+        ]
+      },
+      {
+        "label": "wall",
+        "count": 4,
+        "aliases": [
+          "courtyard",
+          "my wall"
+        ]
+      },
+      {
+        "label": "flag",
+        "count": 3,
+        "aliases": [
+          "flag pole"
+        ]
+      },
+      {
+        "label": "park",
+        "count": 3,
+        "aliases": [
+          "the park"
+        ]
+      },
+      {
+        "label": "stadium",
+        "count": 3,
+        "aliases": [
+          "golf course",
+          "soccer field"
+        ]
+      },
+      {
+        "label": "fire station",
+        "count": 2,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name a reason why a child may not want to be friends with another child.",
+    "responses": [
+      {
+        "label": "bullying",
+        "count": 42,
+        "aliases": [
+          "abuse",
+          "bad boy",
+          "bad character",
+          "because fight",
+          "because he is a bad person",
+          "because it treats evil",
+          "because they fought",
+          "buying",
+          "did something bad to him",
+          "does not lend toys",
+          "fear",
+          "he fights a lot with him",
+          "hit",
+          "racism",
+          "rejection",
+          "rude",
+          "rudeness",
+          "scared",
+          "selfish",
+          "selfishness",
+          "tease the child",
+          "the other boy hits him",
+          "the other kid is very rude",
+          "they're a bully",
+          "they're selfish",
+          "unfriendly",
+          "won't share toys"
+        ]
+      },
+      {
+        "label": "age",
+        "count": 13,
+        "aliases": [
+          "age difference",
+          "because he is ugly",
+          "by ugly",
+          "color",
+          "dirty",
+          "for being black",
+          "not common hobbies",
+          "race",
+          "skin color",
+          "smells bad",
+          "why is not neat"
+        ]
+      },
+      {
+        "label": "hate",
+        "count": 8,
+        "aliases": [
+          "discomfort",
+          "dislikes",
+          "does not like",
+          "he doesn't like him",
+          "he don't like him",
+          "they don't like each other"
+        ]
+      },
+      {
+        "label": "shyness",
+        "count": 8,
+        "aliases": [
+          "shame",
+          "shy"
+        ]
+      },
+      {
+        "label": "fight",
+        "count": 7,
+        "aliases": [
+          "fights"
+        ]
+      },
+      {
+        "label": "envy",
+        "count": 4,
+        "aliases": []
+      },
+      {
+        "label": "social status",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "the sex of the children",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "he doesn't want to play with him",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name something that would cause you to stop speaking to your best friend.",
+    "responses": [
+      {
+        "label": "treason",
+        "count": 43,
+        "aliases": [
+          "betrayal",
+          "betrayed",
+          "change of attitude",
+          "cheating",
+          "cheating with your spouse",
+          "dishonesty",
+          "fool me",
+          "infidelity",
+          "infidelity with my girlfriend",
+          "jealousy",
+          "let me fail as friends",
+          "liar",
+          "lie",
+          "lie to him",
+          "lie to me",
+          "lies",
+          "lying",
+          "not telling the truth",
+          "speak badly about me",
+          "traitor",
+          "treachery",
+          "trust"
+        ]
+      },
+      {
+        "label": "fight",
+        "count": 20,
+        "aliases": [
+          "a discussion",
+          "a fight",
+          "a goal",
+          "a party",
+          "conflict",
+          "critica",
+          "fights",
+          "frighten",
+          "problem",
+          "problems",
+          "rencor",
+          "the insults",
+          "violence"
+        ]
+      },
+      {
+        "label": "envy",
+        "count": 11,
+        "aliases": [
+          "confidence",
+          "fag",
+          "homophobia",
+          "hypocrisy",
+          "ignoring",
+          "nigga",
+          "shit face",
+          "talk",
+          "to get a fag"
+        ]
+      },
+      {
+        "label": "gossip",
+        "count": 8,
+        "aliases": [
+          "couples",
+          "ex",
+          "ex girlfriend",
+          "girlfriend",
+          "girls",
+          "the brides"
+        ]
+      },
+      {
+        "label": "debt",
+        "count": 4,
+        "aliases": [
+          "money"
+        ]
+      },
+      {
+        "label": "job",
+        "count": 4,
+        "aliases": [
+          "an emergency",
+          "remoteness",
+          "shooter"
+        ]
+      },
+      {
+        "label": "belch",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name something that you might break on purpose.",
+    "responses": [
+      {
+        "label": "glass",
+        "count": 40,
+        "aliases": [
+          "a cup",
+          "a dish",
+          "a glass",
+          "a plate",
+          "bottle",
+          "crockery",
+          "cup",
+          "emergency glass",
+          "glass plate",
+          "plate",
+          "wooden chopsticks"
+        ]
+      },
+      {
+        "label": "paper",
+        "count": 8,
+        "aliases": [
+          "a letter",
+          "envelope",
+          "paper sheet"
+        ]
+      },
+      {
+        "label": "eggs",
+        "count": 6,
+        "aliases": []
+      },
+      {
+        "label": "pencil",
+        "count": 6,
+        "aliases": []
+      },
+      {
+        "label": "vase",
+        "count": 6,
+        "aliases": [
+          "flower vase",
+          "jars"
+        ]
+      },
+      {
+        "label": "cookie",
+        "count": 5,
+        "aliases": [
+          "spaghetti"
+        ]
+      },
+      {
+        "label": "mirror",
+        "count": 4,
+        "aliases": [
+          "a mirror"
+        ]
+      },
+      {
+        "label": "phone",
+        "count": 4,
+        "aliases": [
+          "cell phone"
+        ]
+      },
+      {
+        "label": "balloon",
+        "count": 3,
+        "aliases": [
+          "a balloon"
+        ]
+      },
+      {
+        "label": "ice",
+        "count": 3,
+        "aliases": []
+      },
+      {
+        "label": "a box",
+        "count": 2,
+        "aliases": [
+          "a packing"
+        ]
+      },
+      {
+        "label": "seal on a bottle",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "chair",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "guitar",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "heart",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "a dislocated finger",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "an old lamp",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "window",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name something that keeps children safe.",
+    "responses": [
+      {
+        "label": "seat belt",
+        "count": 40,
+        "aliases": [
+          "belt",
+          "car children chair",
+          "car seat",
+          "helmet",
+          "safety belt",
+          "seat belts",
+          "seatbelt"
+        ]
+      },
+      {
+        "label": "parents",
+        "count": 14,
+        "aliases": [
+          "baby sitter",
+          "kindergarten",
+          "parental supervision",
+          "people",
+          "supervision",
+          "the mom"
+        ]
+      },
+      {
+        "label": "911",
+        "count": 10,
+        "aliases": [
+          "police"
+        ]
+      },
+      {
+        "label": "cot",
+        "count": 8,
+        "aliases": [
+          "baby bed",
+          "cradle",
+          "crib",
+          "pillow",
+          "teddy",
+          "toys"
+        ]
+      },
+      {
+        "label": "locks",
+        "count": 7,
+        "aliases": [
+          "corral",
+          "doors",
+          "fence",
+          "railing",
+          "railings"
+        ]
+      },
+      {
+        "label": "watch",
+        "count": 7,
+        "aliases": [
+          "rules",
+          "save life",
+          "sleep",
+          "stranger danger",
+          "vegetables",
+          "watch out"
+        ]
+      },
+      {
+        "label": "diapers",
+        "count": 5,
+        "aliases": [
+          "baby bottles",
+          "clothes",
+          "coats"
+        ]
+      },
+      {
+        "label": "vaccines",
+        "count": 4,
+        "aliases": [
+          "doctor",
+          "medicine"
+        ]
+      },
+      {
+        "label": "cameras",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "walker",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  }
+],
+[
+  {
+    "prompt": "Besides birds, name a pet people keep in a cage.",
+    "responses": [
+      {
+        "label": "hamster",
+        "count": 40,
+        "aliases": [
+          "hamsters",
+          "hanters",
+          "hámster"
+        ]
+      },
+      {
+        "label": "monkey",
+        "count": 14,
+        "aliases": [
+          "monkeys"
+        ]
+      },
+      {
+        "label": "rabbit",
+        "count": 11,
+        "aliases": [
+          "bunnies",
+          "rabbits"
+        ]
+      },
+      {
+        "label": "snake",
+        "count": 10,
+        "aliases": [
+          "lizard",
+          "lizards",
+          "lizars",
+          "serpent",
+          "snakes",
+          "snakes.",
+          "turtle"
+        ]
+      },
+      {
+        "label": "parrot",
+        "count": 7,
+        "aliases": [
+          "parrots",
+          "turkeys"
+        ]
+      },
+      {
+        "label": "mouse",
+        "count": 5,
+        "aliases": []
+      },
+      {
+        "label": "lion",
+        "count": 4,
+        "aliases": [
+          "lions",
+          "lyon",
+          "tiger"
+        ]
+      },
+      {
+        "label": "dog",
+        "count": 4,
+        "aliases": [
+          "a puppie",
+          "dogs"
+        ]
+      },
+      {
+        "label": "rat",
+        "count": 2,
+        "aliases": [
+          "rodent"
+        ]
+      },
+      {
+        "label": "chicken",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name something that an athlete would not keep in her refrigerator.",
+    "responses": [
+      {
+        "label": "pizza",
+        "count": 36,
+        "aliases": [
+          "a hamburger",
+          "bread",
+          "burger",
+          "burgers",
+          "cake",
+          "candies",
+          "cheeseburger",
+          "chicken nuggets",
+          "chocolate",
+          "fats",
+          "fries",
+          "hamburger",
+          "ice cream",
+          "junk food",
+          "mayonnaise",
+          "oil",
+          "pie",
+          "pork",
+          "pork belly",
+          "sweetmeats"
+        ]
+      },
+      {
+        "label": "shoes",
+        "count": 24,
+        "aliases": [
+          "clothes",
+          "footwear",
+          "gloves",
+          "shirts",
+          "shoe",
+          "sneaker",
+          "socks",
+          "sports bra",
+          "underwear",
+          "uniform"
+        ]
+      },
+      {
+        "label": "soda",
+        "count": 24,
+        "aliases": [
+          "alcohol",
+          "alcoholic beverages",
+          "beer",
+          "cocacola",
+          "coffee",
+          "coke",
+          "liqueur",
+          "soda pop"
+        ]
+      },
+      {
+        "label": "bat",
+        "count": 7,
+        "aliases": [
+          "ball",
+          "handbag",
+          "medal",
+          "medals",
+          "tennis",
+          "trophies"
+        ]
+      }
+    ]
+  },
+  {
+    "prompt": "Name a sign that two people are friends.",
+    "responses": [
+      {
+        "label": "hug",
+        "count": 35,
+        "aliases": [
+          "affected",
+          "fellowship",
+          "giving kisses on the cheek",
+          "hug and laughs",
+          "hugs",
+          "kiss",
+          "love",
+          "physical contact",
+          "regards",
+          "smile",
+          "smiles",
+          "the way to treat",
+          "they hug",
+          "they smile",
+          "treatment"
+        ]
+      },
+      {
+        "label": "trust",
+        "count": 19,
+        "aliases": [
+          "confiance",
+          "confidence",
+          "loyalty",
+          "they know each other secrets"
+        ]
+      },
+      {
+        "label": "they are always together",
+        "count": 12,
+        "aliases": [
+          "always seen together",
+          "go out often",
+          "hang out",
+          "hang out together",
+          "spending time together",
+          "they go together",
+          "they spend a lot of time together",
+          "time spent together",
+          "walk together"
+        ]
+      },
+      {
+        "label": "talk",
+        "count": 12,
+        "aliases": [
+          "secrets are shared",
+          "talk too much",
+          "the way to talk",
+          "they say hi to each other",
+          "they talk a long time",
+          "they talk a lot",
+          "they talk everyday",
+          "they talk frequently",
+          "they're talk even when they're on bathroom"
+        ]
+      },
+      {
+        "label": "laughs",
+        "count": 4,
+        "aliases": [
+          "jokes",
+          "they tell jokes each other"
+        ]
+      },
+      {
+        "label": "calls",
+        "count": 3,
+        "aliases": [
+          "communication"
+        ]
+      },
+      {
+        "label": "greeting",
+        "count": 3,
+        "aliases": [
+          "handshakes"
+        ]
+      },
+      {
+        "label": "support",
+        "count": 2,
+        "aliases": [
+          "they support each other"
+        ]
+      },
+      {
+        "label": "when they treat well",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name a piece of equipment that you are likely to find at your office and not at home?",
+    "responses": [
+      {
+        "label": "printer",
+        "count": 37,
+        "aliases": [
+          "copier",
+          "copiers",
+          "fax",
+          "fax machine",
+          "multifunction printer",
+          "photocopier"
+        ]
+      },
+      {
+        "label": "desk",
+        "count": 15,
+        "aliases": [
+          "desks",
+          "file cabinet",
+          "office cabinets",
+          "safe"
+        ]
+      },
+      {
+        "label": "computer",
+        "count": 13,
+        "aliases": [
+          "internet switch",
+          "laptop",
+          "my computer",
+          "pc",
+          "server"
+        ]
+      },
+      {
+        "label": "stapler",
+        "count": 11,
+        "aliases": [
+          "clip",
+          "clips",
+          "electric stapler",
+          "staples"
+        ]
+      },
+      {
+        "label": "pencil",
+        "count": 10,
+        "aliases": [
+          "archive",
+          "calculator",
+          "files",
+          "notebooks",
+          "pen"
+        ]
+      },
+      {
+        "label": "microwave",
+        "count": 5,
+        "aliases": [
+          "automatic drip coffee makers",
+          "business telephone system",
+          "paper shredder",
+          "vending machine"
+        ]
+      },
+      {
+        "label": "typewriter",
+        "count": 4,
+        "aliases": []
+      },
+      {
+        "label": "chess",
+        "count": 2,
+        "aliases": [
+          "soccer"
+        ]
+      },
+      {
+        "label": "security system",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name something in your life that could cause you to lose weight.",
+    "responses": [
+      {
+        "label": "exercise",
+        "count": 35,
+        "aliases": [
+          "basketball",
+          "gym",
+          "physical exercise",
+          "ride the bicycle",
+          "run",
+          "sport",
+          "sports.",
+          "to run",
+          "training",
+          "treadmill",
+          "walk"
+        ]
+      },
+      {
+        "label": "diet",
+        "count": 30,
+        "aliases": [
+          "food",
+          "have no time to lunch",
+          "hungry",
+          "lemons",
+          "lettuce",
+          "not to eat",
+          "stop eating",
+          "stop eating sugar",
+          "vegetables"
+        ]
+      },
+      {
+        "label": "depression",
+        "count": 12,
+        "aliases": [
+          "death of relative",
+          "disappointments",
+          "losing someone close",
+          "sadness"
+        ]
+      },
+      {
+        "label": "illness",
+        "count": 6,
+        "aliases": [
+          "disease",
+          "tenia"
+        ]
+      },
+      {
+        "label": "drugs",
+        "count": 4,
+        "aliases": [
+          "amino acids",
+          "fiber",
+          "herbalife"
+        ]
+      },
+      {
+        "label": "stress",
+        "count": 4,
+        "aliases": []
+      },
+      {
+        "label": "sex",
+        "count": 3,
+        "aliases": [
+          "relationship"
+        ]
+      },
+      {
+        "label": "health",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name a cause you are likely to donate to.",
+    "responses": [
+      {
+        "label": "cancer",
+        "count": 34,
+        "aliases": [
+          "breast cancer",
+          "cancer cure",
+          "cancer research",
+          "fight against cancer",
+          "kids with cancer",
+          "people with cancer",
+          "person with cancer"
+        ]
+      },
+      {
+        "label": "children",
+        "count": 16,
+        "aliases": [
+          "children poverty",
+          "children with autism",
+          "children with cancer",
+          "homeless children",
+          "hungry kids",
+          "kids from the street",
+          "kids in africa",
+          "orphans",
+          "poor kids",
+          "teleton"
+        ]
+      },
+      {
+        "label": "poverty",
+        "count": 10,
+        "aliases": [
+          "food",
+          "help people",
+          "homeless",
+          "hungry",
+          "malnutrition",
+          "people affected by war",
+          "refugees",
+          "solidarity"
+        ]
+      },
+      {
+        "label": "blood",
+        "count": 7,
+        "aliases": [
+          "american red cross",
+          "red cross"
+        ]
+      },
+      {
+        "label": "charity",
+        "count": 7,
+        "aliases": []
+      },
+      {
+        "label": "dead",
+        "count": 6,
+        "aliases": [
+          "aids",
+          "aids victims",
+          "death"
+        ]
+      },
+      {
+        "label": "family emergency",
+        "count": 4,
+        "aliases": [
+          "elders",
+          "family"
+        ]
+      },
+      {
+        "label": "greenpeace",
+        "count": 4,
+        "aliases": [
+          "charity in natural disasters",
+          "climate warming",
+          "earthquake"
+        ]
+      },
+      {
+        "label": "dog's rescue",
+        "count": 3,
+        "aliases": [
+          "animal protection",
+          "protect animals"
+        ]
+      },
+      {
+        "label": "god",
+        "count": 2,
+        "aliases": [
+          "gospel"
+        ]
+      }
+    ]
+  },
+  {
+    "prompt": "Name something that would make someone change their return flight.",
+    "responses": [
+      {
+        "label": "emergency",
+        "count": 33,
+        "aliases": [
+          "a love",
+          "a message from someone important",
+          "a person",
+          "an emergency",
+          "birth of a son",
+          "death of a family member",
+          "family",
+          "family death",
+          "family disease",
+          "family emergency",
+          "family problem",
+          "felt in love",
+          "girlfriend",
+          "he lost a family member",
+          "his poor little angel stays",
+          "loss of a relative",
+          "love",
+          "miss someone",
+          "the death of a relative",
+          "unexpected",
+          "urgency"
+        ]
+      },
+      {
+        "label": "weather",
+        "count": 29,
+        "aliases": [
+          "bad weather",
+          "blizzard",
+          "calamity",
+          "harsh weather",
+          "hurricanes",
+          "snow storm",
+          "storm"
+        ]
+      },
+      {
+        "label": "disease",
+        "count": 7,
+        "aliases": [
+          "cold",
+          "get sick",
+          "sickness"
+        ]
+      },
+      {
+        "label": "forget something",
+        "count": 6,
+        "aliases": [
+          "forget the passport",
+          "forget your phone",
+          "time"
+        ]
+      },
+      {
+        "label": "lag",
+        "count": 6,
+        "aliases": [
+          "bad service",
+          "delay",
+          "repentance",
+          "the hour of arrival"
+        ]
+      },
+      {
+        "label": "work",
+        "count": 6,
+        "aliases": [
+          "found job",
+          "have to do another thing",
+          "impromptu work meeting"
+        ]
+      },
+      {
+        "label": "lost money",
+        "count": 3,
+        "aliases": [
+          "cheaper seats",
+          "lack of money"
+        ]
+      },
+      {
+        "label": "bad news",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  }
+],
+[
+  {
+    "prompt": "Name something that is hard to guess about a person you are just meeting.",
+    "responses": [
+      {
+        "label": "age",
+        "count": 35,
+        "aliases": [
+          "birth place",
+          "birthday",
+          "birthday date",
+          "sign",
+          "their age",
+          "year old",
+          "zodiac sign"
+        ]
+      },
+      {
+        "label": "favorite color",
+        "count": 28,
+        "aliases": [
+          "bad habits",
+          "color",
+          "dreams",
+          "favorite food",
+          "favorite movie",
+          "favorite song",
+          "food taste",
+          "his favorite color",
+          "honesty",
+          "if you like someone",
+          "music taste",
+          "personality",
+          "pleasures",
+          "self esteem",
+          "the feelings",
+          "their thoughts",
+          "thought",
+          "thoughts",
+          "trust",
+          "who they like",
+          "will have good feelings",
+          "your interests"
+        ]
+      },
+      {
+        "label": "name",
+        "count": 12,
+        "aliases": [
+          "last name"
+        ]
+      },
+      {
+        "label": "job",
+        "count": 11,
+        "aliases": [
+          "education",
+          "his religion",
+          "his virginity",
+          "past",
+          "religion",
+          "salary",
+          "their house",
+          "traumas"
+        ]
+      },
+      {
+        "label": "dad's name",
+        "count": 6,
+        "aliases": [
+          "mother's name",
+          "parents name",
+          "partner",
+          "who are your parents"
+        ]
+      },
+      {
+        "label": "weight",
+        "count": 5,
+        "aliases": [
+          "allergies",
+          "height",
+          "iq"
+        ]
+      },
+      {
+        "label": "underwear",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name a place where you might have a long conversation with someone who works there.",
+    "responses": [
+      {
+        "label": "bar",
+        "count": 31,
+        "aliases": [
+          "a bar",
+          "cafe",
+          "cafes",
+          "cafeteria",
+          "coffee",
+          "coffee shop",
+          "dining room",
+          "in a bar",
+          "in the disco",
+          "kfc",
+          "mcdonald",
+          "mcdonalds",
+          "nightclub",
+          "pub",
+          "restaurant"
+        ]
+      },
+      {
+        "label": "hospital",
+        "count": 14,
+        "aliases": [
+          "counselor",
+          "doctor office",
+          "psychiatric hospital",
+          "psychologist",
+          "therapist"
+        ]
+      },
+      {
+        "label": "bank",
+        "count": 12,
+        "aliases": [
+          "a bank",
+          "the bank"
+        ]
+      },
+      {
+        "label": "park",
+        "count": 10,
+        "aliases": [
+          "amusement park",
+          "beach",
+          "forest",
+          "garden",
+          "square"
+        ]
+      },
+      {
+        "label": "office",
+        "count": 9,
+        "aliases": [
+          "google",
+          "human resources",
+          "insurance companies",
+          "nasa",
+          "the office"
+        ]
+      },
+      {
+        "label": "mall",
+        "count": 7,
+        "aliases": [
+          "center mall",
+          "cloth store",
+          "clothing store",
+          "store",
+          "supermarket",
+          "walmart"
+        ]
+      },
+      {
+        "label": "cine",
+        "count": 3,
+        "aliases": [
+          "movie theater",
+          "theater"
+        ]
+      },
+      {
+        "label": "barbershop",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "car dealership",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "church",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "fire station",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "government agencies",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "library",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "a mechanical workshop",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "rest room",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name something parents tell their kids not to do.",
+    "responses": [
+      {
+        "label": "antics",
+        "count": 31,
+        "aliases": [
+          "behave badly",
+          "break the rules",
+          "cry",
+          "disrespect",
+          "do so loudly",
+          "jump",
+          "jump on the bed",
+          "jump on the beds",
+          "loud",
+          "loudly",
+          "misbehave",
+          "play",
+          "play on the floor",
+          "run with scissors",
+          "scream",
+          "take something",
+          "take the parent's car",
+          "talk",
+          "touch",
+          "touch something",
+          "waste food",
+          "write on the walls"
+        ]
+      },
+      {
+        "label": "smoke",
+        "count": 11,
+        "aliases": [
+          "consume drugs",
+          "drink alcohol",
+          "get high"
+        ]
+      },
+      {
+        "label": "fight",
+        "count": 11,
+        "aliases": []
+      },
+      {
+        "label": "steal",
+        "count": 9,
+        "aliases": [
+          "kill",
+          "rob"
+        ]
+      },
+      {
+        "label": "run",
+        "count": 9,
+        "aliases": [
+          "run in circles"
+        ]
+      },
+      {
+        "label": "lie",
+        "count": 8,
+        "aliases": []
+      },
+      {
+        "label": "tell bad words",
+        "count": 4,
+        "aliases": [
+          "bad words",
+          "say bad words"
+        ]
+      },
+      {
+        "label": "talk to strangers",
+        "count": 4,
+        "aliases": []
+      },
+      {
+        "label": "go to the street",
+        "count": 3,
+        "aliases": [
+          "cross the street alone",
+          "go outside alone"
+        ]
+      },
+      {
+        "label": "have sex",
+        "count": 2,
+        "aliases": [
+          "see pornography"
+        ]
+      },
+      {
+        "label": "have a boyfriend",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "be gay",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "sleep so much",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name something that people often remember for a long time, even when they get old.",
+    "responses": [
+      {
+        "label": "first love",
+        "count": 30,
+        "aliases": [
+          "a kiss",
+          "first kiss",
+          "first time",
+          "first time something happened",
+          "lose virginity",
+          "love",
+          "love of his life",
+          "one love",
+          "the first person they fell in love",
+          "wedding"
+        ]
+      },
+      {
+        "label": "parents",
+        "count": 20,
+        "aliases": [
+          "family",
+          "family members",
+          "friends",
+          "grandmother",
+          "mother",
+          "pets",
+          "relations",
+          "sons",
+          "when a son is born",
+          "wife"
+        ]
+      },
+      {
+        "label": "name",
+        "count": 14,
+        "aliases": [
+          "age",
+          "name of family",
+          "names",
+          "your age"
+        ]
+      },
+      {
+        "label": "childhood",
+        "count": 12,
+        "aliases": [
+          "best childhood moments",
+          "children trauma",
+          "memories of childness"
+        ]
+      },
+      {
+        "label": "birthday",
+        "count": 6,
+        "aliases": []
+      },
+      {
+        "label": "travel",
+        "count": 5,
+        "aliases": [
+          "happy moment",
+          "happy moments",
+          "travels"
+        ]
+      },
+      {
+        "label": "accidents",
+        "count": 2,
+        "aliases": [
+          "bad experiences"
+        ]
+      },
+      {
+        "label": "youth",
+        "count": 2,
+        "aliases": []
+      },
+      {
+        "label": "achievements",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "graduation day",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "anniversaries",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "heat",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name something people do with close friends that they wouldn't do with a stranger.",
+    "responses": [
+      {
+        "label": "play",
+        "count": 29,
+        "aliases": [
+          "dance",
+          "gamble",
+          "go for a walk",
+          "go on trips",
+          "go to a party",
+          "go to friend's house",
+          "go to the disco",
+          "go to the movies",
+          "go to the shopping",
+          "hangout",
+          "party",
+          "play xbox",
+          "travel",
+          "walk",
+          "watch movie",
+          "watch movies",
+          "watch netflix",
+          "watch tv"
+        ]
+      },
+      {
+        "label": "tell secrets",
+        "count": 15,
+        "aliases": [
+          "express your personal problems",
+          "have private conversations",
+          "intimacy of secrets",
+          "share secrets",
+          "talk about love",
+          "talk about your relationships",
+          "tell your problems",
+          "vent their problems"
+        ]
+      },
+      {
+        "label": "hug",
+        "count": 14,
+        "aliases": [
+          "embrace",
+          "hugs",
+          "joke",
+          "kiss",
+          "tease",
+          "telling jokes",
+          "touch"
+        ]
+      },
+      {
+        "label": "drink",
+        "count": 13,
+        "aliases": [
+          "diner",
+          "drink a beer",
+          "drink a lot",
+          "drink beers",
+          "eat",
+          "eat together"
+        ]
+      },
+      {
+        "label": "sleep together",
+        "count": 8,
+        "aliases": [
+          "sleep in the same room",
+          "speak freely"
+        ]
+      },
+      {
+        "label": "talk",
+        "count": 6,
+        "aliases": []
+      },
+      {
+        "label": "laugh",
+        "count": 5,
+        "aliases": [
+          "cry",
+          "fart",
+          "wear pajamas"
+        ]
+      },
+      {
+        "label": "have sex",
+        "count": 3,
+        "aliases": []
+      },
+      {
+        "label": "birthday",
+        "count": 2,
+        "aliases": []
+      },
+      {
+        "label": "lend money",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "run",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name something scary that people are no longer scared of when they get older.",
+    "responses": [
+      {
+        "label": "darkness",
+        "count": 26,
+        "aliases": [
+          "dark",
+          "shadow"
+        ]
+      },
+      {
+        "label": "ghosts",
+        "count": 14,
+        "aliases": [
+          "ghost",
+          "ghost in the closet",
+          "the ghosts"
+        ]
+      },
+      {
+        "label": "death",
+        "count": 12,
+        "aliases": [
+          "dead",
+          "die alone",
+          "to die",
+          "to the dead"
+        ]
+      },
+      {
+        "label": "clowns",
+        "count": 9,
+        "aliases": [
+          "clown",
+          "the clowns"
+        ]
+      },
+      {
+        "label": "monsters",
+        "count": 9,
+        "aliases": [
+          "closet monster",
+          "monster",
+          "monsters in the closet"
+        ]
+      },
+      {
+        "label": "boogeyman",
+        "count": 8,
+        "aliases": [
+          "the boogeyman"
+        ]
+      },
+      {
+        "label": "spiders",
+        "count": 5,
+        "aliases": []
+      },
+      {
+        "label": "dogs",
+        "count": 2,
+        "aliases": [
+          "animals"
+        ]
+      },
+      {
+        "label": "films",
+        "count": 2,
+        "aliases": [
+          "movies"
+        ]
+      },
+      {
+        "label": "doctor",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "oldness",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "lightning",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "live alone",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "police",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "raising kids",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "prompt": "Name a job which has a lot of power and influence which is not part of the government.",
+    "responses": [
+      {
+        "label": "ceo",
+        "count": 24,
+        "aliases": [
+          "business administration",
+          "business owner",
+          "businessman",
+          "ceo of a big company",
+          "ceo of a company",
+          "ceo of a major corporation",
+          "ceo of apple",
+          "ceo of facebook",
+          "chief executive officer",
+          "company director",
+          "entrepreneur",
+          "merchant",
+          "oil tycoon",
+          "own a company",
+          "pdvsa",
+          "president of microsoft"
+        ]
+      },
+      {
+        "label": "attorney",
+        "count": 13,
+        "aliases": [
+          "judge",
+          "law",
+          "lawyer"
+        ]
+      },
+      {
+        "label": "actor",
+        "count": 11,
+        "aliases": [
+          "advisors",
+          "advocacy",
+          "be youtuber",
+          "celebrity",
+          "facebook",
+          "influencer",
+          "instagrammer",
+          "marketing"
+        ]
+      },
+      {
+        "label": "police",
+        "count": 10,
+        "aliases": [
+          "cop",
+          "fbi",
+          "firemen",
+          "military",
+          "policeman",
+          "sheriff"
+        ]
+      },
+      {
+        "label": "doctor",
+        "count": 8,
+        "aliases": [
+          "caretaker",
+          "doctors"
+        ]
+      },
+      {
+        "label": "mining",
+        "count": 5,
+        "aliases": [
+          "construction work",
+          "engineer",
+          "taskman",
+          "work on the internet"
+        ]
+      },
+      {
+        "label": "manager",
+        "count": 5,
+        "aliases": [
+          "accountant",
+          "general manager"
+        ]
+      },
+      {
+        "label": "pope",
+        "count": 4,
+        "aliases": [
+          "church"
+        ]
+      },
+      {
+        "label": "nasa",
+        "count": 3,
+        "aliases": [
+          "director of college",
+          "teacher"
+        ]
+      },
+      {
+        "label": "artist",
+        "count": 2,
+        "aliases": [
+          "musician"
+        ]
+      },
+      {
+        "label": "bank",
+        "count": 2,
+        "aliases": [
+          "broker"
+        ]
+      },
+      {
+        "label": "airport manager",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "athlete",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "contractor",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "drug traffic",
+        "count": 1,
+        "aliases": []
+      },
+      {
+        "label": "journalism",
+        "count": 1,
+        "aliases": []
+      }
+    ]
+  }
+]
 ];
