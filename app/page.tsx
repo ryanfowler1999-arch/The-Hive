@@ -371,7 +371,7 @@ export default function Home() {
                 <p className="eyebrow">{depth >= 17 ? "👑 You reached the Queen’s Chamber" : `The queen remains ${17 - depth} depth away`}</p>
                 <h2 ref={summary} tabIndex={-1}>{rank}</h2>
                 <p><strong>{score} / {maximum}</strong> honey points</p>
-                <p>Ranked using published survey responses.</p>
+                <p>Ranked by how common each answer is.</p>
                 <button className="primary" onClick={() => void copyScore()}>
                   <Share2 size={18} aria-hidden /> {copied ? "Copied!" : "Copy score"}
                 </button>
