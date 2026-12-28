@@ -80,6 +80,130 @@ function spellingSuggestion(guess: string) {
   return nearby.length === 1 ? nearby[0] : null;
 }
 
+
+const markers = [
+  { depth: 0, text: "the entrance — mind the guards" },
+  { depth: 4, text: "the waggle dance fades behind you" },
+  { depth: 7, text: "honey stores. a bee makes ~1/12 tsp in her life" },
+  { depth: 10, text: "royal jelly stores — only for the queen" },
+  { depth: 13, text: "the hum gets lower here" },
+  { depth: 17, text: "the queen is near" },
+];
+
+function Particles({ depth, reduced }: { depth: number; reduced: boolean }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const depthRef = useRef(depth);
+  depthRef.current = depth;
+  useEffect(() => {
+    if (reduced) return;
+    const el = canvas.current;
+    if (!el) return;
+    const ctx = el.getContext("2d");
+    if (!ctx) return;
+    let raf = 0, w = 0, h = 0, running = true;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const resize = () => {
+      w = window.innerWidth; h = window.innerHeight;
+      el.width = w * dpr; el.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    const motes = Array.from({ length: 42 }, () => ({
+      x: Math.random(), y: Math.random(),
+      r: .8 + Math.random() * 2.2, phase: Math.random() * Math.PI * 2,
+      speed: .008 + Math.random() * .02,
+    }));
+    let last = performance.now();
+    const frame = (now: number) => {
+      if (!running) return;
+      const dt = Math.min(50, now - last); last = now;
+      const t = Math.min(1, depthRef.current / 21); // 0 entrance -> 1 deepest
+      ctx.clearRect(0, 0, w, h);
+      const visible = Math.round(motes.length * (1 - t * .55)); // sparser deep
+      for (let i = 0; i < visible; i++) {
+        const m = motes[i];
+        m.y -= m.speed * dt / 1000 * (1 - t * .4);
+        m.x += Math.sin(now / 1600 + m.phase) * .00012 * dt / 16;
+        if (m.y < -.02) { m.y = 1.02; m.x = Math.random(); }
+        if (m.x < -.02) m.x = 1.02; if (m.x > 1.02) m.x = -.02;
+        const radius = m.r * (1 - t * .35);
+        // pollen gold near entrance -> glowing amber specks deep
+        const glow = t > .45;
+        ctx.beginPath();
+        ctx.arc(m.x * w, m.y * h, radius, 0, Math.PI * 2);
+        ctx.fillStyle = glow
+          ? `rgba(255, ${170 + Math.round(40 * Math.sin(now / 500 + m.phase))}, 60, ${.55 + .35 * Math.sin(now / 700 + m.phase)})`
+          : `rgba(255, 226, 160, ${.28 + .18 * Math.sin(now / 900 + m.phase)})`;
+        if (glow) { ctx.shadowColor = "rgba(255,170,50,.9)"; ctx.shadowBlur = 8; }
+        else ctx.shadowBlur = 0;
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    const onVis = () => {
+      if (document.hidden) { running = false; cancelAnimationFrame(raf); }
+      else if (!running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      running = false; cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [reduced]);
+  if (reduced) return null;
+  return <canvas ref={canvas} className="hive-particles" aria-hidden="true" />;
+}
+
+function MileMarkers({ depth }: { depth: number }) {
+  return (
+    <div className="mile-markers" aria-hidden="true">
+      {markers.map((marker, index) => {
+        const delta = marker.depth - depth; // >0 ahead, <0 passed
+        const opacity = Math.max(0, 1 - Math.abs(delta) / 5);
+        if (!opacity) return null;
+        return (
+          <span key={marker.depth} className={index % 2 ? "marker right" : "marker left"}
+            style={{ opacity, transform: `translateY(${delta * 16}vh)` }}>
+            {marker.text}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+const beeLines = ["Bzz. Think like the hive!", "Waggle waggle. You got this.", "The queen believes in you. Probably.", "Pollen's great this time of year."];
+function BeeBuddy({ reduced }: { reduced: boolean }) {
+  const [buzz, setBuzz] = useState(0);
+  const [line, setLine] = useState(-1);
+  useEffect(() => {
+    if (!buzz) return;
+    const timer = window.setTimeout(() => { setBuzz(0); setLine(-1); }, 2200);
+    return () => window.clearTimeout(timer);
+  }, [buzz]);
+  return (
+    <div className="bee-buddy-wrap">
+      {line >= 0 && <p className="bee-speech" role="status">{beeLines[line]}</p>}
+      <button type="button" className={`bee-buddy ${buzz && !reduced ? "buzzing" : ""}`} aria-label="Say hi to the bee"
+        onClick={() => { setBuzz(b => b + 1); setLine(l => (l + 1) % beeLines.length); }}>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <ellipse cx="24" cy="18" rx="13" ry="8" fill="#fff7e0" opacity=".85" transform="rotate(-24 24 18)" />
+          <ellipse cx="42" cy="16" rx="11" ry="7" fill="#fff7e0" opacity=".7" transform="rotate(20 42 16)" />
+          <ellipse cx="32" cy="38" rx="19" ry="16" fill="#ffc355" />
+          <path d="M24 24 q-3 14 0 28" stroke="#2c1a0d" strokeWidth="6" fill="none" />
+          <path d="M36 23 q-3 15 0 30" stroke="#2c1a0d" strokeWidth="6" fill="none" />
+          <circle cx="47" cy="34" r="2.4" fill="#2c1a0d" />
+          <path d="M45 41 q3 3 6 1" stroke="#2c1a0d" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <path d="M13 38 l-7 3 7 3z" fill="#2c1a0d" />
+        </svg>
+      </button>
+    </div>
+  );
+}
+
 export default function Home() {
   const [board, setBoard] = useState<Board | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -98,6 +222,11 @@ export default function Home() {
   const [adDismissed, setAdDismissed] = useState(false);
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [premiumNotice, setPremiumNotice] = useState("");
+  const [lowPower, setLowPower] = useState(false);
+  const [systemReduced, setSystemReduced] = useState(false);
+  const [descending, setDescending] = useState(false);
+  const descendTimer = useRef<number | null>(null);
+  const reducedMotion = lowPower || systemReduced;
   const input = useRef<HTMLInputElement>(null);
   const summary = useRef<HTMLHeadingElement>(null);
 
@@ -118,6 +247,15 @@ export default function Home() {
       setError(failure instanceof Error ? failure.message : "The hive is unavailable. Try again.");
     }
   }
+
+  useEffect(() => {
+    setLowPower(window.localStorage.getItem("hive-low-power") === "1");
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setSystemReduced(mq.matches);
+    const onMq = (event: MediaQueryListEvent) => setSystemReduced(event.matches);
+    mq.addEventListener("change", onMq);
+    return () => mq.removeEventListener("change", onMq);
+  }, []);
 
   useEffect(() => {
     const premium = new URLSearchParams(window.location.search).get("premium");
@@ -214,6 +352,7 @@ export default function Home() {
   const maximum = board?.maxPoints ?? 0;
   const ratio = maximum ? score / maximum : 0;
   const rank = ratio >= .82 ? "Queen Bee" : ratio >= .62 ? "Royal Advisor" : ratio >= .4 ? "Busy Bee" : "Lone Bee";
+  const visualDepth = !playing ? 0 : results ? (depth >= 17 ? depth : Math.max(2, depth * .35)) : depth;
   const date = board && new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "America/Chicago" })
     .format(new Date(board.date + "T12:00:00Z"));
 
@@ -229,6 +368,18 @@ export default function Home() {
     } finally {
       setCheckoutBusy(false);
     }
+  }
+
+  function finishDescending() {
+    if (descendTimer.current) { window.clearTimeout(descendTimer.current); descendTimer.current = null; }
+    setDescending(false);
+    void send("start");
+  }
+
+  function startNext() {
+    if (reducedMotion) { void send("start"); return; }
+    setDescending(true);
+    descendTimer.current = window.setTimeout(finishDescending, 900);
   }
 
   async function enterMode(nextMode: "daily" | "archive" | "practice", date?: string, fresh = false) {
@@ -252,15 +403,23 @@ export default function Home() {
   }
 
   return (
-    <main className={playing && board && !results ? "shell arcade" : "shell"} style={{ "--depth": playing ? depth : 0 } as CSSProperties}>
+    <main className={`${playing && board && !results ? "shell arcade" : "shell"}${results ? " results-return" : ""}${reducedMotion ? " reduced-motion" : ""}`} style={{ "--depth": visualDepth } as CSSProperties}>
       <HiveInterior />
+      <Particles depth={visualDepth} reduced={reducedMotion} />
+      {playing && board && !results && <MileMarkers depth={depth} />}
       <div aria-hidden="true" className={`journey-scene ${depth >= 17 ? "center" : depth >= 10 ? "inside" : depth >= 4 ? "approach" : "field"}`}>
         <div className="journey-hills" /><div className="journey-hive" /><div className="journey-grass" />
       </div>
-      {playing && board && !results && <div className="flight-marker" aria-hidden="true">🐝</div>}
+      {playing && board && <BeeBuddy reduced={reducedMotion} />}
       <header className="masthead">
         <button className="brand" onClick={() => setPlaying(false)}><Hexagon size={22} aria-hidden /> The Hive Mind</button>
-        <a className="mode" href="https://github.com/iesl/protoqa-data" target="_blank" rel="noreferrer">Survey data: ProtoQA</a>
+        <span className="masthead-actions">
+          <button type="button" className="mode motion-toggle" aria-pressed={lowPower}
+            onClick={() => { const next = !lowPower; setLowPower(next); window.localStorage.setItem("hive-low-power", next ? "1" : "0"); }}>
+            Motion: {reducedMotion ? "Off" : "On"}
+          </button>
+          <a className="mode" href="https://github.com/iesl/protoqa-data" target="_blank" rel="noreferrer">Survey data: ProtoQA</a>
+        </span>
       </header>
 
       {!playing && (
@@ -341,7 +500,7 @@ export default function Home() {
                   <button onClick={() => setAdDismissed(true)}>Dismiss ad</button>
                 </div>
               )}
-              <button className="primary" disabled={busy} onClick={() => board.results ? setReview(false) : void send("start")}>
+              <button className="primary" disabled={busy || descending} onClick={() => board.results ? setReview(false) : startNext()}>
                 {board.results ? "See full results" : "Start next question"}
               </button>
             </div>
@@ -405,6 +564,12 @@ export default function Home() {
             </>
           ) : <button className="primary" disabled={busy} onClick={() => void send("start")}>Start question</button>}
         </section>
+      )}
+      {descending && (
+        <button type="button" className="descending-overlay" onClick={finishDescending} aria-label="Deeper into the hive — tap to skip">
+          <span className="descending-rings" aria-hidden="true"><i /><i /><i /></span>
+          <span className="descending-text">DEEPER INTO THE HIVE…</span>
+        </button>
       )}
       <footer>New board at midnight Central · <a href="https://github.com/iesl/protoqa-data">Survey data from ProtoQA</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
     </main>
