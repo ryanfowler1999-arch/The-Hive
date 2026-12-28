@@ -338,3 +338,19 @@ footer a { color: inherit; }
 .panel.finale.queen-reached > svg { filter: drop-shadow(0 0 10px rgba(245,176,65,.8)); }
 a.mode { text-decoration: none; }
 a.mode:hover { border-color: var(--amber); }
+
+/* Premium tier + house ads + legal pages */
+.premium-box { margin-top: 1.4rem; padding: 1rem 1.1rem; border: 1px solid #684728; border-radius: 1rem; background: rgba(35, 18, 13, .55); }
+.premium-box p { margin: 0 0 .7rem; }
+.premium-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; }
+.premium-actions label { display: grid; gap: .3rem; font-size: .85rem; color: var(--muted); }
+.premium-actions input[type="date"] { padding: .5rem; border-radius: .5rem; border: 1px solid #684728; background: #23120d; color: inherit; }
+.premium-actions button, .interstitial button { padding: .55rem .9rem; border-radius: .6rem; border: 1px solid var(--amber); background: transparent; color: var(--amber); cursor: pointer; }
+.premium-actions button:disabled { opacity: .45; cursor: default; }
+.premium-notice { margin-top: 1rem; color: var(--amber); }
+.house-ad { position: relative; margin: 1rem 0; padding: 1rem 1.1rem; border: 1px dashed #8a5a2b; border-radius: 1rem; background: rgba(245, 176, 65, .08); text-align: center; }
+.house-ad p { margin: 0; }
+.ad-label { position: absolute; top: .35rem; left: .6rem; font: 600 .65rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.interstitial { margin: .8rem 0; }
+.legal { max-width: 44rem; margin: 0 auto; padding: 2rem 1.2rem 4rem; line-height: 1.6; }
+.legal a { color: var(--amber); }

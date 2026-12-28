@@ -12,6 +12,9 @@ type Result = {
   choices: { label: string; pct: number | null; tier: number }[];
 };
 type Board = {
+  mode: "daily" | "archive" | "practice";
+  premium: boolean;
+  checkoutAvailable: boolean;
   date: string;
   resetsAt: number;
   count: number;
@@ -33,6 +36,15 @@ const verdicts = [
 
 function verdict(tier: number) {
   return verdicts[tier] ?? verdicts[3];
+}
+
+function HouseAd({ slot }: { slot: "results" | "interstitial" }) {
+  return (
+    <aside className={`house-ad ${slot}`} aria-label="Advertisement">
+      <span className="ad-label">Ad</span>
+      <p><strong>🐝 Go Premium — $5 once.</strong> Remove ads, unlock the archive and unlimited practice.</p>
+    </aside>
+  );
 }
 
 function HiveInterior() {
@@ -81,15 +93,24 @@ export default function Home() {
   const [error, setError] = useState("");
   const [share, setShare] = useState("");
   const [copied, setCopied] = useState(false);
+  const [mode, setMode] = useState<"daily" | "archive" | "practice">("daily");
+  const [archiveDate, setArchiveDate] = useState("");
+  const [adDismissed, setAdDismissed] = useState(false);
+  const [checkoutBusy, setCheckoutBusy] = useState(false);
+  const [premiumNotice, setPremiumNotice] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const summary = useRef<HTMLHeadingElement>(null);
 
-  async function loadBoard() {
+  async function loadBoard(nextMode: "daily" | "archive" | "practice" = mode, date?: string, fresh = false) {
     try {
-      const response = await fetch("/api/hive", { cache: "no-store" });
+      const params = new URLSearchParams({ mode: nextMode });
+      if (nextMode === "archive" && date) params.set("date", date);
+      if (fresh) params.set("new", "1");
+      const response = await fetch(`/api/hive?${params}`, { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
       setBoard(data);
+      setMode(data.mode);
       setClockOffset(data.serverNow - Date.now());
       setReview(Boolean(data.last && !data.deadline && !data.results));
       setError("");
@@ -98,10 +119,17 @@ export default function Home() {
     }
   }
 
-  useEffect(() => { void loadBoard(); }, []);
+  useEffect(() => {
+    const premium = new URLSearchParams(window.location.search).get("premium");
+    if (premium === "active") setPremiumNotice("👑 Premium active — ads off, archive and unlimited practice unlocked.");
+    else if (premium === "cancelled") setPremiumNotice("Checkout cancelled — no charge made.");
+    else if (premium === "failed") setPremiumNotice("We couldn't verify that payment. If you were charged, keep your Stripe receipt and contact us.");
+    void loadBoard("daily");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
-    if (!board) return;
+    if (!board || board.mode !== "daily") return;
     const remaining = board.resetsAt - Date.now();
     const refresh = () => {
       setPlaying(false);
@@ -127,7 +155,7 @@ export default function Home() {
     }
   }, [playing, busy, board, review, suggestion]);
 
-  async function send(action: "start" | "guess" | "expire", entry?: string) {
+  async function send(action: "start" | "guess" | "expire" | "newPractice", entry?: string) {
     if (!board || pending.current) return;
     pending.current = true;
     setBusy(true);
@@ -136,7 +164,7 @@ export default function Home() {
       const response = await fetch("/api/hive", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, guess: entry, date: board.date, index: board.count }),
+        body: JSON.stringify({ action, guess: entry, date: board.date, archiveDate: board.mode === "archive" ? board.date : undefined, mode: board.mode, index: board.count }),
       });
       const data = await response.json();
       if (!response.ok && response.status !== 409) throw new Error(data.error);
@@ -189,10 +217,32 @@ export default function Home() {
   const date = board && new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "America/Chicago" })
     .format(new Date(board.date + "T12:00:00Z"));
 
+  async function startCheckout() {
+    setCheckoutBusy(true);
+    try {
+      const response = await fetch("/api/checkout", { method: "POST" });
+      const data = await response.json();
+      if (data.url) window.location.href = data.url;
+      else setError(data.error ?? "Checkout unavailable.");
+    } catch {
+      setError("Could not reach checkout.");
+    } finally {
+      setCheckoutBusy(false);
+    }
+  }
+
+  async function enterMode(nextMode: "daily" | "archive" | "practice", date?: string, fresh = false) {
+    setPlaying(false);
+    setAdDismissed(false);
+    await loadBoard(nextMode, date, fresh);
+    setPlaying(true);
+  }
+
   async function copyScore() {
     if (!results || !board) return;
     const cells = results.map(row => row.tier === 0 ? "🟨" : row.points ? "🟧" : "⬛").join("");
-    const message = `🐝 The Hive Mind · ${board.date}\n${cells}\n${score}/${maximum} · ${rank} · Published survey responses\n${window.location.origin}`;
+    const label = board.mode === "practice" ? "Practice" : board.date;
+    const message = `🐝 The Hive Mind · ${label}\n${cells}\n${score}/${maximum} · ${rank}\n${window.location.origin}`;
     try {
       await navigator.clipboard.writeText(message);
       setCopied(true);
@@ -216,7 +266,7 @@ export default function Home() {
       {!playing && (
         <section className="hero">
           <div className="emblem" aria-hidden><span>🐝</span></div>
-          <p className="eyebrow">{date ? `Daily hive / ${date}` : "Daily hive"}</p>
+          <p className="eyebrow">{mode === "practice" ? "Practice hive" : mode === "archive" ? `Archive hive / ${date}` : date ? `Daily hive / ${date}` : "Daily hive"}</p>
           <h1>Think like<br /><em>the hive.</em></h1>
           <p className="intro">Seven questions. Twenty seconds per guess. Guess what most people would say and make your way to the queen.</p>
           <button className="primary" disabled={!board && !error} onClick={() => board ? (setPlaying(true), !board.deadline && !board.count && void send("start")) : void loadBoard()}>
@@ -227,6 +277,29 @@ export default function Home() {
             <summary>How to play</summary>
             <p>You have 20 seconds to type and confirm each guess. Take your time between chambers. Each locked guess gets a verdict. Better guesses move you toward the queen: Hive-Minded +3 depth, Common Thought +2, Same Field +1, Wrong Hive −2. Reach 17 depth to enter the Queen’s Chamber. The answer breakdowns open after the seventh guess. A new board opens at midnight Central.</p>
           </details>
+          {premiumNotice && <p className="premium-notice" role="status">{premiumNotice}</p>}
+          {board && (
+            <section className="premium-box" aria-label="Hive Premium">
+              {board.premium ? (
+                <>
+                  <p><strong>👑 Premium active.</strong> Play any past board or practice without limits.</p>
+                  <div className="premium-actions">
+                    <label>Archive date <input type="date" value={archiveDate} max={new Date(Date.now() - 86400000).toISOString().slice(0, 10)} onChange={event => setArchiveDate(event.target.value)} /></label>
+                    <button disabled={!archiveDate} onClick={() => void enterMode("archive", archiveDate)}>Play archive</button>
+                    <button onClick={() => void enterMode("practice", undefined, true)}>Unlimited practice</button>
+                    {mode !== "daily" && <button onClick={() => void enterMode("daily")}>Back to today</button>}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p><strong>Hive Premium — $5 once.</strong> Remove ads, unlock the archive and unlimited practice. No subscription.</p>
+                  <button className="primary" disabled={!board.checkoutAvailable || checkoutBusy} onClick={() => void startCheckout()}>
+                    {board.checkoutAvailable ? (checkoutBusy ? "Opening checkout…" : "Go Premium — $5") : "Premium coming soon"}
+                  </button>
+                </>
+              )}
+            </section>
+          )}
         </section>
       )}
 
@@ -262,6 +335,12 @@ export default function Home() {
               <h2 ref={summary} tabIndex={-1} className={lastVerdict.className}>{board.last?.guess ? lastVerdict.label : "Time’s up"}</h2>
               {board.last?.guess && <p>Your guess <strong>{board.last.guess}</strong></p>}
               <p><strong>+{board.last?.points ?? 0}</strong> honey points · <strong>{lastVerdict.step > 0 ? `+${lastVerdict.step}` : lastVerdict.step} depth</strong> toward the queen</p>
+              {board.count === 4 && !board.premium && !adDismissed && (
+                <div className="interstitial">
+                  <HouseAd slot="interstitial" />
+                  <button onClick={() => setAdDismissed(true)}>Dismiss ad</button>
+                </div>
+              )}
               <button className="primary" disabled={busy} onClick={() => board.results ? setReview(false) : void send("start")}>
                 {board.results ? "See full results" : "Start next question"}
               </button>
@@ -298,6 +377,10 @@ export default function Home() {
                 </button>
                 {share && <textarea aria-label="Score to copy" value={share} readOnly onFocus={event => event.target.select()} />}
               </div>
+              {!board.premium && <HouseAd slot="results" />}
+              {board.mode === "practice" && (
+                <button className="primary" disabled={busy} onClick={() => void enterMode("practice", undefined, true)}>Play another practice board</button>
+              )}
               {results.map((row, index) => (
                 <article className="panel breakdown" key={row.prompt}>
                   <p className="eyebrow">Chamber {index + 1}</p>
@@ -323,7 +406,7 @@ export default function Home() {
           ) : <button className="primary" disabled={busy} onClick={() => void send("start")}>Start question</button>}
         </section>
       )}
-      <footer>New board at midnight Central <a href="https://github.com/iesl/protoqa-data">Survey data from ProtoQA</a></footer>
+      <footer>New board at midnight Central · <a href="https://github.com/iesl/protoqa-data">Survey data from ProtoQA</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
     </main>
   );
 }
