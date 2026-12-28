@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { publishedBoards } from "./published";
+import { matches, normalize } from "./matching";
 
 export const dynamic = "force-dynamic";
 
@@ -13,14 +14,10 @@ const roundMs = 20_000;
 type Progress = { guesses: string[]; deadline: number | null };
 const secret = () => process.env.HIVE_GAME_SECRET;
 const sign = (value: string) => createHmac("sha256", secret()!).update(value).digest();
-const normalize = (value: string) => value.normalize("NFKD")
-  .replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")
-  .trim().replace(/^(a|an|the) /, "");
-
 function dailyBoard() {
   const day = Math.floor(Date.now() / dayMs);
   const date = new Date(day * dayMs).toISOString().slice(0, 10);
-  const board = publishedBoards[day % publishedBoards.length];
+  const board = publishedBoards[day % publishedBoards.length]!;
   return { date, board, resetsAt: (day + 1) * dayMs };
 }
 
@@ -33,15 +30,6 @@ function readProgress(request: NextRequest, date: string): Progress {
   if (expected.length !== received.length || !timingSafeEqual(expected, received)) return empty;
   const saved = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
   return saved.date === date ? saved : empty;
-}
-
-function matches(group: string, guess: string, partial: boolean) {
-  const value = normalize(guess);
-  if (!value) return false;
-  return group.split("|").some(alias => {
-    const candidate = normalize(alias);
-    return partial ? value.length >= 3 && ` ${candidate} `.includes(` ${value} `) : candidate === value;
-  });
 }
 
 function reveal(board: Board, guesses: string[]) {

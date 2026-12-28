@@ -210,7 +210,7 @@ export default function Home() {
       {playing && board && !results && <div className="flight-marker" aria-hidden="true">🐝</div>}
       <header className="masthead">
         <button className="brand" onClick={() => setPlaying(false)}><Hexagon size={22} aria-hidden /> The Hive Mind</button>
-        <span className="mode">Survey results</span>
+        <a className="mode" href="https://github.com/iesl/protoqa-data" target="_blank" rel="noreferrer">Survey data: ProtoQA</a>
       </header>
 
       {!playing && (
@@ -225,7 +225,7 @@ export default function Home() {
           </button>
           <details>
             <summary>How to play</summary>
-            <p>You have 20 seconds to type and confirm each guess. Take your time between chambers. Each locked guess gets a verdict. Better guesses move you toward the queen. The answer breakdowns open after the seventh guess. A new board opens at midnight UTC.</p>
+            <p>You have 20 seconds to type and confirm each guess. Take your time between chambers. Each locked guess gets a verdict. Better guesses move you toward the queen: Hive-Minded +3 depth, Common Thought +2, Same Field +1, Wrong Hive −2. Reach 17 depth to enter the Queen’s Chamber. The answer breakdowns open after the seventh guess. A new board opens at midnight UTC.</p>
           </details>
         </section>
       )}
@@ -235,7 +235,7 @@ export default function Home() {
       {playing && board && (
         <section className="game">
           <div className="flight-hud">
-            <p className="eyebrow">{location} / {board.count} of 7 locked</p>
+            <p className="eyebrow">{location} / Chamber {Math.min(board.count + (review || results ? 0 : 1), 7)} of 7</p>
             <p className="depth-readout"><span>Hive depth</span> <strong>{Math.round(depth / 21 * 100)}%</strong></p>
           </div>
           <ol className="comb" aria-label="Honeycomb progress">
@@ -251,7 +251,7 @@ export default function Home() {
           <div className="verdict-area" role="status">
             {lastVerdict && !review && (
               <p key={board.count} className={`verdict ${lastVerdict.className}`}>
-                <span>Chamber {board.count}</span> {lastVerdict.label}
+                <span>Chamber {board.count}</span> {lastVerdict.label} <span className="depth-step">{lastVerdict.step > 0 ? `+${lastVerdict.step}` : lastVerdict.step} depth</span>
               </p>
             )}
           </div>
@@ -261,7 +261,7 @@ export default function Home() {
               <p className="eyebrow">Chamber {board.count} of 7</p>
               <h2 ref={summary} tabIndex={-1} className={lastVerdict.className}>{board.last?.guess ? lastVerdict.label : "Time’s up"}</h2>
               {board.last?.guess && <p>Your guess <strong>{board.last.guess}</strong></p>}
-              <p><strong>+{board.last?.points ?? 0}</strong> honey points</p>
+              <p><strong>+{board.last?.points ?? 0}</strong> honey points · <strong>{lastVerdict.step > 0 ? `+${lastVerdict.step}` : lastVerdict.step} depth</strong> toward the queen</p>
               <button className="primary" disabled={busy} onClick={() => board.results ? setReview(false) : void send("start")}>
                 {board.results ? "See full results" : "Start next question"}
               </button>
@@ -287,8 +287,9 @@ export default function Home() {
             </div>
           ) : results ? (
             <>
-              <div className="panel finale">
+              <div className={`panel finale ${depth >= 17 ? "queen-reached" : ""}`}>
                 <Crown size={42} aria-hidden />
+                <p className="eyebrow">{depth >= 17 ? "👑 You reached the Queen’s Chamber" : `The queen remains ${17 - depth} depth away`}</p>
                 <h2 ref={summary} tabIndex={-1}>{rank}</h2>
                 <p><strong>{score} / {maximum}</strong> honey points</p>
                 <p>Ranked using published survey responses.</p>
