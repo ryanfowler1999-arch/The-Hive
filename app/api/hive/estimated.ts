@@ -1,684 +1,4178 @@
-// LLM-estimated boards (Dec 28, 2026) — 24 boards / 168 prompts.
+// LLM-estimated boards (v3 difficulty pass, Dec 28, 2026) — 27 boards / 189 prompts.
 //
 // Provenance: prompts and answer distributions are LLM-generated estimates
 // of what a US audience would most commonly say (Krillion-style
-// precomputation, inverted for consensus), generated in four category
-// batches (food/home, animals/nature/weather/body, school/work/tech/travel,
-// holidays/clothing/sports/everyday) and spot-checked by hand. Counts are
-// estimated percentage shares out of 100, NOT surveyed responses. They are
-// priors: Phase 2 replaces/blends them with real player guess data as it
-// accumulates. See docs-estimated-boards-qa.md for generation + risks.
+// precomputation, inverted for consensus), NOT surveyed responses. Counts
+// are estimated percentage shares out of 100. They are priors: a later phase
+// replaces/blends them with real player guess data as it accumulates.
+//
+// v3 difficulty design (Ryan: old boards too basic, top answer too obvious):
+// specific scenario prompts with several plausible rivals, flatter
+// distributions (top share 18-38%, mean ~28% vs ~45% before), 6-8 answer
+// clusters per prompt, generous aliases, and a difficulty ramp inside every
+// board (Q1-2 medium, Q3-5 hard, Q6-7 hardest; top share non-increasing
+// across the seven questions). Enforced by scripts/validate-boards.mjs.
+// See docs-estimated-boards-qa.md for rationale, examples, and risks.
 import type { BoardData } from "./boards";
 
 export const estimatedBoards: BoardData[] = [
  [
   {
-   "prompt": "Name a fruit you'd put in a smoothie",
+   "prompt": "Name something you'd grab from the fridge for a midnight snack",
    "responses": [
     {
-     "label": "banana",
-     "count": 45,
-     "aliases": []
-    },
-    {
-     "label": "strawberry",
-     "count": 25,
-     "aliases": []
-    },
-    {
-     "label": "mango",
-     "count": 12,
-     "aliases": []
-    },
-    {
-     "label": "blueberry",
-     "count": 8,
-     "aliases": []
-    },
-    {
-     "label": "pineapple",
-     "count": 6,
-     "aliases": []
-    },
-    {
-     "label": "apple",
-     "count": 4,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you keep in a kitchen junk drawer",
-   "responses": [
-    {
-     "label": "batteries",
-     "count": 34,
+     "label": "leftovers",
+     "count": 36,
      "aliases": [
-      "aa batteries"
+      "leftover pizza",
+      "cold pizza"
      ]
     },
     {
-     "label": "scissors",
-     "count": 22,
-     "aliases": []
+     "label": "cheese",
+     "count": 23,
+     "aliases": [
+      "cheese stick",
+      "string cheese"
+     ]
     },
     {
-     "label": "tape",
+     "label": "ice cream",
      "count": 16,
      "aliases": [
-      "scotch tape",
-      "masking tape"
+      "gelato"
      ]
     },
     {
-     "label": "pens",
-     "count": 12,
+     "label": "sandwich",
+     "count": 11,
      "aliases": [
-      "pencils",
-      "pencil"
+      "pb and j",
+      "peanut butter sandwich"
      ]
     },
     {
-     "label": "rubber bands",
-     "count": 10,
-     "aliases": []
+     "label": "milk",
+     "count": 7,
+     "aliases": [
+      "glass of milk",
+      "chocolate milk"
+     ]
     },
     {
-     "label": "screws",
-     "count": 6,
+     "label": "pickles",
+     "count": 4,
      "aliases": [
-      "nails",
-      "nail"
+      "pickle"
+     ]
+    },
+    {
+     "label": "fruit",
+     "count": 3,
+     "aliases": [
+      "apple",
+      "grapes"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a breakfast food you eat with syrup",
+   "prompt": "Name a chore people put off the longest",
    "responses": [
     {
-     "label": "pancakes",
-     "count": 55,
+     "label": "cleaning the bathroom",
+     "count": 33,
      "aliases": [
-      "flapjacks"
+      "scrubbing the toilet",
+      "cleaning toilet"
      ]
     },
     {
-     "label": "waffles",
-     "count": 25,
-     "aliases": []
+     "label": "laundry",
+     "count": 22,
+     "aliases": [
+      "folding laundry",
+      "washing clothes"
+     ]
     },
     {
-     "label": "french toast",
+     "label": "dishes",
+     "count": 17,
+     "aliases": [
+      "washing dishes"
+     ]
+    },
+    {
+     "label": "vacuuming",
      "count": 12,
-     "aliases": []
+     "aliases": [
+      "vacuuming floors"
+     ]
     },
     {
-     "label": "sausage",
+     "label": "yard work",
+     "count": 8,
+     "aliases": [
+      "mowing the lawn",
+      "mowing"
+     ]
+    },
+    {
+     "label": "organizing closets",
      "count": 5,
      "aliases": [
-      "breakfast sausage"
+      "cleaning out closet",
+      "decluttering"
      ]
     },
     {
-     "label": "bacon",
+     "label": "dusting",
      "count": 3,
-     "aliases": []
+     "aliases": [
+      "dusting shelves"
+     ]
     }
    ]
   },
   {
-   "prompt": "Name an appliance you use every morning",
+   "prompt": "Name something that makes a hotel room feel fancy",
    "responses": [
     {
-     "label": "coffee maker",
-     "count": 42,
+     "label": "big bathtub",
+     "count": 31,
      "aliases": [
-      "coffee machine",
-      "coffeemaker",
+      "soaking tub",
+      "jacuzzi tub"
+     ]
+    },
+    {
+     "label": "room service",
+     "count": 24,
+     "aliases": [
+      "ordering room service"
+     ]
+    },
+    {
+     "label": "plush robe",
+     "count": 16,
+     "aliases": [
+      "bathrobe",
+      "fluffy robe"
+     ]
+    },
+    {
+     "label": "balcony",
+     "count": 11,
+     "aliases": [
+      "view",
+      "balcony view"
+     ]
+    },
+    {
+     "label": "minibar",
+     "count": 8,
+     "aliases": [
+      "mini bar"
+     ]
+    },
+    {
+     "label": "fancy toiletries",
+     "count": 6,
+     "aliases": [
+      "free toiletries",
+      "nice shampoo"
+     ]
+    },
+    {
+     "label": "king bed",
+     "count": 4,
+     "aliases": [
+      "huge bed",
+      "big bed"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a flight gets delayed",
+   "responses": [
+    {
+     "label": "weather",
+     "count": 29,
+     "aliases": [
+      "storm",
+      "snow",
+      "rain"
+     ]
+    },
+    {
+     "label": "mechanical issue",
+     "count": 23,
+     "aliases": [
+      "maintenance",
+      "plane problem"
+     ]
+    },
+    {
+     "label": "late crew",
+     "count": 17,
+     "aliases": [
+      "crew late",
+      "no pilot"
+     ]
+    },
+    {
+     "label": "late incoming plane",
+     "count": 13,
+     "aliases": [
+      "plane arrived late"
+     ]
+    },
+    {
+     "label": "air traffic",
+     "count": 8,
+     "aliases": [
+      "traffic congestion"
+     ]
+    },
+    {
+     "label": "paperwork",
+     "count": 6,
+     "aliases": [
+      "fuel",
+      "refueling"
+     ]
+    },
+    {
+     "label": "passenger issue",
+     "count": 4,
+     "aliases": [
+      "missing passenger"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people argue about in a group chat",
+   "responses": [
+    {
+     "label": "where to eat",
+     "count": 26,
+     "aliases": [
+      "restaurant choice",
+      "what restaurant"
+     ]
+    },
+    {
+     "label": "plans",
+     "count": 21,
+     "aliases": [
+      "when to meet",
+      "what time",
+      "scheduling"
+     ]
+    },
+    {
+     "label": "cricket rules",
+     "count": 17,
+     "aliases": [
+      "cricket",
+      "the rules of cricket"
+     ]
+    },
+    {
+     "label": "sports",
+     "count": 14,
+     "aliases": [
+      "game",
+      "the game"
+     ]
+    },
+    {
+     "label": "money",
+     "count": 9,
+     "aliases": [
+      "splitting the bill",
+      "who pays"
+     ]
+    },
+    {
+     "label": "movies",
+     "count": 7,
+     "aliases": [
+      "what to watch"
+     ]
+    },
+    {
+     "label": "memes",
+     "count": 6,
+     "aliases": [
+      "funny pictures"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name an animal you'd be surprised to find in your backyard",
+   "responses": [
+    {
+     "label": "bear",
+     "count": 23,
+     "aliases": [
+      "black bear"
+     ]
+    },
+    {
+     "label": "deer",
+     "count": 19,
+     "aliases": [
+      "doe",
+      "buck"
+     ]
+    },
+    {
+     "label": "fox",
+     "count": 17,
+     "aliases": [
+      "red fox"
+     ]
+    },
+    {
+     "label": "raccoon",
+     "count": 15,
+     "aliases": [
+      "trash panda"
+     ]
+    },
+    {
+     "label": "snake",
+     "count": 11,
+     "aliases": [
+      "python"
+     ]
+    },
+    {
+     "label": "coyote",
+     "count": 8,
+     "aliases": [
+      "wolf"
+     ]
+    },
+    {
+     "label": "opossum",
+     "count": 7,
+     "aliases": [
+      "possum"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that always seems to be missing from a hotel bathroom",
+   "responses": [
+    {
+     "label": "toothpaste",
+     "count": 21,
+     "aliases": [
+      "tooth brush",
+      "toothbrush"
+     ]
+    },
+    {
+     "label": "hair dryer",
+     "count": 18,
+     "aliases": [
+      "blow dryer"
+     ]
+    },
+    {
+     "label": "cotton swabs",
+     "count": 16,
+     "aliases": [
+      "q tips",
+      "cotton balls"
+     ]
+    },
+    {
+     "label": "lotion",
+     "count": 14,
+     "aliases": [
+      "body lotion",
+      "moisturizer"
+     ]
+    },
+    {
+     "label": "extra towels",
+     "count": 12,
+     "aliases": [
+      "more towels"
+     ]
+    },
+    {
+     "label": "conditioner",
+     "count": 10,
+     "aliases": [
+      "shampoo"
+     ]
+    },
+    {
+     "label": "razor",
+     "count": 9,
+     "aliases": [
+      "shaving cream"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name something students do the night before an exam",
+   "responses": [
+    {
+     "label": "cram",
+     "count": 35,
+     "aliases": [
+      "cramming",
+      "study all night"
+     ]
+    },
+    {
+     "label": "panic",
+     "count": 23,
+     "aliases": [
+      "stress",
+      "freak out"
+     ]
+    },
+    {
+     "label": "make flashcards",
+     "count": 16,
+     "aliases": [
+      "flash cards",
+      "notes"
+     ]
+    },
+    {
+     "label": "drink coffee",
+     "count": 11,
+     "aliases": [
+      "energy drinks",
+      "caffeine"
+     ]
+    },
+    {
+     "label": "sleep early",
+     "count": 7,
+     "aliases": [
+      "get sleep",
+      "go to bed"
+     ]
+    },
+    {
+     "label": "pray",
+     "count": 5,
+     "aliases": [
+      "hope for luck"
+     ]
+    },
+    {
+     "label": "give up",
+     "count": 3,
+     "aliases": [
+      "watch tv",
+      "play games"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that is always broken at work",
+   "responses": [
+    {
+     "label": "printer",
+     "count": 32,
+     "aliases": [
+      "copier",
+      "office printer"
+     ]
+    },
+    {
+     "label": "coffee machine",
+     "count": 24,
+     "aliases": [
+      "coffee maker",
       "espresso machine"
      ]
     },
     {
-     "label": "toaster",
-     "count": 20,
+     "label": "wifi",
+     "count": 16,
      "aliases": [
-      "toaster oven"
+      "internet",
+      "network"
      ]
     },
     {
-     "label": "microwave",
+     "label": "air conditioning",
+     "count": 11,
+     "aliases": [
+      "ac",
+      "heat",
+      "thermostat"
+     ]
+    },
+    {
+     "label": "elevator",
+     "count": 8,
+     "aliases": [
+      "lift"
+     ]
+    },
+    {
+     "label": "vending machine",
+     "count": 5,
+     "aliases": [
+      "snack machine"
+     ]
+    },
+    {
+     "label": "chair",
+     "count": 4,
+     "aliases": [
+      "office chair",
+      "desk chair"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people splurge on after a raise",
+   "responses": [
+    {
+     "label": "vacation",
+     "count": 30,
+     "aliases": [
+      "trip",
+      "travel"
+     ]
+    },
+    {
+     "label": "nice dinner",
+     "count": 22,
+     "aliases": [
+      "fancy dinner",
+      "restaurant"
+     ]
+    },
+    {
+     "label": "new car",
      "count": 18,
      "aliases": [
-      "microwave oven"
+      "car",
+      "truck"
+     ]
+    },
+    {
+     "label": "clothes",
+     "count": 12,
+     "aliases": [
+      "shoes",
+      "new outfit"
+     ]
+    },
+    {
+     "label": "house upgrades",
+     "count": 8,
+     "aliases": [
+      "furniture",
+      "renovation"
+     ]
+    },
+    {
+     "label": "gadgets",
+     "count": 6,
+     "aliases": [
+      "phone",
+      "tv"
+     ]
+    },
+    {
+     "label": "savings",
+     "count": 4,
+     "aliases": [
+      "investing",
+      "stocks"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a meeting could have been an email",
+   "responses": [
+    {
+     "label": "status updates",
+     "count": 28,
+     "aliases": [
+      "updates",
+      "reporting"
+     ]
+    },
+    {
+     "label": "one person talking",
+     "count": 22,
+     "aliases": [
+      "monologue",
+      "lecture"
+     ]
+    },
+    {
+     "label": "no agenda",
+     "count": 17,
+     "aliases": [
+      "no plan",
+      "no purpose"
+     ]
+    },
+    {
+     "label": "scheduling",
+     "count": 13,
+     "aliases": [
+      "calendar",
+      "scheduling another meeting"
+     ]
+    },
+    {
+     "label": "introductions",
+     "count": 9,
+     "aliases": [
+      "intros",
+      "icebreaker"
+     ]
+    },
+    {
+     "label": "reading slides aloud",
+     "count": 6,
+     "aliases": [
+      "slides",
+      "powerpoint"
+     ]
+    },
+    {
+     "label": "announcements",
+     "count": 5,
+     "aliases": [
+      "news",
+      "announcement"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a first date awkward",
+   "responses": [
+    {
+     "label": "ex talk",
+     "count": 25,
+     "aliases": [
+      "talking about ex",
+      "ex girlfriend",
+      "ex boyfriend"
+     ]
+    },
+    {
+     "label": "phone checking",
+     "count": 20,
+     "aliases": [
+      "phone",
+      "texting"
+     ]
+    },
+    {
+     "label": "splitting bill debate",
+     "count": 17,
+     "aliases": [
+      "who pays",
+      "bill"
+     ]
+    },
+    {
+     "label": "long silences",
+     "count": 15,
+     "aliases": [
+      "awkward silence",
+      "no conversation"
+     ]
+    },
+    {
+     "label": "bad breath",
+     "count": 11,
+     "aliases": [
+      "food in teeth"
+     ]
+    },
+    {
+     "label": "arriving late",
+     "count": 7,
+     "aliases": [
+      "late"
+     ]
+    },
+    {
+     "label": "oversharing",
+     "count": 5,
+     "aliases": [
+      "too much info",
+      "tmi"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a place where shoes come off",
+   "responses": [
+    {
+     "label": "home",
+     "count": 24,
+     "aliases": [
+      "someones house",
+      "house"
+     ]
+    },
+    {
+     "label": "airport security",
+     "count": 19,
+     "aliases": [
+      "airport",
+      "security line"
+     ]
+    },
+    {
+     "label": "bowling alley",
+     "count": 16,
+     "aliases": [
+      "bowling"
+     ]
+    },
+    {
+     "label": "beach",
+     "count": 14,
+     "aliases": [
+      "sand",
+      "pool"
+     ]
+    },
+    {
+     "label": "yoga studio",
+     "count": 11,
+     "aliases": [
+      "yoga class",
+      "gym"
+     ]
+    },
+    {
+     "label": "doctor office",
+     "count": 9,
+     "aliases": [
+      "exam room",
+      "scale"
+     ]
+    },
+    {
+     "label": "temple",
+     "count": 7,
+     "aliases": [
+      "mosque",
+      "place of worship"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do with a lottery ticket before checking it",
+   "responses": [
+    {
+     "label": "dream about quitting job",
+     "count": 21,
+     "aliases": [
+      "quit job",
+      "retire"
+     ]
+    },
+    {
+     "label": "pick house",
+     "count": 18,
+     "aliases": [
+      "dream house",
+      "house hunt"
+     ]
+    },
+    {
+     "label": "plan vacation",
+     "count": 16,
+     "aliases": [
+      "travel plans",
+      "trip"
+     ]
+    },
+    {
+     "label": "hide it",
+     "count": 14,
+     "aliases": [
+      "put in drawer",
+      "safe place"
+     ]
+    },
+    {
+     "label": "tell nobody",
+     "count": 12,
+     "aliases": [
+      "keep secret"
+     ]
+    },
+    {
+     "label": "scratch slowly",
+     "count": 10,
+     "aliases": [
+      "scratch off slowly"
+     ]
+    },
+    {
+     "label": "check numbers twice",
+     "count": 9,
+     "aliases": [
+      "double check"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name something people do when the first snow falls",
+   "responses": [
+    {
+     "label": "take photos",
+     "count": 34,
+     "aliases": [
+      "pictures",
+      "post photos"
+     ]
+    },
+    {
+     "label": "drive slower",
+     "count": 24,
+     "aliases": [
+      "careful driving",
+      "slow down"
+     ]
+    },
+    {
+     "label": "make hot chocolate",
+     "count": 15,
+     "aliases": [
+      "cocoa",
+      "soup"
+     ]
+    },
+    {
+     "label": "check school closures",
+     "count": 11,
+     "aliases": [
+      "snow day watch",
+      "closures"
+     ]
+    },
+    {
+     "label": "shovel",
+     "count": 7,
+     "aliases": [
+      "clear sidewalk",
+      "salt driveway"
+     ]
+    },
+    {
+     "label": "build snowman",
+     "count": 5,
+     "aliases": [
+      "snowball fight"
+     ]
+    },
+    {
+     "label": "complain",
+     "count": 4,
+     "aliases": [
+      "gripe about winter"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a bike ride gets cut short",
+   "responses": [
+    {
+     "label": "flat tire",
+     "count": 32,
+     "aliases": [
+      "flat",
+      "chain fell off"
+     ]
+    },
+    {
+     "label": "rain",
+     "count": 24,
+     "aliases": [
+      "storm",
+      "weather"
+     ]
+    },
+    {
+     "label": "sore legs",
+     "count": 16,
+     "aliases": [
+      "tired",
+      "hills"
+     ]
+    },
+    {
+     "label": "getting lost",
+     "count": 11,
+     "aliases": [
+      "lost",
+      "wrong turn"
+     ]
+    },
+    {
+     "label": "phone battery died",
+     "count": 8,
+     "aliases": [
+      "dead phone",
+      "no gps"
+     ]
+    },
+    {
+     "label": "hungry",
+     "count": 5,
+     "aliases": [
+      "no snacks",
+      "water"
+     ]
+    },
+    {
+     "label": "dark",
+     "count": 4,
+     "aliases": [
+      "sunset",
+      "no lights"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a classroom feel chaotic",
+   "responses": [
+    {
+     "label": "substitute teacher",
+     "count": 30,
+     "aliases": [
+      "sub teacher",
+      "substitute"
+     ]
+    },
+    {
+     "label": "Friday afternoon",
+     "count": 22,
+     "aliases": [
+      "friday",
+      "before break"
+     ]
+    },
+    {
+     "label": "group projects",
+     "count": 18,
+     "aliases": [
+      "group work"
+     ]
+    },
+    {
+     "label": "fire drill",
+     "count": 12,
+     "aliases": [
+      "alarm",
+      "drill"
+     ]
+    },
+    {
+     "label": "class pet escaped",
+     "count": 8,
+     "aliases": [
+      "hamster loose"
+     ]
+    },
+    {
+     "label": "sugar rush",
+     "count": 6,
+     "aliases": [
+      "cupcakes",
+      "birthday treats"
+     ]
+    },
+    {
+     "label": "rain indoors recess",
+     "count": 4,
+     "aliases": [
+      "indoor recess"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing people do with a gift card",
+   "responses": [
+    {
+     "label": "forget in wallet",
+     "count": 27,
+     "aliases": [
+      "forgot it",
+      "wallet"
+     ]
+    },
+    {
+     "label": "spend immediately",
+     "count": 22,
+     "aliases": [
+      "use right away",
+      "shopping spree"
+     ]
+    },
+    {
+     "label": "save for sale",
+     "count": 18,
+     "aliases": [
+      "wait for sale"
+     ]
+    },
+    {
+     "label": "regift",
+     "count": 13,
+     "aliases": [
+      "give away",
+      "pass along"
+     ]
+    },
+    {
+     "label": "buy something practical",
+     "count": 9,
+     "aliases": [
+      "groceries",
+      "essentials"
+     ]
+    },
+    {
+     "label": "lose it",
+     "count": 6,
+     "aliases": [
+      "lost card"
+     ]
+    },
+    {
+     "label": "check balance repeatedly",
+     "count": 5,
+     "aliases": [
+      "balance check"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that gets harder to open",
+   "responses": [
+    {
+     "label": "jars",
+     "count": 25,
+     "aliases": [
+      "pickle jar",
+      "jar lid"
+     ]
+    },
+    {
+     "label": "plastic packaging",
+     "count": 20,
+     "aliases": [
+      "clamshell packaging",
+      "plastic wrap"
+     ]
+    },
+    {
+     "label": "childproof caps",
+     "count": 17,
+     "aliases": [
+      "medicine bottles",
+      "pill bottles"
+     ]
+    },
+    {
+     "label": "paint cans",
+     "count": 15,
+     "aliases": [
+      "paint can lid"
+     ]
+    },
+    {
+     "label": "frozen zipper",
+     "count": 11,
+     "aliases": [
+      "stuck zipper",
+      "zipper"
+     ]
+    },
+    {
+     "label": "envelope",
+     "count": 7,
+     "aliases": [
+      "sealed envelope"
+     ]
+    },
+    {
+     "label": "stuck window",
+     "count": 5,
+     "aliases": [
+      "window painted shut",
+      "door"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a movie sequel disappoints",
+   "responses": [
+    {
+     "label": "recast actors",
+     "count": 23,
+     "aliases": [
+      "new actors",
+      "different cast"
+     ]
+    },
+    {
+     "label": "same plot",
+     "count": 19,
+     "aliases": [
+      "rehash",
+      "copy"
+     ]
+    },
+    {
+     "label": "too long",
+     "count": 16,
+     "aliases": [
+      "runtime",
+      "bloated"
+     ]
+    },
+    {
+     "label": "bad CGI",
+     "count": 14,
+     "aliases": [
+      "special effects",
+      "cgi"
+     ]
+    },
+    {
+     "label": "beloved character dies",
+     "count": 11,
+     "aliases": [
+      "character death"
+     ]
+    },
+    {
+     "label": "cash grab feeling",
+     "count": 9,
+     "aliases": [
+      "money grab",
+      "rushed"
+     ]
+    },
+    {
+     "label": "no heart",
+     "count": 8,
+     "aliases": [
+      "soulless",
+      "missing magic"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do at a rest stop",
+   "responses": [
+    {
+     "label": "bathroom",
+     "count": 21,
+     "aliases": [
+      "restroom",
+      "pee break"
+     ]
+    },
+    {
+     "label": "stretch legs",
+     "count": 18,
+     "aliases": [
+      "stretch",
+      "walk around"
+     ]
+    },
+    {
+     "label": "buy snacks",
+     "count": 16,
+     "aliases": [
+      "snacks",
+      "coffee"
+     ]
+    },
+    {
+     "label": "check map",
+     "count": 14,
+     "aliases": [
+      "gps",
+      "route check"
+     ]
+    },
+    {
+     "label": "let dog out",
+     "count": 12,
+     "aliases": [
+      "dog break",
+      "pet relief"
+     ]
+    },
+    {
+     "label": "nap",
+     "count": 10,
+     "aliases": [
+      "power nap",
+      "sleep"
+     ]
+    },
+    {
+     "label": "vending machine",
+     "count": 9,
+     "aliases": [
+      "vending snacks",
+      "drinks"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name a food that tastes better the next day",
+   "responses": [
+    {
+     "label": "pizza",
+     "count": 35,
+     "aliases": [
+      "leftover pizza",
+      "cold pizza"
+     ]
+    },
+    {
+     "label": "chili",
+     "count": 24,
+     "aliases": [
+      "chili con carne"
+     ]
+    },
+    {
+     "label": "lasagna",
+     "count": 15,
+     "aliases": [
+      "pasta bake"
+     ]
+    },
+    {
+     "label": "soup",
+     "count": 11,
+     "aliases": [
+      "stew"
+     ]
+    },
+    {
+     "label": "fried chicken",
+     "count": 7,
+     "aliases": [
+      "cold chicken"
+     ]
+    },
+    {
+     "label": "curry",
+     "count": 5,
+     "aliases": [
+      "indian food"
+     ]
+    },
+    {
+     "label": "spaghetti",
+     "count": 3,
+     "aliases": [
+      "pasta"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something you do while waiting for water to boil",
+   "responses": [
+    {
+     "label": "check your phone",
+     "count": 32,
+     "aliases": [
+      "scroll phone",
+      "look at phone"
+     ]
+    },
+    {
+     "label": "prep ingredients",
+     "count": 23,
+     "aliases": [
+      "chop vegetables",
+      "cut veggies"
+     ]
+    },
+    {
+     "label": "wash dishes",
+     "count": 16,
+     "aliases": [
+      "clean up"
+     ]
+    },
+    {
+     "label": "stare at the pot",
+     "count": 12,
+     "aliases": [
+      "watch the pot",
+      "watch water"
+     ]
+    },
+    {
+     "label": "set the table",
+     "count": 8,
+     "aliases": [
+      "get plates out"
+     ]
+    },
+    {
+     "label": "snack",
+     "count": 5,
+     "aliases": [
+      "eat a snack"
+     ]
+    },
+    {
+     "label": "dance",
+     "count": 4,
+     "aliases": [
+      "sing"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a place where you always lose track of time",
+   "responses": [
+    {
+     "label": "casino",
+     "count": 30,
+     "aliases": [
+      "slot machines"
+     ]
+    },
+    {
+     "label": "bookstore",
+     "count": 22,
+     "aliases": [
+      "book shop",
+      "library"
+     ]
+    },
+    {
+     "label": "social media",
+     "count": 18,
+     "aliases": [
+      "scrolling",
+      "phone"
+     ]
+    },
+    {
+     "label": "shower",
+     "count": 12,
+     "aliases": [
+      "hot shower"
+     ]
+    },
+    {
+     "label": "big box store",
+     "count": 8,
+     "aliases": [
+      "store",
+      "shopping",
+      "target run"
+     ]
+    },
+    {
+     "label": "video games",
+     "count": 6,
+     "aliases": [
+      "gaming"
+     ]
+    },
+    {
+     "label": "garden",
+     "count": 4,
+     "aliases": [
+      "gardening"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something a toddler will put in their mouth",
+   "responses": [
+    {
+     "label": "dirt",
+     "count": 27,
+     "aliases": [
+      "soil",
+      "sand"
+     ]
+    },
+    {
+     "label": "toys",
+     "count": 22,
+     "aliases": [
+      "toy blocks",
+      "blocks"
+     ]
+    },
+    {
+     "label": "crayons",
+     "count": 18,
+     "aliases": [
+      "crayon",
+      "markers"
+     ]
+    },
+    {
+     "label": "keys",
+     "count": 13,
+     "aliases": [
+      "car keys"
+     ]
+    },
+    {
+     "label": "shoes",
+     "count": 9,
+     "aliases": [
+      "your shoe"
+     ]
+    },
+    {
+     "label": "pet food",
+     "count": 6,
+     "aliases": [
+      "dog food"
+     ]
+    },
+    {
+     "label": "coins",
+     "count": 5,
+     "aliases": [
+      "change",
+      "penny"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a smell that instantly takes you back to childhood",
+   "responses": [
+    {
+     "label": "fresh cut grass",
+     "count": 25,
+     "aliases": [
+      "mowed lawn",
+      "grass"
+     ]
+    },
+    {
+     "label": "cookies baking",
+     "count": 20,
+     "aliases": [
+      "baking cookies"
+     ]
+    },
+    {
+     "label": "sunscreen",
+     "count": 17,
+     "aliases": [
+      "pool chlorine",
+      "chlorine"
+     ]
+    },
+    {
+     "label": "crayons",
+     "count": 15,
+     "aliases": [
+      "crayon smell"
+     ]
+    },
+    {
+     "label": "rain",
+     "count": 11,
+     "aliases": [
+      "rain on pavement"
+     ]
+    },
+    {
+     "label": "grandma's house",
+     "count": 7,
+     "aliases": [
+      "grandparents house"
+     ]
+    },
+    {
+     "label": "school cafeteria",
+     "count": 5,
+     "aliases": [
+      "lunchroom"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people pretend to understand",
+   "responses": [
+    {
+     "label": "wine",
+     "count": 23,
+     "aliases": [
+      "wine tasting"
+     ]
+    },
+    {
+     "label": "taxes",
+     "count": 19,
+     "aliases": [
+      "tax forms"
+     ]
+    },
+    {
+     "label": "art",
+     "count": 17,
+     "aliases": [
+      "modern art",
+      "abstract art"
+     ]
+    },
+    {
+     "label": "cryptocurrency",
+     "count": 15,
+     "aliases": [
+      "crypto",
+      "bitcoin"
+     ]
+    },
+    {
+     "label": "car repairs",
+     "count": 11,
+     "aliases": [
+      "mechanic talk"
+     ]
+    },
+    {
+     "label": "opera",
+     "count": 8,
+     "aliases": [
+      "classical music"
+     ]
+    },
+    {
+     "label": "stock market",
+     "count": 7,
+     "aliases": [
+      "stocks",
+      "investing"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that gets harder as you get older",
+   "responses": [
+    {
+     "label": "getting up off the floor",
+     "count": 21,
+     "aliases": [
+      "standing up",
+      "knees"
+     ]
+    },
+    {
+     "label": "reading small print",
+     "count": 18,
+     "aliases": [
+      "small text",
+      "menus"
+     ]
+    },
+    {
+     "label": "staying up late",
+     "count": 16,
+     "aliases": [
+      "all nighter"
+     ]
+    },
+    {
+     "label": "remembering names",
+     "count": 14,
+     "aliases": [
+      "names"
+     ]
+    },
+    {
+     "label": "recovering from a workout",
+     "count": 12,
+     "aliases": [
+      "soreness",
+      "hangover"
+     ]
+    },
+    {
+     "label": "learning technology",
+     "count": 10,
+     "aliases": [
+      "new phone",
+      "computers"
+     ]
+    },
+    {
+     "label": "sleeping through the night",
+     "count": 9,
+     "aliases": [
+      "sleep"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name a holiday tradition that causes arguments",
+   "responses": [
+    {
+     "label": "gift giving",
+     "count": 34,
+     "aliases": [
+      "presents",
+      "who buys gifts"
+     ]
+    },
+    {
+     "label": "where to celebrate",
+     "count": 24,
+     "aliases": [
+      "whose house",
+      "in laws"
+     ]
+    },
+    {
+     "label": "menu",
+     "count": 15,
+     "aliases": [
+      "what to cook",
+      "food"
+     ]
+    },
+    {
+     "label": "decorations",
+     "count": 11,
+     "aliases": [
+      "when to decorate",
+      "tree"
+     ]
+    },
+    {
+     "label": "travel",
+     "count": 8,
+     "aliases": [
+      "driving",
+      "flying"
+     ]
+    },
+    {
+     "label": "seating arrangement",
+     "count": 5,
+     "aliases": [
+      "seating",
+      "who sits where"
+     ]
+    },
+    {
+     "label": "gift budget",
+     "count": 3,
+     "aliases": [
+      "spending",
+      "money"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that ruins a beach day",
+   "responses": [
+    {
+     "label": "rain",
+     "count": 32,
+     "aliases": [
+      "storm",
+      "thunderstorm"
+     ]
+    },
+    {
+     "label": "jellyfish",
+     "count": 24,
+     "aliases": [
+      "jelly fish",
+      "sting"
+     ]
+    },
+    {
+     "label": "sunburn",
+     "count": 16,
+     "aliases": [
+      "burn",
+      "burned"
+     ]
+    },
+    {
+     "label": "crowds",
+     "count": 11,
+     "aliases": [
+      "too many people"
+     ]
+    },
+    {
+     "label": "cold water",
+     "count": 8,
+     "aliases": [
+      "freezing water"
+     ]
+    },
+    {
+     "label": "forgetting sunscreen",
+     "count": 5,
+     "aliases": [
+      "no sunscreen",
+      "towel"
+     ]
+    },
+    {
+     "label": "seagulls stealing food",
+     "count": 4,
+     "aliases": [
+      "seagull",
+      "birds"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a job where a uniform matters most",
+   "responses": [
+    {
+     "label": "pilot",
+     "count": 30,
+     "aliases": [
+      "airline pilot"
+     ]
+    },
+    {
+     "label": "surgeon",
+     "count": 22,
+     "aliases": [
+      "doctor",
+      "scrubs"
+     ]
+    },
+    {
+     "label": "firefighter",
+     "count": 18,
+     "aliases": [
+      "fireman",
+      "gear"
+     ]
+    },
+    {
+     "label": "police officer",
+     "count": 12,
+     "aliases": [
+      "cop",
+      "police"
+     ]
+    },
+    {
+     "label": "chef",
+     "count": 8,
+     "aliases": [
+      "cook",
+      "chef whites"
+     ]
+    },
+    {
+     "label": "referee",
+     "count": 6,
+     "aliases": [
+      "umpire"
+     ]
+    },
+    {
+     "label": "flight attendant",
+     "count": 4,
+     "aliases": [
+      "stewardess"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people whisper about at work",
+   "responses": [
+    {
+     "label": "layoffs",
+     "count": 27,
+     "aliases": [
+      "job cuts",
+      "firings"
+     ]
+    },
+    {
+     "label": "salary",
+     "count": 22,
+     "aliases": [
+      "pay",
+      "raises"
+     ]
+    },
+    {
+     "label": "boss",
+     "count": 18,
+     "aliases": [
+      "manager",
+      "supervisor"
+     ]
+    },
+    {
+     "label": "coworker drama",
+     "count": 13,
+     "aliases": [
+      "drama",
+      "gossip"
+     ]
+    },
+    {
+     "label": "promotions",
+     "count": 9,
+     "aliases": [
+      "who got promoted"
+     ]
+    },
+    {
+     "label": "secret project",
+     "count": 6,
+     "aliases": [
+      "reorg",
+      "restructuring"
+     ]
+    },
+    {
+     "label": "quitting",
+     "count": 5,
+     "aliases": [
+      "job hunt",
+      "new job"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that gets passed down in families",
+   "responses": [
+    {
+     "label": "recipes",
+     "count": 25,
+     "aliases": [
+      "recipe cards",
+      "grandma recipes"
+     ]
+    },
+    {
+     "label": "jewelry",
+     "count": 20,
+     "aliases": [
+      "ring",
+      "necklace",
+      "watch"
+     ]
+    },
+    {
+     "label": "furniture",
+     "count": 17,
+     "aliases": [
+      "table",
+      "china cabinet"
+     ]
+    },
+    {
+     "label": "stories",
+     "count": 15,
+     "aliases": [
+      "family stories",
+      "photos"
+     ]
+    },
+    {
+     "label": "house",
+     "count": 11,
+     "aliases": [
+      "family home",
+      "land"
+     ]
+    },
+    {
+     "label": "name",
+     "count": 7,
+     "aliases": [
+      "first name",
+      "middle name"
+     ]
+    },
+    {
+     "label": "nose",
+     "count": 5,
+     "aliases": [
+      "looks",
+      "traits"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a small apartment feel bigger",
+   "responses": [
+    {
+     "label": "mirrors",
+     "count": 23,
+     "aliases": [
+      "mirror"
+     ]
+    },
+    {
+     "label": "natural light",
+     "count": 19,
+     "aliases": [
+      "windows",
+      "sunlight"
+     ]
+    },
+    {
+     "label": "light paint",
+     "count": 17,
+     "aliases": [
+      "white walls",
+      "paint"
+     ]
+    },
+    {
+     "label": "decluttering",
+     "count": 14,
+     "aliases": [
+      "less stuff",
+      "minimal furniture"
+     ]
+    },
+    {
+     "label": "tall shelves",
+     "count": 11,
+     "aliases": [
+      "vertical storage",
+      "shelving"
+     ]
+    },
+    {
+     "label": "plants",
+     "count": 9,
+     "aliases": [
+      "houseplants"
+     ]
+    },
+    {
+     "label": "open layout",
+     "count": 7,
+     "aliases": [
+      "no walls",
+      "open floor plan"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a plant dies in someone's care",
+   "responses": [
+    {
+     "label": "overwatering",
+     "count": 21,
+     "aliases": [
+      "too much water"
+     ]
+    },
+    {
+     "label": "forgetting to water",
+     "count": 18,
+     "aliases": [
+      "neglect",
+      "no water"
+     ]
+    },
+    {
+     "label": "wrong light",
+     "count": 16,
+     "aliases": [
+      "not enough sun",
+      "too much sun"
+     ]
+    },
+    {
+     "label": "vacation",
+     "count": 14,
+     "aliases": [
+      "no one watered it",
+      "travel"
+     ]
+    },
+    {
+     "label": "cat ate it",
+     "count": 12,
+     "aliases": [
+      "pet knocked it over",
+      "cat"
+     ]
+    },
+    {
+     "label": "wrong pot",
+     "count": 10,
+     "aliases": [
+      "no drainage",
+      "root rot"
+     ]
+    },
+    {
+     "label": "winter cold",
+     "count": 9,
+     "aliases": [
+      "frost",
+      "freeze"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name a chore that is oddly satisfying",
+   "responses": [
+    {
+     "label": "pressure washing",
+     "count": 35,
+     "aliases": [
+      "power washing"
+     ]
+    },
+    {
+     "label": "vacuuming lines",
+     "count": 23,
+     "aliases": [
+      "vacuum lines",
+      "carpet lines"
+     ]
+    },
+    {
+     "label": "organizing pantry",
+     "count": 16,
+     "aliases": [
+      "pantry organization",
+      "labels"
+     ]
+    },
+    {
+     "label": "mowing stripes",
+     "count": 11,
+     "aliases": [
+      "lawn stripes",
+      "mowing"
+     ]
+    },
+    {
+     "label": "cleaning grout",
+     "count": 7,
+     "aliases": [
+      "scrubbing tile",
+      "grout"
+     ]
+    },
+    {
+     "label": "peeling paint",
+     "count": 5,
+     "aliases": [
+      "peeling",
+      "scraping"
+     ]
+    },
+    {
+     "label": "folding towels",
+     "count": 3,
+     "aliases": [
+      "linen closet",
+      "towels"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a soup better",
+   "responses": [
+    {
+     "label": "crusty bread",
+     "count": 32,
+     "aliases": [
+      "bread for dipping",
+      "rolls"
+     ]
+    },
+    {
+     "label": "fresh herbs",
+     "count": 24,
+     "aliases": [
+      "herbs",
+      "parsley",
+      "cilantro"
+     ]
+    },
+    {
+     "label": "cheese on top",
+     "count": 16,
+     "aliases": [
+      "grated cheese",
+      "parmesan"
+     ]
+    },
+    {
+     "label": "hot sauce",
+     "count": 11,
+     "aliases": [
+      "spice",
+      "red pepper flakes"
+     ]
+    },
+    {
+     "label": "cream",
+     "count": 8,
+     "aliases": [
+      "heavy cream",
+      "butter"
+     ]
+    },
+    {
+     "label": "lemon squeeze",
+     "count": 5,
+     "aliases": [
+      "lemon",
+      "acid"
+     ]
+    },
+    {
+     "label": "second day",
+     "count": 4,
+     "aliases": [
+      "leftovers",
+      "reheated"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a phone battery dies fast",
+   "responses": [
+    {
+     "label": "old battery",
+     "count": 30,
+     "aliases": [
+      "battery age",
+      "worn battery"
+     ]
+    },
+    {
+     "label": "too many apps",
+     "count": 22,
+     "aliases": [
+      "background apps",
+      "apps running"
+     ]
+    },
+    {
+     "label": "bright screen",
+     "count": 18,
+     "aliases": [
+      "brightness",
+      "screen on"
+     ]
+    },
+    {
+     "label": "cold weather",
+     "count": 12,
+     "aliases": [
+      "cold",
+      "heat"
+     ]
+    },
+    {
+     "label": "bad signal",
+     "count": 8,
+     "aliases": [
+      "searching for signal",
+      "roaming"
+     ]
+    },
+    {
+     "label": "videos",
+     "count": 6,
+     "aliases": [
+      "streaming",
+      "gaming"
+     ]
+    },
+    {
+     "label": "location services",
+     "count": 4,
+     "aliases": [
+      "gps",
+      "bluetooth"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do with a broken umbrella",
+   "responses": [
+    {
+     "label": "throw it away",
+     "count": 28,
+     "aliases": [
+      "trash",
+      "toss it"
+     ]
+    },
+    {
+     "label": "leave it by door",
+     "count": 22,
+     "aliases": [
+      "forget it",
+      "entryway"
+     ]
+    },
+    {
+     "label": "keep using anyway",
+     "count": 17,
+     "aliases": [
+      "use broken",
+      "one side flaps"
+     ]
+    },
+    {
+     "label": "fix with tape",
+     "count": 13,
+     "aliases": [
+      "tape repair",
+      "duct tape"
+     ]
+    },
+    {
+     "label": "turn into costume",
+     "count": 9,
+     "aliases": [
+      "craft project",
+      "costume prop"
+     ]
+    },
+    {
+     "label": "donate",
+     "count": 6,
+     "aliases": [
+      "give away"
+     ]
+    },
+    {
+     "label": "use as cane",
+     "count": 5,
+     "aliases": [
+      "walking stick",
+      "sword fighting"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that is always out of stock",
+   "responses": [
+    {
+     "label": "toilet paper in a storm",
+     "count": 25,
+     "aliases": [
+      "toilet paper",
+      "panic buying"
+     ]
+    },
+    {
+     "label": "eggs during shortage",
+     "count": 20,
+     "aliases": [
+      "eggs"
+     ]
+    },
+    {
+     "label": "popular toy at Christmas",
+     "count": 17,
+     "aliases": [
+      "hot toy",
+      "holiday toy"
+     ]
+    },
+    {
+     "label": "hand sanitizer",
+     "count": 15,
+     "aliases": [
+      "sanitizer",
+      "wipes"
+     ]
+    },
+    {
+     "label": "lumber",
+     "count": 11,
+     "aliases": [
+      "plywood",
+      "building supplies"
+     ]
+    },
+    {
+     "label": "your size in shoes",
+     "count": 7,
+     "aliases": [
+      "shoe size",
+      "sizes"
+     ]
+    },
+    {
+     "label": "concert tickets",
+     "count": 5,
+     "aliases": [
+      "tickets",
+      "sold out shows"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a dentist visit dreaded",
+   "responses": [
+    {
+     "label": "drill sound",
+     "count": 24,
+     "aliases": [
+      "drill",
+      "drilling"
+     ]
+    },
+    {
+     "label": "needles",
+     "count": 19,
+     "aliases": [
+      "shots",
+      "numbing shot"
+     ]
+    },
+    {
+     "label": "cost",
+     "count": 16,
+     "aliases": [
+      "bill",
+      "price"
+     ]
+    },
+    {
+     "label": "gagging",
+     "count": 14,
+     "aliases": [
+      "gag reflex",
+      "x rays"
+     ]
+    },
+    {
+     "label": "lectures about flossing",
+     "count": 11,
+     "aliases": [
+      "floss lecture",
+      "scolding"
+     ]
+    },
+    {
+     "label": "waiting room",
+     "count": 9,
+     "aliases": [
+      "wait",
+      "delay"
+     ]
+    },
+    {
+     "label": "taste of polish",
+     "count": 7,
+     "aliases": [
+      "fluoride",
+      "gritty paste"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do with a parking ticket",
+   "responses": [
+    {
+     "label": "pay it",
+     "count": 20,
+     "aliases": [
+      "pay online",
+      "pay the fine"
+     ]
+    },
+    {
+     "label": "contest it",
+     "count": 17,
+     "aliases": [
+      "fight it",
+      "appeal",
+      "court"
+     ]
+    },
+    {
+     "label": "forget it in glove box",
+     "count": 15,
+     "aliases": [
+      "forget it",
+      "lose it"
+     ]
+    },
+    {
+     "label": "ignore it",
+     "count": 14,
+     "aliases": [
+      "ignore hoping it goes away",
+      "do nothing"
+     ]
+    },
+    {
+     "label": "pay late with fees",
+     "count": 12,
+     "aliases": [
+      "late fees",
+      "pay late"
+     ]
+    },
+    {
+     "label": "ask friends for advice",
+     "count": 11,
+     "aliases": [
+      "ask around",
+      "advice"
+     ]
+    },
+    {
+     "label": "frame the first one",
+     "count": 11,
+     "aliases": [
+      "frame it",
+      "keep as souvenir"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name something you'd find in a teacher's desk drawer",
+   "responses": [
+    {
+     "label": "pens",
+     "count": 34,
+     "aliases": [
+      "markers",
+      "red pen"
+     ]
+    },
+    {
+     "label": "candy",
+     "count": 22,
+     "aliases": [
+      "mints",
+      "gum"
+     ]
+    },
+    {
+     "label": "sticky notes",
+     "count": 17,
+     "aliases": [
+      "post its",
+      "sticky note"
+     ]
+    },
+    {
+     "label": "paper clips",
+     "count": 12,
+     "aliases": [
+      "rubber bands",
+      "tape"
+     ]
+    },
+    {
+     "label": "hand sanitizer",
+     "count": 8,
+     "aliases": [
+      "lotion"
+     ]
+    },
+    {
+     "label": "spare change",
+     "count": 4,
+     "aliases": [
+      "coins"
+     ]
+    },
+    {
+     "label": "confiscated toys",
+     "count": 3,
+     "aliases": [
+      "confiscated phone"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason someone calls in sick when they're not",
+   "responses": [
+    {
+     "label": "tired",
+     "count": 31,
+     "aliases": [
+      "exhausted",
+      "need sleep"
+     ]
+    },
+    {
+     "label": "nice weather",
+     "count": 24,
+     "aliases": [
+      "beach day",
+      "sunny day"
+     ]
+    },
+    {
+     "label": "hangover",
+     "count": 16,
+     "aliases": [
+      "drank too much"
+     ]
+    },
+    {
+     "label": "errands",
+     "count": 11,
+     "aliases": [
+      "appointments",
+      "stuff to do"
+     ]
+    },
+    {
+     "label": "interview",
+     "count": 8,
+     "aliases": [
+      "job interview"
+     ]
+    },
+    {
+     "label": "concert",
+     "count": 6,
+     "aliases": [
+      "game tickets",
+      "tickets"
+     ]
+    },
+    {
+     "label": "mental health day",
+     "count": 4,
+     "aliases": [
+      "burned out",
+      "stressed"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that ruins a picnic",
+   "responses": [
+    {
+     "label": "rain",
+     "count": 30,
+     "aliases": [
+      "storm",
+      "thunderstorm"
+     ]
+    },
+    {
+     "label": "ants",
+     "count": 23,
+     "aliases": [
+      "bugs",
+      "insects"
+     ]
+    },
+    {
+     "label": "bees",
+     "count": 17,
+     "aliases": [
+      "wasps"
+     ]
+    },
+    {
+     "label": "wind",
+     "count": 12,
+     "aliases": [
+      "gusts"
+     ]
+    },
+    {
+     "label": "forgetting plates",
+     "count": 8,
+     "aliases": [
+      "no utensils",
+      "forgot forks"
+     ]
+    },
+    {
+     "label": "soggy sandwiches",
+     "count": 6,
+     "aliases": [
+      "wet food"
+     ]
+    },
+    {
+     "label": "sunburn",
+     "count": 4,
+     "aliases": [
+      "heat",
+      "too hot"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a job that looks easy until you try it",
+   "responses": [
+    {
+     "label": "teaching",
+     "count": 28,
+     "aliases": [
+      "teacher",
+      "substitute teaching"
+     ]
+    },
+    {
+     "label": "waitressing",
+     "count": 22,
+     "aliases": [
+      "waiting tables",
+      "server"
+     ]
+    },
+    {
+     "label": "plumbing",
+     "count": 17,
+     "aliases": [
+      "plumber"
+     ]
+    },
+    {
+     "label": "roofing",
+     "count": 13,
+     "aliases": [
+      "roofing a house"
+     ]
+    },
+    {
+     "label": "parenting",
+     "count": 9,
+     "aliases": [
+      "being a parent",
+      "mom"
+     ]
+    },
+    {
+     "label": "stand up comedy",
+     "count": 6,
+     "aliases": [
+      "comedy",
+      "comedian"
+     ]
+    },
+    {
+     "label": "moving furniture",
+     "count": 5,
+     "aliases": [
+      "mover",
+      "moving"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people collect but never use",
+   "responses": [
+    {
+     "label": "candles",
+     "count": 26,
+     "aliases": [
+      "fancy candles"
+     ]
+    },
+    {
+     "label": "notebooks",
+     "count": 20,
+     "aliases": [
+      "journals",
+      "blank notebooks"
+     ]
+    },
+    {
+     "label": "mugs",
+     "count": 17,
+     "aliases": [
+      "coffee mugs"
+     ]
+    },
+    {
+     "label": "stickers",
+     "count": 15,
+     "aliases": [
+      "sticker collection"
+     ]
+    },
+    {
+     "label": "tote bags",
+     "count": 11,
+     "aliases": [
+      "reusable bags"
+     ]
+    },
+    {
+     "label": "hot sauce",
+     "count": 7,
+     "aliases": [
+      "sauces"
+     ]
+    },
+    {
+     "label": "wine",
+     "count": 4,
+     "aliases": [
+      "bottles of wine"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a sound that wakes you up instantly",
+   "responses": [
+    {
+     "label": "alarm clock",
+     "count": 24,
+     "aliases": [
+      "alarm",
+      "phone alarm"
+     ]
+    },
+    {
+     "label": "baby crying",
+     "count": 19,
+     "aliases": [
+      "crying baby",
+      "kid crying"
+     ]
+    },
+    {
+     "label": "smoke detector",
+     "count": 17,
+     "aliases": [
+      "smoke alarm",
+      "beeping"
+     ]
+    },
+    {
+     "label": "thunder",
+     "count": 14,
+     "aliases": [
+      "storm"
+     ]
+    },
+    {
+     "label": "dog barking",
+     "count": 11,
+     "aliases": [
+      "dog",
+      "neighbor dog"
+     ]
+    },
+    {
+     "label": "phone ringing",
+     "count": 8,
+     "aliases": [
+      "ringtone"
+     ]
+    },
+    {
+     "label": "car alarm",
+     "count": 7,
+     "aliases": [
+      "car horn"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that expires before you finish it",
+   "responses": [
+    {
+     "label": "milk",
+     "count": 20,
+     "aliases": [
+      "gallon of milk"
+     ]
+    },
+    {
+     "label": "bread",
+     "count": 17,
+     "aliases": [
+      "loaf of bread"
+     ]
+    },
+    {
+     "label": "salad greens",
+     "count": 15,
+     "aliases": [
+      "lettuce",
+      "spinach",
+      "bagged salad"
+     ]
+    },
+    {
+     "label": "berries",
+     "count": 14,
+     "aliases": [
+      "strawberries",
+      "blueberries"
+     ]
+    },
+    {
+     "label": "leftovers",
+     "count": 12,
+     "aliases": [
+      "takeout leftovers"
+     ]
+    },
+    {
+     "label": "yogurt",
+     "count": 11,
+     "aliases": [
+      "greek yogurt"
+     ]
+    },
+    {
+     "label": "juice",
+     "count": 11,
+     "aliases": [
+      "orange juice"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name something you'd find under a car seat",
+   "responses": [
+    {
+     "label": "french fries",
+     "count": 35,
+     "aliases": [
+      "fries",
+      "old fries"
+     ]
+    },
+    {
+     "label": "coins",
+     "count": 23,
+     "aliases": [
+      "change",
+      "quarters"
+     ]
+    },
+    {
+     "label": "water bottle",
+     "count": 16,
+     "aliases": [
+      "empty bottle",
+      "bottle"
+     ]
+    },
+    {
+     "label": "sunglasses",
+     "count": 11,
+     "aliases": [
+      "shades"
+     ]
+    },
+    {
+     "label": "receipts",
+     "count": 7,
+     "aliases": [
+      "old receipts",
+      "paper"
+     ]
+    },
+    {
+     "label": "toys",
+     "count": 5,
+     "aliases": [
+      "kid toys",
+      "crayons"
+     ]
+    },
+    {
+     "label": "phone charger",
+     "count": 3,
+     "aliases": [
+      "cable",
+      "cord"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a wedding guest leaves early",
+   "responses": [
+    {
+     "label": "kids at home",
+     "count": 32,
+     "aliases": [
+      "babysitter",
+      "kids"
+     ]
+    },
+    {
+     "label": "long drive",
+     "count": 24,
+     "aliases": [
+      "drive home",
+      "travel"
+     ]
+    },
+    {
+     "label": "open bar closed",
+     "count": 15,
+     "aliases": [
+      "bar closed",
+      "no drinks"
+     ]
+    },
+    {
+     "label": "work tomorrow",
+     "count": 11,
+     "aliases": [
+      "early morning",
+      "work"
+     ]
+    },
+    {
+     "label": "bad music",
+     "count": 8,
+     "aliases": [
+      "dj",
+      "music"
+     ]
+    },
+    {
+     "label": "tired feet",
+     "count": 6,
+     "aliases": [
+      "sore feet",
+      "shoes hurt"
+     ]
+    },
+    {
+     "label": "drama",
+     "count": 4,
+     "aliases": [
+      "family drama",
+      "fight"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a thunderstorm scary",
+   "responses": [
+    {
+     "label": "thunder",
+     "count": 30,
+     "aliases": [
+      "loud thunder",
+      "boom"
+     ]
+    },
+    {
+     "label": "lightning",
+     "count": 22,
+     "aliases": [
+      "lightning strike",
+      "flashes"
+     ]
+    },
+    {
+     "label": "power outage",
+     "count": 18,
+     "aliases": [
+      "lights out",
+      "power out"
+     ]
+    },
+    {
+     "label": "wind",
+     "count": 12,
+     "aliases": [
+      "gusts",
+      "howling wind"
+     ]
+    },
+    {
+     "label": "flooding",
+     "count": 8,
+     "aliases": [
+      "water rising",
+      "flood"
+     ]
+    },
+    {
+     "label": "trees falling",
+     "count": 6,
+     "aliases": [
+      "branches",
+      "falling tree"
+     ]
+    },
+    {
+     "label": "tornado siren",
+     "count": 4,
+     "aliases": [
+      "siren",
+      "warning"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing people do to look busy at work",
+   "responses": [
+    {
+     "label": "type fast",
+     "count": 28,
+     "aliases": [
+      "typing",
+      "keyboard"
+     ]
+    },
+    {
+     "label": "walk with papers",
+     "count": 22,
+     "aliases": [
+      "carry folder",
+      "walk fast"
+     ]
+    },
+    {
+     "label": "stare at spreadsheet",
+     "count": 17,
+     "aliases": [
+      "spreadsheet",
+      "screen"
+     ]
+    },
+    {
+     "label": "wear headphones",
+     "count": 13,
+     "aliases": [
+      "headphones on"
+     ]
+    },
+    {
+     "label": "sigh loudly",
+     "count": 9,
+     "aliases": [
+      "sighing",
+      "complain about workload"
+     ]
+    },
+    {
+     "label": "schedule fake meeting",
+     "count": 6,
+     "aliases": [
+      "calendar block"
+     ]
+    },
+    {
+     "label": "carry coffee",
+     "count": 5,
+     "aliases": [
+      "coffee run"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that gets better with age",
+   "responses": [
+    {
+     "label": "wine",
+     "count": 25,
+     "aliases": [
+      "red wine"
+     ]
+    },
+    {
+     "label": "cheese",
+     "count": 20,
+     "aliases": [
+      "aged cheese"
+     ]
+    },
+    {
+     "label": "cast iron pan",
+     "count": 17,
+     "aliases": [
+      "cast iron",
+      "skillet"
+     ]
+    },
+    {
+     "label": "leather jacket",
+     "count": 15,
+     "aliases": [
+      "leather boots",
+      "leather"
+     ]
+    },
+    {
+     "label": "friendships",
+     "count": 11,
+     "aliases": [
+      "friends",
+      "marriage"
+     ]
+    },
+    {
+     "label": "jeans",
+     "count": 7,
+     "aliases": [
+      "denim"
+     ]
+    },
+    {
+     "label": "wisdom",
+     "count": 5,
+     "aliases": [
+      "people",
+      "experience"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a place where you hear your name called",
+   "responses": [
+    {
+     "label": "doctor waiting room",
+     "count": 23,
+     "aliases": [
+      "waiting room",
+      "clinic"
+     ]
+    },
+    {
+     "label": "coffee shop",
+     "count": 19,
+     "aliases": [
+      "coffee counter",
+      "order pickup"
+     ]
+    },
+    {
+     "label": "airport gate",
+     "count": 17,
+     "aliases": [
+      "gate",
+      "boarding"
+     ]
+    },
+    {
+     "label": "classroom",
+     "count": 14,
+     "aliases": [
+      "roll call",
+      "school"
+     ]
+    },
+    {
+     "label": "dmv",
+     "count": 11,
+     "aliases": [
+      "license office"
+     ]
+    },
+    {
+     "label": "restaurant host stand",
+     "count": 9,
+     "aliases": [
+      "host stand",
+      "table ready"
+     ]
+    },
+    {
+     "label": "pharmacy",
+     "count": 7,
+     "aliases": [
+      "prescription pickup"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people argue about on a road trip",
+   "responses": [
+    {
+     "label": "music",
+     "count": 21,
+     "aliases": [
+      "playlist",
+      "radio station"
+     ]
+    },
+    {
+     "label": "directions",
+     "count": 18,
+     "aliases": [
+      "navigation",
+      "getting lost"
+     ]
+    },
+    {
+     "label": "where to stop",
+     "count": 16,
+     "aliases": [
+      "rest stops",
+      "food stops"
+     ]
+    },
+    {
+     "label": "temperature",
+     "count": 14,
+     "aliases": [
+      "ac",
+      "heat",
+      "windows"
+     ]
+    },
+    {
+     "label": "driving speed",
+     "count": 12,
+     "aliases": [
+      "speed",
+      "slow driver"
+     ]
+    },
+    {
+     "label": "seat space",
+     "count": 10,
+     "aliases": [
+      "legroom",
+      "back seat"
+     ]
+    },
+    {
+     "label": "snacks",
+     "count": 9,
+     "aliases": [
+      "snack choices"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name something you'd hear in a hardware store",
+   "responses": [
+    {
+     "label": "asking where things are",
+     "count": 34,
+     "aliases": [
+      "directions",
+      "aisle help",
+      "where is it",
+      "asking for help"
+     ]
+    },
+    {
+     "label": "project advice",
+     "count": 24,
+     "aliases": [
+      "how to fix it",
+      "advice"
+     ]
+    },
+    {
+     "label": "key cutting machine",
+     "count": 15,
+     "aliases": [
+      "key machine",
+      "keys"
+     ]
+    },
+    {
+     "label": "paint mixing",
+     "count": 11,
+     "aliases": [
+      "paint counter",
+      "color matching"
+     ]
+    },
+    {
+     "label": "lumber cutting",
+     "count": 7,
+     "aliases": [
+      "saw",
+      "cutting wood"
+     ]
+    },
+    {
+     "label": "beeping forklift",
+     "count": 5,
+     "aliases": [
+      "forklift"
+     ]
+    },
+    {
+     "label": "dog on leash",
+     "count": 4,
+     "aliases": [
+      "store dog"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a campfire story gets interrupted",
+   "responses": [
+    {
+     "label": "bathroom break",
+     "count": 32,
+     "aliases": [
+      "pee break",
+      "restroom"
+     ]
+    },
+    {
+     "label": "marshmallow fell in fire",
+     "count": 24,
+     "aliases": [
+      "burnt marshmallow",
+      "smore disaster"
+     ]
+    },
+    {
+     "label": "scary noise",
+     "count": 16,
+     "aliases": [
+      "noise in woods",
+      "animal sound"
+     ]
+    },
+    {
+     "label": "phone ringing",
+     "count": 11,
+     "aliases": [
+      "phone call",
+      "text"
+     ]
+    },
+    {
+     "label": "rain starting",
+     "count": 8,
+     "aliases": [
+      "drizzle",
+      "weather"
+     ]
+    },
+    {
+     "label": "kid falling asleep",
+     "count": 5,
+     "aliases": [
+      "sleepy kid"
+     ]
+    },
+    {
+     "label": "argument about details",
+     "count": 4,
+     "aliases": [
+      "fact checking",
+      "corrections"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a salad a meal",
+   "responses": [
+    {
+     "label": "grilled chicken",
+     "count": 30,
+     "aliases": [
+      "chicken",
+      "protein"
+     ]
+    },
+    {
+     "label": "hard boiled eggs",
+     "count": 22,
+     "aliases": [
+      "eggs"
+     ]
+    },
+    {
+     "label": "cheese",
+     "count": 18,
+     "aliases": [
+      "feta",
+      "goat cheese",
+      "shredded cheese"
+     ]
+    },
+    {
+     "label": "croutons",
+     "count": 12,
+     "aliases": [
+      "bread",
+      "crouton"
+     ]
+    },
+    {
+     "label": "avocado",
+     "count": 8,
+     "aliases": [
+      "avocado slices"
+     ]
+    },
+    {
+     "label": "nuts and seeds",
+     "count": 6,
+     "aliases": [
+      "nuts",
+      "seeds",
+      "sunflower seeds"
+     ]
+    },
+    {
+     "label": "hearty dressing",
+     "count": 4,
+     "aliases": [
+      "ranch",
+      "dressing"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing people do with a pumpkin after Halloween",
+   "responses": [
+    {
+     "label": "pie",
+     "count": 27,
+     "aliases": [
+      "pumpkin pie",
+      "baking"
+     ]
+    },
+    {
+     "label": "compost",
+     "count": 22,
+     "aliases": [
+      "compost pile",
+      "garden"
+     ]
+    },
+    {
+     "label": "feed wildlife",
+     "count": 18,
+     "aliases": [
+      "squirrels",
+      "birds",
+      "animals"
+     ]
+    },
+    {
+     "label": "seeds roasting",
+     "count": 13,
+     "aliases": [
+      "roasted seeds",
+      "pepitas"
+     ]
+    },
+    {
+     "label": "porch decoration till thanksgiving",
+     "count": 9,
+     "aliases": [
+      "keep on porch",
+      "fall decor"
+     ]
+    },
+    {
+     "label": "smash it",
+     "count": 6,
+     "aliases": [
+      "smash",
+      "throw away"
+     ]
+    },
+    {
+     "label": "soup",
+     "count": 5,
+     "aliases": [
+      "pumpkin soup"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that gets checked twice before bed",
+   "responses": [
+    {
+     "label": "door locks",
+     "count": 25,
+     "aliases": [
+      "locks",
+      "front door"
+     ]
+    },
+    {
+     "label": "alarm set",
+     "count": 20,
+     "aliases": [
+      "alarm clock",
+      "phone alarm"
+     ]
+    },
+    {
+     "label": "stove off",
+     "count": 17,
+     "aliases": [
+      "oven",
+      "appliances"
+     ]
+    },
+    {
+     "label": "kids asleep",
+     "count": 15,
+     "aliases": [
+      "check kids",
+      "children"
+     ]
+    },
+    {
+     "label": "phone charging",
+     "count": 11,
+     "aliases": [
+      "plugged in",
+      "charger"
+     ]
+    },
+    {
+     "label": "windows closed",
+     "count": 7,
+     "aliases": [
+      "windows",
+      "blinds"
+     ]
+    },
+    {
+     "label": "tomorrow weather",
+     "count": 5,
+     "aliases": [
+      "forecast",
+      "weather app"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a group photo takes forever",
+   "responses": [
+    {
+     "label": "someone blinked",
+     "count": 23,
+     "aliases": [
+      "blinking",
+      "eyes closed"
+     ]
+    },
+    {
+     "label": "arranging heights",
+     "count": 19,
+     "aliases": [
+      "short people front",
+      "positioning"
+     ]
+    },
+    {
+     "label": "timer issues",
+     "count": 16,
+     "aliases": [
+      "camera timer",
+      "phone setup"
+     ]
+    },
+    {
+     "label": "kids not looking",
+     "count": 14,
+     "aliases": [
+      "kids distracted",
+      "dog not looking"
+     ]
+    },
+    {
+     "label": "retakes for hair",
+     "count": 11,
+     "aliases": [
+      "hair fix",
+      "outfit fix"
+     ]
+    },
+    {
+     "label": "photographer swap",
+     "count": 9,
+     "aliases": [
+      "who takes it",
+      "asking stranger"
+     ]
+    },
+    {
+     "label": "bunny ears",
+     "count": 8,
+     "aliases": [
+      "pranks",
+      "silly faces"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people keep in a nightstand",
+   "responses": [
+    {
+     "label": "book",
+     "count": 20,
+     "aliases": [
+      "novel",
+      "reading book"
+     ]
+    },
+    {
+     "label": "glasses",
+     "count": 17,
+     "aliases": [
+      "reading glasses",
+      "eyeglasses"
+     ]
+    },
+    {
+     "label": "phone charger",
+     "count": 15,
+     "aliases": [
+      "cable",
+      "charger"
+     ]
+    },
+    {
+     "label": "water glass",
+     "count": 14,
+     "aliases": [
+      "water bottle",
+      "glass of water"
+     ]
+    },
+    {
+     "label": "tissues",
+     "count": 12,
+     "aliases": [
+      "tissue box"
+     ]
+    },
+    {
+     "label": "lotion",
+     "count": 11,
+     "aliases": [
+      "hand cream",
+      "lip balm"
+     ]
+    },
+    {
+     "label": "flashlight",
+     "count": 11,
+     "aliases": [
+      "torch",
+      "candles"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name something you'd bring to a potluck if you can't cook",
+   "responses": [
+    {
+     "label": "store bought pie",
+     "count": 36,
+     "aliases": [
+      "pie from store",
+      "bakery pie"
+     ]
+    },
+    {
+     "label": "chips and dip",
+     "count": 22,
+     "aliases": [
+      "chips",
+      "salsa"
+     ]
+    },
+    {
+     "label": "rotisserie chicken",
+     "count": 16,
+     "aliases": [
+      "store chicken"
+     ]
+    },
+    {
+     "label": "soda",
+     "count": 11,
+     "aliases": [
+      "drinks",
+      "lemonade"
+     ]
+    },
+    {
+     "label": "potato salad",
+     "count": 8,
+     "aliases": [
+      "deli salad",
+      "coleslaw"
+     ]
+    },
+    {
+     "label": "cookies",
+     "count": 4,
+     "aliases": [
+      "store cookies"
+     ]
+    },
+    {
+     "label": "ice",
+     "count": 3,
+     "aliases": [
+      "bag of ice"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that always breaks right after the warranty ends",
+   "responses": [
+    {
+     "label": "car",
+     "count": 33,
+     "aliases": [
+      "vehicle",
+      "transmission"
+     ]
+    },
+    {
+     "label": "washing machine",
+     "count": 23,
+     "aliases": [
+      "washer",
+      "laundry machine"
      ]
     },
     {
      "label": "refrigerator",
-     "count": 10,
+     "count": 16,
      "aliases": [
       "fridge"
      ]
     },
     {
-     "label": "stove",
-     "count": 10,
-     "aliases": [
-      "oven",
-      "range"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a topping for a hot dog",
-   "responses": [
-    {
-     "label": "mustard",
-     "count": 32,
-     "aliases": [
-      "yellow mustard"
-     ]
-    },
-    {
-     "label": "ketchup",
-     "count": 28,
-     "aliases": [
-      "catsup"
-     ]
-    },
-    {
-     "label": "relish",
-     "count": 18,
-     "aliases": [
-      "pickle relish"
-     ]
-    },
-    {
-     "label": "onions",
+     "label": "phone",
      "count": 12,
      "aliases": [
-      "diced onions"
+      "cell phone"
      ]
     },
     {
-     "label": "chili",
-     "count": 10,
+     "label": "dishwasher",
+     "count": 8,
      "aliases": [
-      "chili sauce"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something that hangs on a bathroom wall",
-   "responses": [
-    {
-     "label": "mirror",
-     "count": 48,
-     "aliases": []
-    },
-    {
-     "label": "towel",
-     "count": 28,
-     "aliases": [
-      "hand towel"
+      "dish washer"
      ]
     },
     {
-     "label": "picture",
-     "count": 12,
-     "aliases": [
-      "art",
-      "painting",
-      "photo"
-     ]
-    },
-    {
-     "label": "clock",
-     "count": 7,
-     "aliases": [
-      "wall clock"
-     ]
-    },
-    {
-     "label": "shelf",
+     "label": "water heater",
      "count": 5,
      "aliases": [
-      "shelves"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a drink served in a mug",
-   "responses": [
-    {
-     "label": "coffee",
-     "count": 58,
-     "aliases": [
-      "cup of coffee"
+      "hot water heater"
      ]
     },
     {
-     "label": "tea",
-     "count": 18,
-     "aliases": [
-      "hot tea"
-     ]
-    },
-    {
-     "label": "hot chocolate",
-     "count": 14,
-     "aliases": [
-      "cocoa",
-      "hot cocoa"
-     ]
-    },
-    {
-     "label": "apple cider",
-     "count": 6,
-     "aliases": [
-      "cider"
-     ]
-    },
-    {
-     "label": "latte",
-     "count": 4,
-     "aliases": [
-      "cafe latte"
-     ]
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name an animal you'd see at a zoo",
-   "responses": [
-    {
-     "label": "elephant",
-     "count": 38,
-     "aliases": [
-      "elephants",
-      "pachyderm"
-     ]
-    },
-    {
-     "label": "lion",
-     "count": 24,
-     "aliases": [
-      "lions",
-      "king of the jungle"
-     ]
-    },
-    {
-     "label": "giraffe",
-     "count": 16,
-     "aliases": [
-      "giraffes"
-     ]
-    },
-    {
-     "label": "monkey",
-     "count": 10,
-     "aliases": [
-      "monkeys",
-      "ape",
-      "chimp",
-      "chimpanzee"
-     ]
-    },
-    {
-     "label": "tiger",
-     "count": 7,
-     "aliases": [
-      "tigers"
-     ]
-    },
-    {
-     "label": "zebra",
-     "count": 5,
-     "aliases": [
-      "zebras"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you hear during a thunderstorm",
-   "responses": [
-    {
-     "label": "thunder",
-     "count": 58,
-     "aliases": [
-      "thunderclap",
-      "thunder clap",
-      "rumble of thunder"
-     ]
-    },
-    {
-     "label": "rain",
-     "count": 18,
-     "aliases": [
-      "rainfall",
-      "rain on the roof",
-      "pouring rain"
-     ]
-    },
-    {
-     "label": "wind",
-     "count": 10,
-     "aliases": [
-      "howling wind",
-      "gusts",
-      "wind blowing"
-     ]
-    },
-    {
-     "label": "hail",
-     "count": 7,
-     "aliases": [
-      "hailstones",
-      "ice pellets"
-     ]
-    },
-    {
-     "label": "a dog barking",
-     "count": 4,
-     "aliases": [
-      "dog barking",
-      "dogs barking",
-      "barking dog"
-     ]
-    },
-    {
-     "label": "sirens",
+     "label": "printer",
      "count": 3,
      "aliases": [
-      "siren",
-      "emergency sirens"
+      "copier"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a body part that gets sore after a long workout",
+   "prompt": "Name something people do at a red light",
    "responses": [
     {
-     "label": "legs",
-     "count": 42,
+     "label": "check phone",
+     "count": 31,
      "aliases": [
-      "leg",
-      "thighs",
-      "quads",
-      "calves"
+      "text",
+      "look at phone"
      ]
     },
     {
-     "label": "arms",
+     "label": "sing along",
      "count": 22,
      "aliases": [
-      "arm",
-      "biceps",
-      "triceps"
+      "sing to music",
+      "dance"
      ]
     },
     {
-     "label": "back",
-     "count": 14,
+     "label": "fix makeup",
+     "count": 17,
      "aliases": [
-      "lower back",
-      "upper back"
+      "lipstick",
+      "mirror"
      ]
     },
     {
-     "label": "shoulders",
-     "count": 10,
+     "label": "eat",
+     "count": 12,
      "aliases": [
-      "shoulder"
+      "snack",
+      "eat fries"
      ]
     },
     {
-     "label": "stomach",
-     "count": 7,
+     "label": "daydream",
+     "count": 8,
      "aliases": [
-      "abs",
-      "abdominals",
-      "core",
-      "belly"
+      "zone out",
+      "think"
      ]
     },
     {
-     "label": "neck",
-     "count": 5,
+     "label": "pick nose",
+     "count": 6,
      "aliases": [
-      "neck muscles"
+      "nose picking"
+     ]
+    },
+    {
+     "label": "wave at other drivers",
+     "count": 4,
+     "aliases": [
+      "people watch"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something you bring on a camping trip",
+   "prompt": "Name a food that's hard to eat gracefully",
    "responses": [
     {
-     "label": "tent",
-     "count": 48,
+     "label": "tacos",
+     "count": 28,
      "aliases": [
-      "a tent",
-      "camping tent"
+      "taco"
      ]
     },
     {
-     "label": "sleeping bag",
+     "label": "wings",
+     "count": 23,
+     "aliases": [
+      "chicken wings",
+      "hot wings"
+     ]
+    },
+    {
+     "label": "spaghetti",
+     "count": 17,
+     "aliases": [
+      "pasta",
+      "noodles"
+     ]
+    },
+    {
+     "label": "ribs",
+     "count": 13,
+     "aliases": [
+      "bbq ribs"
+     ]
+    },
+    {
+     "label": "corn on the cob",
+     "count": 9,
+     "aliases": [
+      "corn"
+     ]
+    },
+    {
+     "label": "burger",
+     "count": 6,
+     "aliases": [
+      "big burger",
+      "hamburger"
+     ]
+    },
+    {
+     "label": "soup dumplings",
+     "count": 4,
+     "aliases": [
+      "dumplings"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a long drive bearable",
+   "responses": [
+    {
+     "label": "music",
+     "count": 26,
+     "aliases": [
+      "playlist",
+      "songs",
+      "radio"
+     ]
+    },
+    {
+     "label": "podcasts",
+     "count": 21,
+     "aliases": [
+      "podcast",
+      "audiobook"
+     ]
+    },
+    {
+     "label": "snacks",
+     "count": 17,
+     "aliases": [
+      "road snacks",
+      "jerky"
+     ]
+    },
+    {
+     "label": "good company",
+     "count": 14,
+     "aliases": [
+      "passenger",
+      "friend"
+     ]
+    },
+    {
+     "label": "coffee",
+     "count": 10,
+     "aliases": [
+      "energy drink",
+      "soda"
+     ]
+    },
+    {
+     "label": "stops",
+     "count": 7,
+     "aliases": [
+      "rest stops",
+      "gas station snacks"
+     ]
+    },
+    {
+     "label": "cruise control",
+     "count": 5,
+     "aliases": [
+      "comfortable seat"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason to get up in the middle of the night",
+   "responses": [
+    {
+     "label": "bathroom",
+     "count": 24,
+     "aliases": [
+      "pee",
+      "need to pee"
+     ]
+    },
+    {
+     "label": "thirsty",
+     "count": 19,
+     "aliases": [
+      "glass of water",
+      "water"
+     ]
+    },
+    {
+     "label": "noise",
+     "count": 16,
+     "aliases": [
+      "strange noise",
+      "heard something"
+     ]
+    },
+    {
+     "label": "kid woke up",
+     "count": 14,
+     "aliases": [
+      "child crying",
+      "baby"
+     ]
+    },
+    {
+     "label": "too hot",
+     "count": 11,
+     "aliases": [
+      "sweating",
+      "hot"
+     ]
+    },
+    {
+     "label": "pet wants out",
+     "count": 9,
+     "aliases": [
+      "dog needs out",
+      "cat"
+     ]
+    },
+    {
+     "label": "forgot to lock door",
+     "count": 7,
+     "aliases": [
+      "check locks",
+      "alarm"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people keep in their car just in case",
+   "responses": [
+    {
+     "label": "jumper cables",
      "count": 20,
      "aliases": [
-      "sleeping bags",
-      "bedroll"
+      "jump cables",
+      "booster cables"
+     ]
+    },
+    {
+     "label": "blanket",
+     "count": 17,
+     "aliases": [
+      "emergency blanket"
      ]
     },
     {
      "label": "flashlight",
-     "count": 13,
-     "aliases": [
-      "torch",
-      "lantern",
-      "headlamp"
-     ]
-    },
-    {
-     "label": "cooler",
-     "count": 9,
-     "aliases": [
-      "ice chest",
-      "food cooler"
-     ]
-    },
-    {
-     "label": "bug spray",
-     "count": 6,
-     "aliases": [
-      "insect repellent",
-      "mosquito spray"
-     ]
-    },
-    {
-     "label": "camp chair",
-     "count": 4,
-     "aliases": [
-      "chair",
-      "folding chair",
-      "lawn chair"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a tree that loses its leaves in fall",
-   "responses": [
-    {
-     "label": "oak",
-     "count": 35,
-     "aliases": [
-      "oak tree",
-      "oaks"
-     ]
-    },
-    {
-     "label": "maple",
-     "count": 25,
-     "aliases": [
-      "maple tree",
-      "maples"
-     ]
-    },
-    {
-     "label": "elm",
-     "count": 16,
-     "aliases": [
-      "elm tree",
-      "elms"
-     ]
-    },
-    {
-     "label": "birch",
-     "count": 11,
-     "aliases": [
-      "birch tree",
-      "birches"
-     ]
-    },
-    {
-     "label": "poplar",
-     "count": 7,
-     "aliases": [
-      "poplar tree",
-      "poplars"
-     ]
-    },
-    {
-     "label": "aspen",
-     "count": 6,
-     "aliases": [
-      "aspen tree",
-      "aspens"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you do to cool off on a hot day",
-   "responses": [
-    {
-     "label": "go swimming",
-     "count": 40,
-     "aliases": [
-      "swim",
-      "swimming",
-      "take a swim",
-      "jump in the pool"
-     ]
-    },
-    {
-     "label": "drink cold water",
-     "count": 22,
-     "aliases": [
-      "drink water",
-      "have a cold drink",
-      "drink lemonade",
-      "hydrate"
-     ]
-    },
-    {
-     "label": "eat ice cream",
      "count": 15,
      "aliases": [
-      "ice cream",
-      "have a popsicle",
-      "eat a popsicle"
+      "torch"
      ]
     },
     {
-     "label": "sit in the shade",
+     "label": "first aid kit",
+     "count": 14,
+     "aliases": [
+      "bandages"
+     ]
+    },
+    {
+     "label": "spare tire",
+     "count": 12,
+     "aliases": [
+      "donut tire"
+     ]
+    },
+    {
+     "label": "water bottles",
      "count": 11,
      "aliases": [
-      "find shade",
-      "stay in the shade",
-      "shade"
+      "water",
+      "snacks"
      ]
     },
     {
-     "label": "use a fan",
-     "count": 7,
+     "label": "phone charger",
+     "count": 11,
      "aliases": [
-      "fan",
-      "turn on the fan",
-      "air conditioning",
-      "ac"
-     ]
-    },
-    {
-     "label": "take a cold shower",
-     "count": 5,
-     "aliases": [
-      "cold shower",
-      "shower"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a bug people are afraid of",
-   "responses": [
-    {
-     "label": "spider",
-     "count": 52,
-     "aliases": [
-      "spiders",
-      "tarantula"
-     ]
-    },
-    {
-     "label": "cockroach",
-     "count": 16,
-     "aliases": [
-      "cockroaches",
-      "roach",
-      "roaches"
-     ]
-    },
-    {
-     "label": "bee",
-     "count": 13,
-     "aliases": [
-      "bees",
-      "wasp",
-      "wasps",
-      "hornet"
-     ]
-    },
-    {
-     "label": "centipede",
-     "count": 8,
-     "aliases": [
-      "centipedes"
-     ]
-    },
-    {
-     "label": "mosquito",
-     "count": 6,
-     "aliases": [
-      "mosquitoes",
-      "mosquitos"
-     ]
-    },
-    {
-     "label": "ant",
-     "count": 5,
-     "aliases": [
-      "ants",
-      "fire ant",
-      "fire ants"
+      "charging cable"
      ]
     }
    ]
@@ -686,361 +4180,843 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name a school subject many students find difficult",
+   "prompt": "Name a food that is better homemade than store bought",
    "responses": [
     {
-     "label": "math",
-     "count": 55,
+     "label": "cookies",
+     "count": 36,
      "aliases": [
-      "maths",
-      "mathematics",
-      "algebra",
-      "geometry",
-      "calculus"
+      "chocolate chip cookies"
      ]
     },
     {
-     "label": "science",
-     "count": 18,
+     "label": "bread",
+     "count": 22,
      "aliases": [
-      "general science",
-      "chemistry",
-      "physics"
+      "fresh bread",
+      "sourdough"
      ]
     },
     {
-     "label": "english",
-     "count": 12,
+     "label": "soup",
+     "count": 16,
      "aliases": [
-      "english class",
-      "language arts",
-      "writing"
+      "chicken soup",
+      "homemade soup"
      ]
     },
     {
-     "label": "history",
-     "count": 8,
+     "label": "pie",
+     "count": 11,
      "aliases": [
-      "social studies",
-      "world history"
+      "apple pie"
      ]
     },
     {
-     "label": "foreign language",
+     "label": "jam",
      "count": 7,
      "aliases": [
-      "spanish",
-      "french",
-      "language class"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you should bring to a job interview",
-   "responses": [
-    {
-     "label": "resume",
-     "count": 58,
-     "aliases": [
-      "cv",
-      "copy of resume",
-      "printed resume"
+      "jelly",
+      "preserves"
      ]
     },
     {
-     "label": "pen",
-     "count": 12,
-     "aliases": [
-      "ballpoint pen",
-      "something to write with"
-     ]
-    },
-    {
-     "label": "notebook",
-     "count": 10,
-     "aliases": [
-      "notepad",
-      "legal pad",
-      "paper to take notes"
-     ]
-    },
-    {
-     "label": "questions to ask",
-     "count": 8,
-     "aliases": [
-      "list of questions",
-      "prepared questions",
-      "questions for them"
-     ]
-    },
-    {
-     "label": "portfolio",
-     "count": 7,
-     "aliases": [
-      "work samples",
-      "samples of work"
-     ]
-    },
-    {
-     "label": "id",
+     "label": "pasta sauce",
      "count": 5,
      "aliases": [
-      "identification",
-      "driver's license",
-      "drivers license"
+      "tomato sauce",
+      "marinara"
+     ]
+    },
+    {
+     "label": "ice cream",
+     "count": 3,
+     "aliases": [
+      "homemade ice cream"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a device people charge overnight",
+   "prompt": "Name something a new parent always runs out of",
    "responses": [
     {
-     "label": "phone",
-     "count": 62,
+     "label": "diapers",
+     "count": 33,
      "aliases": [
-      "cell phone",
-      "cellphone",
-      "smartphone",
-      "iphone",
-      "android"
+      "diaper",
+      "wipes"
      ]
     },
     {
-     "label": "tablet",
-     "count": 14,
+     "label": "sleep",
+     "count": 23,
      "aliases": [
-      "ipad"
+      "rest",
+      "energy"
      ]
     },
     {
-     "label": "laptop",
-     "count": 10,
+     "label": "clean clothes",
+     "count": 16,
      "aliases": [
-      "computer",
-      "notebook computer"
+      "onesies",
+      "shirts"
      ]
     },
     {
-     "label": "smartwatch",
+     "label": "formula",
+     "count": 11,
+     "aliases": [
+      "baby formula",
+      "milk"
+     ]
+    },
+    {
+     "label": "patience",
      "count": 8,
      "aliases": [
-      "watch",
-      "apple watch",
-      "fitness tracker"
+      "sanity"
      ]
     },
     {
-     "label": "earbuds",
+     "label": "coffee",
      "count": 6,
      "aliases": [
-      "airpods",
-      "headphones",
-      "wireless earbuds"
+      "caffeine"
+     ]
+    },
+    {
+     "label": "burp cloths",
+     "count": 3,
+     "aliases": [
+      "blankets",
+      "towels"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a reason a flight might be delayed",
+   "prompt": "Name a reason someone returns a gift",
    "responses": [
     {
-     "label": "weather",
-     "count": 52,
+     "label": "wrong size",
+     "count": 30,
      "aliases": [
-      "bad weather",
-      "storm",
-      "snow",
-      "rain",
-      "fog"
+      "size",
+      "doesnt fit"
      ]
     },
     {
-     "label": "mechanical issue",
-     "count": 20,
+     "label": "duplicate",
+     "count": 22,
      "aliases": [
-      "maintenance",
-      "plane trouble",
-      "technical problem",
-      "aircraft issue"
+      "already have it",
+      "got two"
      ]
     },
     {
-     "label": "late crew",
-     "count": 12,
-     "aliases": [
-      "crew late",
-      "pilot late",
-      "staffing"
-     ]
-    },
-    {
-     "label": "air traffic",
-     "count": 9,
-     "aliases": [
-      "traffic on runway",
-      "congestion",
-      "air traffic control"
-     ]
-    },
-    {
-     "label": "security",
-     "count": 7,
-     "aliases": [
-      "security issue",
-      "security check",
-      "screening"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something students carry in a backpack",
-   "responses": [
-    {
-     "label": "notebook",
-     "count": 32,
-     "aliases": [
-      "notepad",
-      "spiral notebook",
-      "binder"
-     ]
-    },
-    {
-     "label": "textbooks",
-     "count": 26,
-     "aliases": [
-      "books",
-      "school books",
-      "textbook"
-     ]
-    },
-    {
-     "label": "pencils",
+     "label": "not their style",
      "count": 18,
      "aliases": [
-      "pencil",
-      "pens",
-      "writing utensils"
+      "ugly",
+      "not my taste"
      ]
     },
     {
-     "label": "laptop",
+     "label": "broken",
+     "count": 12,
+     "aliases": [
+      "damaged",
+      "defective"
+     ]
+    },
+    {
+     "label": "need money",
+     "count": 8,
+     "aliases": [
+      "cash instead",
+      "store credit"
+     ]
+    },
+    {
+     "label": "wrong color",
+     "count": 6,
+     "aliases": [
+      "color"
+     ]
+    },
+    {
+     "label": "allergic",
+     "count": 4,
+     "aliases": [
+      "allergy",
+      "scent"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a library different from a bookstore",
+   "responses": [
+    {
+     "label": "borrowing",
+     "count": 27,
+     "aliases": [
+      "free books",
+      "checkout"
+     ]
+    },
+    {
+     "label": "quiet",
+     "count": 22,
+     "aliases": [
+      "silence",
+      "shushing"
+     ]
+    },
+    {
+     "label": "librarians",
+     "count": 17,
+     "aliases": [
+      "librarian",
+      "help desk"
+     ]
+    },
+    {
+     "label": "due dates",
+     "count": 13,
+     "aliases": [
+      "late fees",
+      "returns"
+     ]
+    },
+    {
+     "label": "study rooms",
+     "count": 9,
+     "aliases": [
+      "tables",
+      "computers"
+     ]
+    },
+    {
+     "label": "story time",
+     "count": 7,
+     "aliases": [
+      "kids programs",
+      "events"
+     ]
+    },
+    {
+     "label": "smell of old books",
+     "count": 5,
+     "aliases": [
+      "old books"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that is always sticky in a kitchen",
+   "responses": [
+    {
+     "label": "honey bottle",
+     "count": 25,
+     "aliases": [
+      "honey jar",
+      "honey"
+     ]
+    },
+    {
+     "label": "syrup bottle",
+     "count": 20,
+     "aliases": [
+      "maple syrup",
+      "syrup"
+     ]
+    },
+    {
+     "label": "counter by stove",
+     "count": 17,
+     "aliases": [
+      "stovetop",
+      "grease"
+     ]
+    },
+    {
+     "label": "fridge handle",
+     "count": 15,
+     "aliases": [
+      "refrigerator handle"
+     ]
+    },
+    {
+     "label": "jam jar lid",
+     "count": 11,
+     "aliases": [
+      "jelly jar",
+      "peanut butter jar"
+     ]
+    },
+    {
+     "label": "floor by trash",
+     "count": 7,
+     "aliases": [
+      "kitchen floor"
+     ]
+    },
+    {
+     "label": "ketchup bottle",
+     "count": 5,
+     "aliases": [
+      "hot sauce bottle",
+      "sauce bottle"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do before a big presentation",
+   "responses": [
+    {
+     "label": "practice out loud",
+     "count": 23,
+     "aliases": [
+      "rehearse",
+      "practice"
+     ]
+    },
+    {
+     "label": "check slides",
+     "count": 19,
+     "aliases": [
+      "review slides",
+      "slides"
+     ]
+    },
+    {
+     "label": "deep breaths",
+     "count": 17,
+     "aliases": [
+      "breathe",
+      "calm down"
+     ]
+    },
+    {
+     "label": "coffee",
      "count": 14,
      "aliases": [
-      "computer",
-      "chromebook",
-      "tablet"
+      "caffeine",
+      "water"
+     ]
+    },
+    {
+     "label": "bathroom trip",
+     "count": 11,
+     "aliases": [
+      "pee",
+      "restroom"
+     ]
+    },
+    {
+     "label": "visualize success",
+     "count": 9,
+     "aliases": [
+      "visualize",
+      "pep talk"
+     ]
+    },
+    {
+     "label": "check outfit",
+     "count": 7,
+     "aliases": [
+      "mirror",
+      "teeth check"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a sound a house makes at night",
+   "responses": [
+    {
+     "label": "creaking floor",
+     "count": 20,
+     "aliases": [
+      "floor creaks",
+      "creaks"
+     ]
+    },
+    {
+     "label": "fridge humming",
+     "count": 18,
+     "aliases": [
+      "refrigerator hum",
+      "humming"
+     ]
+    },
+    {
+     "label": "pipes",
+     "count": 16,
+     "aliases": [
+      "water pipes",
+      "clanking"
+     ]
+    },
+    {
+     "label": "wind",
+     "count": 14,
+     "aliases": [
+      "wind outside",
+      "branches"
+     ]
+    },
+    {
+     "label": "furnace kicking on",
+     "count": 12,
+     "aliases": [
+      "heat",
+      "ac unit"
+     ]
+    },
+    {
+     "label": "settling",
+     "count": 11,
+     "aliases": [
+      "house settling",
+      "pops"
+     ]
+    },
+    {
+     "label": "cat running",
+     "count": 9,
+     "aliases": [
+      "pet zoomies",
+      "dog snoring"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name a food that smells better than it tastes",
+   "responses": [
+    {
+     "label": "coffee beans",
+     "count": 35,
+     "aliases": [
+      "coffee",
+      "ground coffee"
+     ]
+    },
+    {
+     "label": "bacon cooking",
+     "count": 23,
+     "aliases": [
+      "bacon"
+     ]
+    },
+    {
+     "label": "cinnamon rolls at mall",
+     "count": 16,
+     "aliases": [
+      "cinnamon buns",
+      "bakery smell"
+     ]
+    },
+    {
+     "label": "popcorn",
+     "count": 11,
+     "aliases": [
+      "movie popcorn"
+     ]
+    },
+    {
+     "label": "garlic bread",
+     "count": 7,
+     "aliases": [
+      "garlic",
+      "roasted garlic"
+     ]
+    },
+    {
+     "label": "vanilla extract",
+     "count": 5,
+     "aliases": [
+      "vanilla"
+     ]
+    },
+    {
+     "label": "barbecue smoke",
+     "count": 3,
+     "aliases": [
+      "grill smoke",
+      "smoke"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a bus ride awkward",
+   "responses": [
+    {
+     "label": "stranger falls asleep on you",
+     "count": 32,
+     "aliases": [
+      "sleeping stranger",
+      "shoulder sleeper"
+     ]
+    },
+    {
+     "label": "loud phone call",
+     "count": 24,
+     "aliases": [
+      "speakerphone",
+      "loud talker"
+     ]
+    },
+    {
+     "label": "crowded standing",
+     "count": 16,
+     "aliases": [
+      "packed bus",
+      "no seats"
+     ]
+    },
+    {
+     "label": "weird smells",
+     "count": 11,
+     "aliases": [
+      "smells",
+      "body odor"
+     ]
+    },
+    {
+     "label": "missed stop",
+     "count": 8,
+     "aliases": [
+      "wrong stop"
+     ]
+    },
+    {
+     "label": "fare card empty",
+     "count": 5,
+     "aliases": [
+      "no fare",
+      "card declined"
+     ]
+    },
+    {
+     "label": "driver braking hard",
+     "count": 4,
+     "aliases": [
+      "jerky stops",
+      "lurching"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a birthday cake flops",
+   "responses": [
+    {
+     "label": "forgot sugar",
+     "count": 30,
+     "aliases": [
+      "no sugar",
+      "salt instead of sugar"
+     ]
+    },
+    {
+     "label": "oven too hot",
+     "count": 22,
+     "aliases": [
+      "burnt edges",
+      "sunken middle"
+     ]
+    },
+    {
+     "label": "frosting melted",
+     "count": 18,
+     "aliases": [
+      "melted frosting",
+      "warm cake"
+     ]
+    },
+    {
+     "label": "dropped it",
+     "count": 12,
+     "aliases": [
+      "dropped cake",
+      "slid off plate"
+     ]
+    },
+    {
+     "label": "wrong pan size",
+     "count": 8,
+     "aliases": [
+      "overflow",
+      "pan too small"
+     ]
+    },
+    {
+     "label": "candles melted wax",
+     "count": 6,
+     "aliases": [
+      "wax everywhere"
+     ]
+    },
+    {
+     "label": "name misspelled",
+     "count": 4,
+     "aliases": [
+      "spelling",
+      "wrong name"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do while a toddler naps",
+   "responses": [
+    {
+     "label": "chores fast",
+     "count": 27,
+     "aliases": [
+      "clean quickly",
+      "laundry"
+     ]
+    },
+    {
+     "label": "nap too",
+     "count": 22,
+     "aliases": [
+      "sleep",
+      "rest"
+     ]
+    },
+    {
+     "label": "scroll phone in silence",
+     "count": 18,
+     "aliases": [
+      "phone",
+      "quiet scrolling"
+     ]
+    },
+    {
+     "label": "eat snacks in hiding",
+     "count": 13,
+     "aliases": [
+      "secret snacks",
+      "hide and eat"
+     ]
+    },
+    {
+     "label": "shower",
+     "count": 9,
+     "aliases": [
+      "quick shower"
+     ]
+    },
+    {
+     "label": "work emails",
+     "count": 6,
+     "aliases": [
+      "emails",
+      "laptop"
+     ]
+    },
+    {
+     "label": "stare at wall",
+     "count": 5,
+     "aliases": [
+      "nothing",
+      "sit quietly"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that is always in a teacher's bag",
+   "responses": [
+    {
+     "label": "grading",
+     "count": 25,
+     "aliases": [
+      "papers to grade",
+      "homework"
      ]
     },
     {
      "label": "water bottle",
-     "count": 10,
+     "count": 20,
      "aliases": [
-      "water",
-      "bottle",
-      "drink bottle"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a drink many office workers have in the morning",
-   "responses": [
-    {
-     "label": "coffee",
-     "count": 64,
-     "aliases": [
-      "cup of coffee",
-      "latte",
-      "espresso",
-      "iced coffee"
+      "coffee tumbler",
+      "travel mug"
      ]
     },
     {
-     "label": "tea",
-     "count": 16,
+     "label": "snacks",
+     "count": 17,
      "aliases": [
-      "hot tea",
-      "iced tea",
-      "green tea"
+      "granola bars",
+      "mints"
      ]
     },
     {
-     "label": "water",
-     "count": 10,
+     "label": "pens",
+     "count": 15,
      "aliases": [
-      "bottled water",
-      "glass of water"
+      "red pens",
+      "markers"
      ]
     },
     {
-     "label": "energy drink",
-     "count": 6,
+     "label": "tissues",
+     "count": 11,
      "aliases": [
-      "red bull",
-      "monster",
-      "caffeine drink"
+      "hand sanitizer",
+      "wipes"
      ]
     },
     {
-     "label": "juice",
-     "count": 4,
-     "aliases": [
-      "orange juice",
-      "apple juice"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people do when their home wifi stops working",
-   "responses": [
-    {
-     "label": "restart the router",
-     "count": 54,
-     "aliases": [
-      "reset the router",
-      "unplug the router",
-      "reboot the router",
-      "restart router"
-     ]
-    },
-    {
-     "label": "check the cables",
-     "count": 16,
-     "aliases": [
-      "check connections",
-      "check the cords",
-      "plug it back in"
-     ]
-    },
-    {
-     "label": "call the internet provider",
-     "count": 14,
-     "aliases": [
-      "call support",
-      "call customer service",
-      "contact isp"
-     ]
-    },
-    {
-     "label": "use mobile data",
-     "count": 9,
-     "aliases": [
-      "use phone data",
-      "switch to data",
-      "hotspot"
-     ]
-    },
-    {
-     "label": "wait it out",
+     "label": "laptop",
      "count": 7,
      "aliases": [
-      "wait",
-      "do nothing",
-      "hope it comes back"
+      "charger",
+      "cords"
+     ]
+    },
+    {
+     "label": "stickers",
+     "count": 5,
+     "aliases": [
+      "reward stickers",
+      "stamps"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a hike memorable",
+   "responses": [
+    {
+     "label": "summit view",
+     "count": 23,
+     "aliases": [
+      "view",
+      "overlook"
+     ]
+    },
+    {
+     "label": "waterfall",
+     "count": 19,
+     "aliases": [
+      "falls",
+      "swimming hole"
+     ]
+    },
+    {
+     "label": "wildlife sighting",
+     "count": 16,
+     "aliases": [
+      "deer",
+      "bear sighting",
+      "animals"
+     ]
+    },
+    {
+     "label": "getting lost a little",
+     "count": 14,
+     "aliases": [
+      "wrong trail",
+      "detour"
+     ]
+    },
+    {
+     "label": "picnic at top",
+     "count": 11,
+     "aliases": [
+      "trail lunch",
+      "snacks"
+     ]
+    },
+    {
+     "label": "photos",
+     "count": 9,
+     "aliases": [
+      "pictures",
+      "summit photo"
+     ]
+    },
+    {
+     "label": "sore legs next day",
+     "count": 8,
+     "aliases": [
+      "soreness",
+      "blisters"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a song gets skipped",
+   "responses": [
+    {
+     "label": "overplayed",
+     "count": 20,
+     "aliases": [
+      "heard too much",
+      "radio overplay"
+     ]
+    },
+    {
+     "label": "sad lyrics",
+     "count": 17,
+     "aliases": [
+      "too sad",
+      "mood"
+     ]
+    },
+    {
+     "label": "intro too long",
+     "count": 15,
+     "aliases": [
+      "long intro",
+      "slow start"
+     ]
+    },
+    {
+     "label": "ex's song",
+     "count": 14,
+     "aliases": [
+      "reminds of ex",
+      "memory"
+     ]
+    },
+    {
+     "label": "explicit with kids in car",
+     "count": 12,
+     "aliases": [
+      "kids present",
+      "swearing"
+     ]
+    },
+    {
+     "label": "wrong vibe",
+     "count": 11,
+     "aliases": [
+      "mood mismatch",
+      "energy"
+     ]
+    },
+    {
+     "label": "ads",
+     "count": 11,
+     "aliases": [
+      "commercial break",
+      "ad"
      ]
     }
    ]
@@ -1048,617 +5024,1655 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name something people put on a birthday cake",
+   "prompt": "Name a topping that divides pizza lovers",
    "responses": [
     {
+     "label": "pineapple",
+     "count": 35,
      "aliases": [
-      "candle",
-      "birthday candles",
-      "wax candles"
-     ],
-     "count": 52,
-     "label": "candles"
+      "hawaiian"
+     ]
     },
     {
+     "label": "anchovies",
+     "count": 23,
      "aliases": [
-      "icing",
-      "frosting icing"
-     ],
-     "count": 18,
-     "label": "frosting"
+      "anchovy"
+     ]
     },
     {
-     "aliases": [
-      "jimmies",
-      "colorful sprinkles"
-     ],
-     "count": 12,
-     "label": "sprinkles"
-    },
-    {
-     "aliases": [
-      "message",
-      "name",
-      "writing",
-      "happy birthday message"
-     ],
-     "count": 8,
-     "label": "a written message"
-    },
-    {
-     "aliases": [
-      "cherry",
-      "maraschino cherries"
-     ],
-     "count": 6,
-     "label": "cherries"
-    },
-    {
-     "aliases": [
-      "flower",
-      "frosting flowers"
-     ],
-     "count": 4,
-     "label": "flowers"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you wear to stay warm in winter",
-   "responses": [
-    {
-     "aliases": [
-      "jacket",
-      "winter coat",
-      "parka",
-      "heavy coat"
-     ],
-     "count": 45,
-     "label": "coat"
-    },
-    {
-     "aliases": [
-      "winter hat",
-      "beanie",
-      "knit hat",
-      "cap"
-     ],
-     "count": 18,
-     "label": "hat"
-    },
-    {
-     "aliases": [
-      "glove",
-      "mittens",
-      "mitten"
-     ],
-     "count": 14,
-     "label": "gloves"
-    },
-    {
-     "aliases": [
-      "neck scarf",
-      "winter scarf"
-     ],
-     "count": 11,
-     "label": "scarf"
-    },
-    {
-     "aliases": [
-      "sweatshirt",
-      "hoodie",
-      "pullover"
-     ],
-     "count": 7,
-     "label": "sweater"
-    },
-    {
-     "aliases": [
-      "boot",
-      "winter boots",
-      "snow boots"
-     ],
-     "count": 5,
-     "label": "boots"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a sport played on ice",
-   "responses": [
-    {
-     "aliases": [
-      "ice hockey"
-     ],
-     "count": 48,
-     "label": "hockey"
-    },
-    {
-     "aliases": [
-      "ice skating",
-      "skating"
-     ],
-     "count": 28,
-     "label": "figure skating"
-    },
-    {
-     "aliases": [
-      "speed skate"
-     ],
-     "count": 10,
-     "label": "speed skating"
-    },
-    {
-     "aliases": [
-      "curling match"
-     ],
-     "count": 8,
-     "label": "curling"
-    },
-    {
-     "aliases": [
-      "ice dance"
-     ],
-     "count": 6,
-     "label": "ice dancing"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something often written on a grocery list",
-   "responses": [
-    {
-     "aliases": [
-      "gallon of milk",
-      "whole milk"
-     ],
-     "count": 38,
-     "label": "milk"
-    },
-    {
-     "aliases": [
-      "egg",
-      "dozen eggs"
-     ],
-     "count": 24,
-     "label": "eggs"
-    },
-    {
-     "aliases": [
-      "loaf of bread",
-      "sandwich bread"
-     ],
+     "label": "mushrooms",
      "count": 16,
-     "label": "bread"
+     "aliases": [
+      "mushroom"
+     ]
     },
     {
-     "aliases": [
-      "sliced cheese",
-      "cheddar"
-     ],
-     "count": 9,
-     "label": "cheese"
-    },
-    {
-     "aliases": [
-      "apples",
-      "bananas",
-      "fresh fruit"
-     ],
-     "count": 7,
-     "label": "fruit"
-    },
-    {
-     "aliases": [
-      "chicken breast",
-      "meat"
-     ],
-     "count": 6,
-     "label": "chicken"
-    }
-   ]
-  },
-  {
-   "prompt": "Name an instrument in a rock band",
-   "responses": [
-    {
-     "aliases": [
-      "electric guitar",
-      "lead guitar"
-     ],
-     "count": 52,
-     "label": "guitar"
-    },
-    {
-     "aliases": [
-      "drum",
-      "drum kit",
-      "drum set"
-     ],
-     "count": 24,
-     "label": "drums"
-    },
-    {
-     "aliases": [
-      "bass"
-     ],
-     "count": 12,
-     "label": "bass guitar"
-    },
-    {
-     "aliases": [
-      "keyboards",
-      "synthesizer",
-      "synth"
-     ],
-     "count": 7,
-     "label": "keyboard"
-    },
-    {
-     "aliases": [
-      "mic",
-      "vocals",
-      "singing"
-     ],
-     "count": 5,
-     "label": "microphone"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a side dish served at Thanksgiving dinner",
-   "responses": [
-    {
-     "aliases": [
-      "mashed potato",
-      "potatoes"
-     ],
-     "count": 34,
-     "label": "mashed potatoes"
-    },
-    {
-     "aliases": [
-      "dressing",
-      "bread stuffing"
-     ],
-     "count": 26,
-     "label": "stuffing"
-    },
-    {
-     "aliases": [
-      "green beans",
-      "casserole"
-     ],
-     "count": 14,
-     "label": "green bean casserole"
-    },
-    {
-     "aliases": [
-      "cranberries",
-      "cranberry"
-     ],
+     "label": "olives",
      "count": 11,
-     "label": "cranberry sauce"
+     "aliases": [
+      "black olives"
+     ]
     },
     {
-     "aliases": [
-      "mac and cheese",
-      "macaroni cheese"
-     ],
-     "count": 8,
-     "label": "macaroni and cheese"
-    },
-    {
-     "aliases": [
-      "sweet potato",
-      "yams",
-      "candied yams"
-     ],
+     "label": "onions",
      "count": 7,
-     "label": "sweet potatoes"
+     "aliases": [
+      "red onion"
+     ]
+    },
+    {
+     "label": "jalapenos",
+     "count": 5,
+     "aliases": [
+      "peppers"
+     ]
+    },
+    {
+     "label": "sausage",
+     "count": 3,
+     "aliases": [
+      "pepperoni"
+     ]
     }
    ]
   },
   {
-   "prompt": "Name an item of clothing that usually has pockets",
+   "prompt": "Name something you'd hear at a flea market",
    "responses": [
     {
+     "label": "haggling",
+     "count": 33,
      "aliases": [
-      "jean",
-      "denim jeans",
-      "blue jeans"
-     ],
-     "count": 38,
-     "label": "jeans"
+      "bargaining",
+      "price haggling",
+      "negotiating"
+     ]
     },
     {
+     "label": "live music",
+     "count": 24,
      "aliases": [
-      "coat",
-      "winter jacket"
-     ],
-     "count": 22,
-     "label": "jacket"
+      "busker",
+      "musician"
+     ]
     },
     {
+     "label": "dogs barking",
+     "count": 15,
      "aliases": [
-      "trousers",
-      "slacks",
-      "khakis"
-     ],
-     "count": 18,
-     "label": "pants"
+      "dogs",
+      "dog"
+     ]
     },
     {
+     "label": "vendor pitches",
+     "count": 11,
      "aliases": [
-      "hooded sweatshirt",
-      "sweatshirt"
-     ],
-     "count": 12,
-     "label": "hoodie"
+      "vendors shouting",
+      "sales pitch"
+     ]
     },
     {
-     "aliases": [
-      "short pants",
-      "cargo shorts"
-     ],
-     "count": 10,
-     "label": "shorts"
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name a vegetable you put on a burger",
-   "responses": [
-    {
-     "label": "lettuce",
-     "count": 38,
-     "aliases": []
-    },
-    {
-     "label": "tomato",
-     "count": 32,
-     "aliases": []
-    },
-    {
-     "label": "onion",
-     "count": 18,
-     "aliases": []
-    },
-    {
-     "label": "pickle",
+     "label": "kids asking for toys",
      "count": 8,
-     "aliases": []
+     "aliases": [
+      "kids begging",
+      "children"
+     ]
     },
     {
-     "label": "jalapeno",
+     "label": "food truck sizzle",
+     "count": 5,
+     "aliases": [
+      "food trucks",
+      "grilling"
+     ]
+    },
+    {
+     "label": "parking complaints",
      "count": 4,
      "aliases": [
-      "jalapeño"
+      "parking gripes",
+      "no parking"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something you find under a couch cushion",
+   "prompt": "Name a chore kids fight over doing",
    "responses": [
     {
-     "label": "coins",
-     "count": 38,
+     "label": "taking out trash",
+     "count": 30,
      "aliases": [
-      "change",
-      "quarters",
-      "quarter"
+      "trash",
+      "garbage"
      ]
     },
+    {
+     "label": "dishes",
+     "count": 23,
+     "aliases": [
+      "washing dishes"
+     ]
+    },
+    {
+     "label": "mowing lawn",
+     "count": 17,
+     "aliases": [
+      "mowing",
+      "yard work"
+     ]
+    },
+    {
+     "label": "cleaning bathroom",
+     "count": 12,
+     "aliases": [
+      "toilet cleaning"
+     ]
+    },
+    {
+     "label": "vacuuming",
+     "count": 8,
+     "aliases": [
+      "vacuuming floors"
+     ]
+    },
+    {
+     "label": "feeding pet",
+     "count": 6,
+     "aliases": [
+      "walking dog",
+      "dog walking"
+     ]
+    },
+    {
+     "label": "dusting",
+     "count": 4,
+     "aliases": [
+      "sweeping"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that gets lost in couch cushions",
+   "responses": [
     {
      "label": "remote",
-     "count": 22,
+     "count": 27,
      "aliases": [
-      "remote control",
-      "tv remote"
+      "tv remote",
+      "remote control"
      ]
     },
     {
-     "label": "crumbs",
-     "count": 18,
+     "label": "coins",
+     "count": 22,
      "aliases": [
-      "food crumbs"
+      "change",
+      "quarters"
      ]
     },
     {
      "label": "phone",
-     "count": 12,
+     "count": 18,
      "aliases": [
-      "cell phone",
-      "smartphone"
+      "cell phone"
      ]
     },
     {
-     "label": "sock",
-     "count": 10,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name a flavor of ice cream",
-   "responses": [
-    {
-     "label": "vanilla",
-     "count": 38,
-     "aliases": []
-    },
-    {
-     "label": "chocolate",
-     "count": 30,
-     "aliases": []
-    },
-    {
-     "label": "strawberry",
-     "count": 12,
-     "aliases": []
-    },
-    {
-     "label": "mint chocolate chip",
-     "count": 10,
+     "label": "crumbs",
+     "count": 13,
      "aliases": [
-      "mint chip"
+      "food crumbs",
+      "popcorn"
      ]
     },
     {
-     "label": "cookies and cream",
-     "count": 10,
+     "label": "earrings",
+     "count": 9,
      "aliases": [
-      "cookies n cream"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you use to clean a kitchen counter",
-   "responses": [
-    {
-     "label": "sponge",
-     "count": 42,
-     "aliases": []
-    },
-    {
-     "label": "paper towel",
-     "count": 28,
-     "aliases": []
-    },
-    {
-     "label": "dishcloth",
-     "count": 14,
-     "aliases": [
-      "dish cloth",
-      "washcloth",
-      "rag"
+      "jewelry",
+      "earring"
      ]
     },
     {
-     "label": "spray cleaner",
-     "count": 10,
-     "aliases": [
-      "cleaning spray",
-      "disinfectant spray"
-     ]
-    },
-    {
-     "label": "scrub brush",
+     "label": "socks",
      "count": 6,
      "aliases": [
-      "brush"
+      "sock"
+     ]
+    },
+    {
+     "label": "toys",
+     "count": 5,
+     "aliases": [
+      "lego",
+      "small toys"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a food you eat at a fair",
+   "prompt": "Name a place where whispering feels required",
+   "responses": [
+    {
+     "label": "library",
+     "count": 26,
+     "aliases": [
+      "public library"
+     ]
+    },
+    {
+     "label": "church",
+     "count": 20,
+     "aliases": [
+      "chapel",
+      "service"
+     ]
+    },
+    {
+     "label": "movie theater",
+     "count": 17,
+     "aliases": [
+      "cinema",
+      "theater"
+     ]
+    },
+    {
+     "label": "hospital",
+     "count": 15,
+     "aliases": [
+      "waiting room"
+     ]
+    },
+    {
+     "label": "funeral",
+     "count": 11,
+     "aliases": [
+      "memorial"
+     ]
+    },
+    {
+     "label": "sleeping baby room",
+     "count": 7,
+     "aliases": [
+      "nursery"
+     ]
+    },
+    {
+     "label": "museum",
+     "count": 4,
+     "aliases": [
+      "art museum"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do when the power goes out",
+   "responses": [
+    {
+     "label": "light candles",
+     "count": 23,
+     "aliases": [
+      "candles",
+      "flashlight"
+     ]
+    },
+    {
+     "label": "check phone",
+     "count": 19,
+     "aliases": [
+      "scroll phone"
+     ]
+    },
+    {
+     "label": "play board games",
+     "count": 17,
+     "aliases": [
+      "cards",
+      "board game"
+     ]
+    },
+    {
+     "label": "go to bed early",
+     "count": 14,
+     "aliases": [
+      "sleep"
+     ]
+    },
+    {
+     "label": "look outside",
+     "count": 11,
+     "aliases": [
+      "check neighbors"
+     ]
+    },
+    {
+     "label": "eat ice cream",
+     "count": 9,
+     "aliases": [
+      "raid fridge"
+     ]
+    },
+    {
+     "label": "tell stories",
+     "count": 7,
+     "aliases": [
+      "talk"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a word people mispronounce all the time",
+   "responses": [
+    {
+     "label": "espresso",
+     "count": 19,
+     "aliases": [
+      "expresso"
+     ]
+    },
+    {
+     "label": "library",
+     "count": 17,
+     "aliases": [
+      "libary"
+     ]
+    },
+    {
+     "label": "nuclear",
+     "count": 16,
+     "aliases": [
+      "nucular"
+     ]
+    },
+    {
+     "label": "February",
+     "count": 14,
+     "aliases": [
+      "febuary"
+     ]
+    },
+    {
+     "label": "caramel",
+     "count": 12,
+     "aliases": [
+      "car mel"
+     ]
+    },
+    {
+     "label": "gif",
+     "count": 11,
+     "aliases": [
+      "jif"
+     ]
+    },
+    {
+     "label": "sherbet",
+     "count": 11,
+     "aliases": [
+      "sherbert"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name something you'd pack for a cabin weekend",
+   "responses": [
+    {
+     "label": "flannel shirt",
+     "count": 34,
+     "aliases": [
+      "flannel",
+      "hoodie"
+     ]
+    },
+    {
+     "label": "board games",
+     "count": 24,
+     "aliases": [
+      "cards",
+      "board game"
+     ]
+    },
+    {
+     "label": "coffee",
+     "count": 15,
+     "aliases": [
+      "coffee maker",
+      "grounds"
+     ]
+    },
+    {
+     "label": "hiking boots",
+     "count": 11,
+     "aliases": [
+      "boots",
+      "trail shoes"
+     ]
+    },
+    {
+     "label": "marshmallows",
+     "count": 7,
+     "aliases": [
+      "smores stuff",
+      "hot dogs"
+     ]
+    },
+    {
+     "label": "book",
+     "count": 5,
+     "aliases": [
+      "novel",
+      "reading"
+     ]
+    },
+    {
+     "label": "bug spray",
+     "count": 4,
+     "aliases": [
+      "insect repellent",
+      "sunscreen"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a recipe fails",
+   "responses": [
+    {
+     "label": "wrong oven temp",
+     "count": 31,
+     "aliases": [
+      "oven temperature",
+      "too hot"
+     ]
+    },
+    {
+     "label": "missing ingredient",
+     "count": 24,
+     "aliases": [
+      "forgot ingredient",
+      "substitution"
+     ]
+    },
+    {
+     "label": "measuring wrong",
+     "count": 16,
+     "aliases": [
+      "measurements",
+      "cups vs grams"
+     ]
+    },
+    {
+     "label": "overmixing",
+     "count": 11,
+     "aliases": [
+      "overmixed",
+      "overcooked"
+     ]
+    },
+    {
+     "label": "expired baking soda",
+     "count": 8,
+     "aliases": [
+      "old yeast",
+      "dead yeast"
+     ]
+    },
+    {
+     "label": "distractions",
+     "count": 6,
+     "aliases": [
+      "phone",
+      "forgot timer"
+     ]
+    },
+    {
+     "label": "pan size",
+     "count": 4,
+     "aliases": [
+      "wrong pan"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a wedding memorable",
+   "responses": [
+    {
+     "label": "great music",
+     "count": 30,
+     "aliases": [
+      "dancing",
+      "dj",
+      "band"
+     ]
+    },
+    {
+     "label": "funny vows",
+     "count": 22,
+     "aliases": [
+      "vows",
+      "speeches",
+      "toasts"
+     ]
+    },
+    {
+     "label": "amazing food",
+     "count": 18,
+     "aliases": [
+      "dinner",
+      "cake"
+     ]
+    },
+    {
+     "label": "weather disaster",
+     "count": 12,
+     "aliases": [
+      "rain",
+      "storm"
+     ]
+    },
+    {
+     "label": "drunk uncle",
+     "count": 8,
+     "aliases": [
+      "uncle dancing",
+      "drunk guest"
+     ]
+    },
+    {
+     "label": "beautiful venue",
+     "count": 6,
+     "aliases": [
+      "venue",
+      "flowers"
+     ]
+    },
+    {
+     "label": "grandma dancing",
+     "count": 4,
+     "aliases": [
+      "grandma",
+      "flower girl"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing people do with old phones",
+   "responses": [
+    {
+     "label": "drawer",
+     "count": 27,
+     "aliases": [
+      "junk drawer",
+      "keep in drawer"
+     ]
+    },
+    {
+     "label": "trade in",
+     "count": 22,
+     "aliases": [
+      "trade-in",
+      "upgrade"
+     ]
+    },
+    {
+     "label": "give to kid",
+     "count": 18,
+     "aliases": [
+      "hand me down",
+      "kids phone"
+     ]
+    },
+    {
+     "label": "sell",
+     "count": 13,
+     "aliases": [
+      "sell online"
+     ]
+    },
+    {
+     "label": "backup camera",
+     "count": 9,
+     "aliases": [
+      "spare phone",
+      "emergency phone"
+     ]
+    },
+    {
+     "label": "recycle",
+     "count": 6,
+     "aliases": [
+      "e waste",
+      "donate"
+     ]
+    },
+    {
+     "label": "alarm clock",
+     "count": 5,
+     "aliases": [
+      "music player",
+      "mp3 player"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that gets signed",
+   "responses": [
+    {
+     "label": "contracts",
+     "count": 25,
+     "aliases": [
+      "contract",
+      "lease",
+      "agreement"
+     ]
+    },
+    {
+     "label": "checks",
+     "count": 20,
+     "aliases": [
+      "paycheck",
+      "check"
+     ]
+    },
+    {
+     "label": "yearbooks",
+     "count": 17,
+     "aliases": [
+      "yearbook"
+     ]
+    },
+    {
+     "label": "casts",
+     "count": 15,
+     "aliases": [
+      "broken arm cast",
+      "cast"
+     ]
+    },
+    {
+     "label": "autographs",
+     "count": 11,
+     "aliases": [
+      "baseballs",
+      "programs"
+     ]
+    },
+    {
+     "label": "permission slips",
+     "count": 7,
+     "aliases": [
+      "forms",
+      "documents"
+     ]
+    },
+    {
+     "label": "walls at restaurants",
+     "count": 5,
+     "aliases": [
+      "graffiti wall",
+      "dollar bills"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a place where time moves slowly",
+   "responses": [
+    {
+     "label": "waiting room",
+     "count": 23,
+     "aliases": [
+      "doctors office",
+      "dmv"
+     ]
+    },
+    {
+     "label": "work on friday",
+     "count": 19,
+     "aliases": [
+      "friday afternoon",
+      "office"
+     ]
+    },
+    {
+     "label": "traffic jam",
+     "count": 17,
+     "aliases": [
+      "traffic",
+      "rush hour"
+     ]
+    },
+    {
+     "label": "dentist chair",
+     "count": 14,
+     "aliases": [
+      "dentist"
+     ]
+    },
+    {
+     "label": "line at store",
+     "count": 11,
+     "aliases": [
+      "checkout line",
+      "queue"
+     ]
+    },
+    {
+     "label": "airport layover",
+     "count": 9,
+     "aliases": [
+      "layover",
+      "delay"
+     ]
+    },
+    {
+     "label": "treadmill",
+     "count": 7,
+     "aliases": [
+      "exercise bike",
+      "plank"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people collect at the beach",
+   "responses": [
+    {
+     "label": "shells",
+     "count": 20,
+     "aliases": [
+      "seashells",
+      "shell"
+     ]
+    },
+    {
+     "label": "sand in shoes",
+     "count": 17,
+     "aliases": [
+      "sand",
+      "sand everywhere"
+     ]
+    },
+    {
+     "label": "sunburn",
+     "count": 15,
+     "aliases": [
+      "tan",
+      "burn"
+     ]
+    },
+    {
+     "label": "sea glass",
+     "count": 14,
+     "aliases": [
+      "glass",
+      "driftwood"
+     ]
+    },
+    {
+     "label": "photos",
+     "count": 12,
+     "aliases": [
+      "pictures",
+      "selfies"
+     ]
+    },
+    {
+     "label": "rocks",
+     "count": 11,
+     "aliases": [
+      "pebbles",
+      "stones"
+     ]
+    },
+    {
+     "label": "memories",
+     "count": 11,
+     "aliases": [
+      "relaxation"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name something you'd find in a lost and found",
+   "responses": [
+    {
+     "label": "single glove",
+     "count": 34,
+     "aliases": [
+      "one glove",
+      "gloves"
+     ]
+    },
+    {
+     "label": "umbrella",
+     "count": 24,
+     "aliases": [
+      "umbrellas"
+     ]
+    },
+    {
+     "label": "water bottle",
+     "count": 15,
+     "aliases": [
+      "bottles",
+      "bottle"
+     ]
+    },
+    {
+     "label": "sunglasses",
+     "count": 11,
+     "aliases": [
+      "shades",
+      "glasses"
+     ]
+    },
+    {
+     "label": "lunchbox",
+     "count": 7,
+     "aliases": [
+      "lunch box",
+      "containers"
+     ]
+    },
+    {
+     "label": "homework",
+     "count": 5,
+     "aliases": [
+      "papers",
+      "notebooks"
+     ]
+    },
+    {
+     "label": "one shoe",
+     "count": 4,
+     "aliases": [
+      "single shoe",
+      "sneaker"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a garden hose kinks",
+   "responses": [
+    {
+     "label": "cheap hose",
+     "count": 32,
+     "aliases": [
+      "thin hose",
+      "flimsy"
+     ]
+    },
+    {
+     "label": "stored coiled wrong",
+     "count": 24,
+     "aliases": [
+      "bad coiling",
+      "tangled storage"
+     ]
+    },
+    {
+     "label": "pulling around corner",
+     "count": 16,
+     "aliases": [
+      "corner snag",
+      "fence corner"
+     ]
+    },
+    {
+     "label": "heat softened it",
+     "count": 11,
+     "aliases": [
+      "sun baked",
+      "hot hose"
+     ]
+    },
+    {
+     "label": "stepped on",
+     "count": 8,
+     "aliases": [
+      "driven over",
+      "crushed"
+     ]
+    },
+    {
+     "label": "old and stiff",
+     "count": 5,
+     "aliases": [
+      "aged rubber",
+      "cracked"
+     ]
+    },
+    {
+     "label": "too long",
+     "count": 4,
+     "aliases": [
+      "excess length"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a farmers market stall stand out",
+   "responses": [
+    {
+     "label": "free samples",
+     "count": 30,
+     "aliases": [
+      "samples",
+      "tastings"
+     ]
+    },
+    {
+     "label": "colorful produce",
+     "count": 22,
+     "aliases": [
+      "bright vegetables",
+      "display"
+     ]
+    },
+    {
+     "label": "handwritten signs",
+     "count": 18,
+     "aliases": [
+      "chalkboard signs",
+      "signs"
+     ]
+    },
+    {
+     "label": "flowers",
+     "count": 12,
+     "aliases": [
+      "fresh flowers",
+      "bouquets"
+     ]
+    },
+    {
+     "label": "live music nearby",
+     "count": 8,
+     "aliases": [
+      "musician",
+      "music"
+     ]
+    },
+    {
+     "label": "dog water bowl",
+     "count": 6,
+     "aliases": [
+      "dog friendly",
+      "water bowl"
+     ]
+    },
+    {
+     "label": "long line",
+     "count": 4,
+     "aliases": [
+      "line",
+      "crowd"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing people do with a broken mug",
+   "responses": [
+    {
+     "label": "throw away",
+     "count": 27,
+     "aliases": [
+      "trash",
+      "toss"
+     ]
+    },
+    {
+     "label": "plant succulent",
+     "count": 22,
+     "aliases": [
+      "planter",
+      "small plant"
+     ]
+    },
+    {
+     "label": "pen holder",
+     "count": 18,
+     "aliases": [
+      "pencil cup",
+      "desk organizer"
+     ]
+    },
+    {
+     "label": "glue it",
+     "count": 13,
+     "aliases": [
+      "repair",
+      "glue handle"
+     ]
+    },
+    {
+     "label": "pet water dish",
+     "count": 9,
+     "aliases": [
+      "cat bowl",
+      "dog dish"
+     ]
+    },
+    {
+     "label": "mosaic craft",
+     "count": 6,
+     "aliases": [
+      "craft pieces",
+      "mosaic"
+     ]
+    },
+    {
+     "label": "keep for memories",
+     "count": 5,
+     "aliases": [
+      "sentimental",
+      "display"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that gets celebrated with cake",
+   "responses": [
+    {
+     "label": "birthdays",
+     "count": 25,
+     "aliases": [
+      "birthday"
+     ]
+    },
+    {
+     "label": "weddings",
+     "count": 20,
+     "aliases": [
+      "wedding"
+     ]
+    },
+    {
+     "label": "retirements",
+     "count": 17,
+     "aliases": [
+      "retirement party"
+     ]
+    },
+    {
+     "label": "baby showers",
+     "count": 15,
+     "aliases": [
+      "baby shower",
+      "gender reveal"
+     ]
+    },
+    {
+     "label": "graduations",
+     "count": 11,
+     "aliases": [
+      "graduation"
+     ]
+    },
+    {
+     "label": "office anniversaries",
+     "count": 7,
+     "aliases": [
+      "work anniversary",
+      "promotion"
+     ]
+    },
+    {
+     "label": "just because friday",
+     "count": 5,
+     "aliases": [
+      "friday",
+      "any excuse"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a library book is overdue",
+   "responses": [
+    {
+     "label": "forgot due date",
+     "count": 24,
+     "aliases": [
+      "forgot",
+      "misplaced book"
+     ]
+    },
+    {
+     "label": "still reading",
+     "count": 19,
+     "aliases": [
+      "not finished",
+      "slow reader"
+     ]
+    },
+    {
+     "label": "lost under car seat",
+     "count": 16,
+     "aliases": [
+      "lost book",
+      "under seat"
+     ]
+    },
+    {
+     "label": "kids hid it",
+     "count": 14,
+     "aliases": [
+      "kids room",
+      "under bed"
+     ]
+    },
+    {
+     "label": "vacation",
+     "count": 11,
+     "aliases": [
+      "travel",
+      "away"
+     ]
+    },
+    {
+     "label": "renewals ran out",
+     "count": 9,
+     "aliases": [
+      "max renewals",
+      "holds"
+     ]
+    },
+    {
+     "label": "thought returned",
+     "count": 7,
+     "aliases": [
+      "returned wrong branch",
+      "mix up"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do with a spare key",
+   "responses": [
+    {
+     "label": "give to neighbor",
+     "count": 20,
+     "aliases": [
+      "neighbor",
+      "friend nearby"
+     ]
+    },
+    {
+     "label": "hide under mat",
+     "count": 17,
+     "aliases": [
+      "under mat",
+      "rock",
+      "hide a key"
+     ]
+    },
+    {
+     "label": "keep in car",
+     "count": 15,
+     "aliases": [
+      "glove box",
+      "wallet"
+     ]
+    },
+    {
+     "label": "give to family",
+     "count": 14,
+     "aliases": [
+      "parents",
+      "sibling"
+     ]
+    },
+    {
+     "label": "lockbox",
+     "count": 12,
+     "aliases": [
+      "code box",
+      "lock box"
+     ]
+    },
+    {
+     "label": "junk drawer",
+     "count": 11,
+     "aliases": [
+      "drawer",
+      "kitchen drawer"
+     ]
+    },
+    {
+     "label": "bury in yard",
+     "count": 11,
+     "aliases": [
+      "garden hiding spot",
+      "fake rock"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name something that makes a Monday worse",
+   "responses": [
+    {
+     "label": "traffic",
+     "count": 35,
+     "aliases": [
+      "bad traffic",
+      "commute"
+     ]
+    },
+    {
+     "label": "rain",
+     "count": 24,
+     "aliases": [
+      "bad weather",
+      "storm"
+     ]
+    },
+    {
+     "label": "early meeting",
+     "count": 15,
+     "aliases": [
+      "meeting",
+      "work meeting"
+     ]
+    },
+    {
+     "label": "no coffee",
+     "count": 11,
+     "aliases": [
+      "out of coffee"
+     ]
+    },
+    {
+     "label": "alarm not going off",
+     "count": 7,
+     "aliases": [
+      "oversleeping",
+      "overslept"
+     ]
+    },
+    {
+     "label": "inbox full of emails",
+     "count": 5,
+     "aliases": [
+      "emails",
+      "work emails"
+     ]
+    },
+    {
+     "label": "flat tire",
+     "count": 3,
+     "aliases": [
+      "car trouble"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a food you only eat at a fair",
    "responses": [
     {
      "label": "funnel cake",
-     "count": 32,
-     "aliases": []
+     "count": 33,
+     "aliases": [
+      "funnel cakes"
+     ]
     },
     {
      "label": "corn dog",
-     "count": 28,
+     "count": 22,
      "aliases": [
       "corndog"
      ]
     },
     {
-     "label": "cotton candy",
-     "count": 18,
-     "aliases": []
-    },
-    {
-     "label": "popcorn",
-     "count": 12,
-     "aliases": []
+     "label": "fried oreos",
+     "count": 17,
+     "aliases": [
+      "deep fried oreos",
+      "fried twinkies"
+     ]
     },
     {
      "label": "turkey leg",
-     "count": 10,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name something in a laundry room",
-   "responses": [
-    {
-     "label": "washing machine",
-     "count": 45,
-     "aliases": [
-      "washer"
-     ]
-    },
-    {
-     "label": "dryer",
-     "count": 30,
-     "aliases": [
-      "clothes dryer"
-     ]
-    },
-    {
-     "label": "detergent",
-     "count": 15,
-     "aliases": [
-      "laundry detergent",
-      "soap"
-     ]
-    },
-    {
-     "label": "laundry basket",
-     "count": 7,
-     "aliases": [
-      "hamper",
-      "basket"
-     ]
-    },
-    {
-     "label": "iron",
-     "count": 3,
-     "aliases": [
-      "ironing board"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a sandwich filling",
-   "responses": [
-    {
-     "label": "peanut butter",
-     "count": 30,
-     "aliases": [
-      "pb"
-     ]
-    },
-    {
-     "label": "ham",
-     "count": 24,
-     "aliases": []
-    },
-    {
-     "label": "turkey",
-     "count": 20,
-     "aliases": []
-    },
-    {
-     "label": "cheese",
-     "count": 14,
-     "aliases": []
-    },
-    {
-     "label": "tuna",
      "count": 12,
      "aliases": [
-      "tuna salad"
+      "giant turkey leg"
+     ]
+    },
+    {
+     "label": "cotton candy",
+     "count": 8,
+     "aliases": [
+      "candy floss"
+     ]
+    },
+    {
+     "label": "lemonade",
+     "count": 5,
+     "aliases": [
+      "fresh lemonade"
+     ]
+    },
+    {
+     "label": "kettle corn",
+     "count": 3,
+     "aliases": [
+      "popcorn"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people save for a special occasion",
+   "responses": [
+    {
+     "label": "good wine",
+     "count": 30,
+     "aliases": [
+      "expensive wine",
+      "champagne"
+     ]
+    },
+    {
+     "label": "fancy candles",
+     "count": 22,
+     "aliases": [
+      "candles"
+     ]
+    },
+    {
+     "label": "good china",
+     "count": 18,
+     "aliases": [
+      "fine china",
+      "dishes"
+     ]
+    },
+    {
+     "label": "nice clothes",
+     "count": 12,
+     "aliases": [
+      "dress",
+      "suit"
+     ]
+    },
+    {
+     "label": "perfume",
+     "count": 8,
+     "aliases": [
+      "cologne"
+     ]
+    },
+    {
+     "label": "gift cards",
+     "count": 6,
+     "aliases": [
+      "gift card"
+     ]
+    },
+    {
+     "label": "vacation days",
+     "count": 4,
+     "aliases": [
+      "pto",
+      "days off"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a dog barks at nothing",
+   "responses": [
+    {
+     "label": "squirrel",
+     "count": 28,
+     "aliases": [
+      "squirrels",
+      "cat outside"
+     ]
+    },
+    {
+     "label": "doorbell on tv",
+     "count": 22,
+     "aliases": [
+      "tv doorbell",
+      "sound on tv"
+     ]
+    },
+    {
+     "label": "mailman",
+     "count": 17,
+     "aliases": [
+      "delivery driver",
+      "mail truck"
+     ]
+    },
+    {
+     "label": "shadows",
+     "count": 13,
+     "aliases": [
+      "reflection"
+     ]
+    },
+    {
+     "label": "boredom",
+     "count": 9,
+     "aliases": [
+      "attention",
+      "wants attention"
+     ]
+    },
+    {
+     "label": "other dogs",
+     "count": 6,
+     "aliases": [
+      "neighbor dog"
+     ]
+    },
+    {
+     "label": "ghosts",
+     "count": 5,
+     "aliases": [
+      "nothing"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that gets tangled",
+   "responses": [
+    {
+     "label": "Christmas lights",
+     "count": 26,
+     "aliases": [
+      "holiday lights",
+      "string lights"
+     ]
+    },
+    {
+     "label": "necklaces",
+     "count": 20,
+     "aliases": [
+      "jewelry",
+      "chains"
+     ]
+    },
+    {
+     "label": "earbuds",
+     "count": 17,
+     "aliases": [
+      "headphones",
+      "cords"
+     ]
+    },
+    {
+     "label": "garden hose",
+     "count": 15,
+     "aliases": [
+      "hose"
+     ]
+    },
+    {
+     "label": "fishing line",
+     "count": 11,
+     "aliases": [
+      "fishing string"
+     ]
+    },
+    {
+     "label": "yarn",
+     "count": 7,
+     "aliases": [
+      "string"
+     ]
+    },
+    {
+     "label": "hair",
+     "count": 4,
+     "aliases": [
+      "long hair"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing you always forget at the grocery store",
+   "responses": [
+    {
+     "label": "milk",
+     "count": 24,
+     "aliases": [
+      "gallon of milk"
+     ]
+    },
+    {
+     "label": "eggs",
+     "count": 19,
+     "aliases": [
+      "dozen eggs"
+     ]
+    },
+    {
+     "label": "bread",
+     "count": 16,
+     "aliases": [
+      "loaf of bread"
+     ]
+    },
+    {
+     "label": "toilet paper",
+     "count": 14,
+     "aliases": [
+      "paper towels"
+     ]
+    },
+    {
+     "label": "onions",
+     "count": 11,
+     "aliases": [
+      "garlic"
+     ]
+    },
+    {
+     "label": "butter",
+     "count": 9,
+     "aliases": [
+      "margarine"
+     ]
+    },
+    {
+     "label": "the one thing you came for",
+     "count": 7,
+     "aliases": [
+      "main item",
+      "list",
+      "what i came for",
+      "the thing on the list"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people name besides pets",
+   "responses": [
+    {
+     "label": "cars",
+     "count": 21,
+     "aliases": [
+      "car",
+      "truck"
+     ]
+    },
+    {
+     "label": "plants",
+     "count": 18,
+     "aliases": [
+      "houseplants",
+      "plant"
+     ]
+    },
+    {
+     "label": "boats",
+     "count": 16,
+     "aliases": [
+      "boat",
+      "sailboat"
+     ]
+    },
+    {
+     "label": "guitars",
+     "count": 13,
+     "aliases": [
+      "instrument"
+     ]
+    },
+    {
+     "label": "wifi networks",
+     "count": 12,
+     "aliases": [
+      "wifi name",
+      "router"
+     ]
+    },
+    {
+     "label": "stuffed animals",
+     "count": 10,
+     "aliases": [
+      "teddy bear",
+      "plush"
+     ]
+    },
+    {
+     "label": "houses",
+     "count": 10,
+     "aliases": [
+      "home"
      ]
     }
    ]
@@ -1666,3105 +6680,1242 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name a bird you might see in your backyard",
+   "prompt": "Name a breakfast that keeps you full",
    "responses": [
     {
-     "label": "robin",
-     "count": 34,
+     "label": "eggs and bacon",
+     "count": 35,
      "aliases": [
-      "robins",
-      "american robin"
+      "bacon and eggs",
+      "omelet"
      ]
     },
-    {
-     "label": "cardinal",
-     "count": 26,
-     "aliases": [
-      "cardinals",
-      "red bird",
-      "red cardinal"
-     ]
-    },
-    {
-     "label": "sparrow",
-     "count": 17,
-     "aliases": [
-      "sparrows"
-     ]
-    },
-    {
-     "label": "blue jay",
-     "count": 11,
-     "aliases": [
-      "blue jays",
-      "jay"
-     ]
-    },
-    {
-     "label": "crow",
-     "count": 7,
-     "aliases": [
-      "crows",
-      "raven"
-     ]
-    },
-    {
-     "label": "hummingbird",
-     "count": 5,
-     "aliases": [
-      "hummingbirds"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people do when it snows",
-   "responses": [
-    {
-     "label": "build a snowman",
-     "count": 38,
-     "aliases": [
-      "make a snowman",
-      "snowman",
-      "build snowmen"
-     ]
-    },
-    {
-     "label": "shovel the driveway",
-     "count": 22,
-     "aliases": [
-      "shovel snow",
-      "shovel",
-      "clear the driveway"
-     ]
-    },
-    {
-     "label": "go sledding",
-     "count": 16,
-     "aliases": [
-      "sledding",
-      "sled",
-      "go tobogganing"
-     ]
-    },
-    {
-     "label": "stay inside",
-     "count": 12,
-     "aliases": [
-      "stay home",
-      "stay indoors",
-      "curl up inside"
-     ]
-    },
-    {
-     "label": "have a snowball fight",
-     "count": 7,
-     "aliases": [
-      "snowball fight",
-      "throw snowballs"
-     ]
-    },
-    {
-     "label": "drink hot chocolate",
-     "count": 5,
-     "aliases": [
-      "hot chocolate",
-      "hot cocoa",
-      "cocoa"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a healthy food people eat for breakfast",
-   "responses": [
     {
      "label": "oatmeal",
-     "count": 36,
+     "count": 23,
      "aliases": [
       "oats",
-      "porridge",
-      "steel cut oats"
+      "porridge"
      ]
     },
     {
-     "label": "eggs",
-     "count": 24,
-     "aliases": [
-      "egg",
-      "scrambled eggs",
-      "boiled eggs"
-     ]
-    },
-    {
-     "label": "yogurt",
+     "label": "breakfast burrito",
      "count": 16,
      "aliases": [
-      "greek yogurt",
-      "yoghurt"
+      "burrito"
      ]
     },
     {
-     "label": "fruit",
+     "label": "greek yogurt",
      "count": 11,
      "aliases": [
-      "berries",
-      "banana",
-      "fresh fruit"
+      "yogurt",
+      "parfait"
      ]
     },
     {
-     "label": "smoothie",
-     "count": 8,
+     "label": "pancakes",
+     "count": 7,
      "aliases": [
-      "smoothies",
-      "fruit smoothie",
-      "green smoothie"
+      "waffles",
+      "french toast"
      ]
     },
     {
      "label": "avocado toast",
      "count": 5,
      "aliases": [
-      "avocado",
-      "toast with avocado"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you wear on a rainy day",
-   "responses": [
-    {
-     "label": "raincoat",
-     "count": 44,
-     "aliases": [
-      "rain coat",
-      "rain jacket",
-      "waterproof coat"
+      "toast"
      ]
     },
     {
-     "label": "umbrella",
-     "count": 24,
-     "aliases": [
-      "an umbrella",
-      "umbrellas"
-     ]
-    },
-    {
-     "label": "rain boots",
-     "count": 15,
-     "aliases": [
-      "galoshes",
-      "rubber boots",
-      "wellingtons",
-      "boots"
-     ]
-    },
-    {
-     "label": "waterproof jacket",
-     "count": 8,
-     "aliases": [
-      "jacket",
-      "windbreaker",
-      "shell jacket"
-     ]
-    },
-    {
-     "label": "hat",
-     "count": 5,
-     "aliases": [
-      "rain hat",
-      "cap"
-     ]
-    },
-    {
-     "label": "poncho",
-     "count": 4,
-     "aliases": [
-      "rain poncho"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name an animal that lives in the ocean",
-   "responses": [
-    {
-     "label": "shark",
-     "count": 40,
-     "aliases": [
-      "sharks",
-      "great white shark"
-     ]
-    },
-    {
-     "label": "dolphin",
-     "count": 26,
-     "aliases": [
-      "dolphins"
-     ]
-    },
-    {
-     "label": "whale",
-     "count": 15,
-     "aliases": [
-      "whales",
-      "blue whale",
-      "orca",
-      "killer whale"
-     ]
-    },
-    {
-     "label": "octopus",
-     "count": 9,
-     "aliases": [
-      "octopuses",
-      "octopi"
-     ]
-    },
-    {
-     "label": "sea turtle",
-     "count": 6,
-     "aliases": [
-      "turtle",
-      "sea turtles"
-     ]
-    },
-    {
-     "label": "crab",
-     "count": 4,
-     "aliases": [
-      "crabs"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a place to go swimming outdoors",
-   "responses": [
-    {
-     "label": "lake",
-     "count": 42,
-     "aliases": [
-      "a lake",
-      "the lake"
-     ]
-    },
-    {
-     "label": "beach",
-     "count": 28,
-     "aliases": [
-      "ocean",
-      "sea",
-      "the beach",
-      "seaside"
-     ]
-    },
-    {
-     "label": "outdoor pool",
-     "count": 14,
-     "aliases": [
-      "pool",
-      "swimming pool",
-      "public pool"
-     ]
-    },
-    {
-     "label": "river",
-     "count": 8,
-     "aliases": [
-      "a river",
-      "the river"
-     ]
-    },
-    {
-     "label": "pond",
-     "count": 5,
-     "aliases": [
-      "a pond",
-      "swimming hole"
-     ]
-    },
-    {
-     "label": "water park",
+     "label": "smoothie",
      "count": 3,
      "aliases": [
-      "waterpark",
-      "splash park"
+      "protein shake"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something you feel when you have a cold",
+   "prompt": "Name something that makes a neighborhood feel friendly",
    "responses": [
     {
-     "label": "stuffy nose",
-     "count": 36,
-     "aliases": [
-      "blocked nose",
-      "congestion",
-      "congested",
-      "runny nose"
-     ]
-    },
-    {
-     "label": "sore throat",
-     "count": 24,
-     "aliases": [
-      "throat pain",
-      "scratchy throat"
-     ]
-    },
-    {
-     "label": "tired",
-     "count": 16,
-     "aliases": [
-      "fatigue",
-      "exhausted",
-      "sleepy",
-      "worn out"
-     ]
-    },
-    {
-     "label": "headache",
-     "count": 11,
-     "aliases": [
-      "head pain",
-      "head ache"
-     ]
-    },
-    {
-     "label": "cough",
-     "count": 8,
-     "aliases": [
-      "coughing",
-      "a cough"
-     ]
-    },
-    {
-     "label": "achy all over",
-     "count": 5,
-     "aliases": [
-      "body aches",
-      "aches",
-      "achy",
-      "sore all over"
-     ]
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name a school subject that involves lab experiments",
-   "responses": [
-    {
-     "label": "science",
-     "count": 42,
-     "aliases": [
-      "general science",
-      "science class"
-     ]
-    },
-    {
-     "label": "chemistry",
-     "count": 28,
-     "aliases": [
-      "chem",
-      "chem class"
-     ]
-    },
-    {
-     "label": "biology",
-     "count": 16,
-     "aliases": [
-      "bio",
-      "life science"
-     ]
-    },
-    {
-     "label": "physics",
-     "count": 9,
-     "aliases": [
-      "physical science"
-     ]
-    },
-    {
-     "label": "engineering",
-     "count": 5,
-     "aliases": [
-      "stem",
-      "robotics class"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a reason someone might call in sick to work",
-   "responses": [
-    {
-     "label": "flu",
-     "count": 38,
-     "aliases": [
-      "the flu",
-      "influenza",
-      "being sick",
-      "sick"
-     ]
-    },
-    {
-     "label": "fever",
-     "count": 22,
-     "aliases": [
-      "high temperature",
-      "running a fever"
-     ]
-    },
-    {
-     "label": "stomach bug",
-     "count": 18,
-     "aliases": [
-      "food poisoning",
-      "stomach flu",
-      "upset stomach",
-      "vomiting"
-     ]
-    },
-    {
-     "label": "migraine",
-     "count": 12,
-     "aliases": [
-      "headache",
-      "bad headache"
-     ]
-    },
-    {
-     "label": "cold",
-     "count": 10,
-     "aliases": [
-      "common cold",
-      "bad cold",
-      "sinus infection"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a reason a phone battery might drain quickly",
-   "responses": [
-    {
-     "label": "watching videos",
+     "label": "block parties",
      "count": 32,
      "aliases": [
-      "streaming",
-      "video streaming",
-      "watching youtube",
-      "screen time"
+      "cookouts",
+      "barbecues"
      ]
     },
     {
-     "label": "old battery",
-     "count": 26,
+     "label": "people waving",
+     "count": 24,
      "aliases": [
-      "battery is old",
-      "worn out battery",
-      "battery degradation"
+      "waving",
+      "neighbors wave"
      ]
     },
     {
-     "label": "too many apps open",
-     "count": 18,
-     "aliases": [
-      "apps running",
-      "background apps",
-      "too many apps"
-     ]
-    },
-    {
-     "label": "screen brightness",
-     "count": 14,
-     "aliases": [
-      "brightness too high",
-      "bright screen"
-     ]
-    },
-    {
-     "label": "poor signal",
-     "count": 10,
-     "aliases": [
-      "bad signal",
-      "searching for signal",
-      "weak reception"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people often forget to pack for a trip",
-   "responses": [
-    {
-     "label": "toothbrush",
-     "count": 34,
-     "aliases": [
-      "toothpaste",
-      "dental stuff"
-     ]
-    },
-    {
-     "label": "phone charger",
-     "count": 28,
-     "aliases": [
-      "charger",
-      "charging cable",
-      "cord"
-     ]
-    },
-    {
-     "label": "underwear",
+     "label": "kids playing outside",
      "count": 16,
      "aliases": [
-      "underpants",
-      "extra underwear",
-      "socks"
+      "kids outside",
+      "bikes"
      ]
     },
     {
-     "label": "sunscreen",
-     "count": 12,
+     "label": "porches",
+     "count": 11,
      "aliases": [
-      "sunblock",
-      "sun screen"
+      "front porches",
+      "people outside"
      ]
     },
     {
-     "label": "medication",
-     "count": 10,
-     "aliases": [
-      "medicine",
-      "pills",
-      "prescription"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a place where students usually eat lunch at school",
-   "responses": [
-    {
-     "label": "cafeteria",
-     "count": 62,
-     "aliases": [
-      "school cafeteria",
-      "lunchroom",
-      "canteen"
-     ]
-    },
-    {
-     "label": "classroom",
-     "count": 15,
-     "aliases": [
-      "in class",
-      "teacher's classroom"
-     ]
-    },
-    {
-     "label": "outside",
-     "count": 12,
-     "aliases": [
-      "courtyard",
-      "outdoors",
-      "picnic tables",
-      "quad"
-     ]
-    },
-    {
-     "label": "hallway",
-     "count": 6,
-     "aliases": [
-      "hall",
-      "corridor"
-     ]
-    },
-    {
-     "label": "library",
-     "count": 5,
-     "aliases": [
-      "school library"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a day of the work week many people look forward to",
-   "responses": [
-    {
-     "label": "friday",
-     "count": 64,
-     "aliases": [
-      "fri",
-      "payday friday"
-     ]
-    },
-    {
-     "label": "thursday",
-     "count": 20,
-     "aliases": [
-      "thu",
-      "thurs"
-     ]
-    },
-    {
-     "label": "wednesday",
+     "label": "dogs",
      "count": 8,
      "aliases": [
-      "wed",
-      "hump day"
+      "dog walkers",
+      "people walking dogs"
      ]
     },
     {
-     "label": "tuesday",
+     "label": "little libraries",
      "count": 5,
      "aliases": [
-      "tue",
-      "tues"
+      "book box",
+      "garden"
      ]
     },
     {
-     "label": "monday",
-     "count": 3,
-     "aliases": [
-      "mon"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people store in the cloud",
-   "responses": [
-    {
-     "label": "photos",
-     "count": 56,
-     "aliases": [
-      "pictures",
-      "photo backup",
-      "images"
-     ]
-    },
-    {
-     "label": "documents",
-     "count": 22,
-     "aliases": [
-      "files",
-      "docs",
-      "paperwork"
-     ]
-    },
-    {
-     "label": "videos",
-     "count": 12,
-     "aliases": [
-      "video files",
-      "movies",
-      "clips"
-     ]
-    },
-    {
-     "label": "music",
-     "count": 6,
-     "aliases": [
-      "songs",
-      "playlists"
-     ]
-    },
-    {
-     "label": "backups",
+     "label": "holiday lights",
      "count": 4,
      "aliases": [
-      "phone backup",
-      "computer backup",
-      "data backup"
+      "decorations"
      ]
     }
    ]
-  }
- ],
- [
-  {
-   "prompt": "Name something people wear to bed",
-   "responses": [
-    {
-     "aliases": [
-      "pajama",
-      "pjs",
-      "pyjamas",
-      "sleepwear"
-     ],
-     "count": 52,
-     "label": "pajamas"
-    },
-    {
-     "aliases": [
-      "tee shirt",
-      "tee",
-      "shirt"
-     ],
-     "count": 18,
-     "label": "t-shirt"
-    },
-    {
-     "aliases": [
-      "boxers",
-      "briefs",
-      "undies"
-     ],
-     "count": 12,
-     "label": "underwear"
-    },
-    {
-     "aliases": [
-      "sleep shorts",
-      "gym shorts"
-     ],
-     "count": 10,
-     "label": "shorts"
-    },
-    {
-     "aliases": [
-      "nightie",
-      "gown",
-      "nightshirt"
-     ],
-     "count": 8,
-     "label": "nightgown"
-    }
-   ]
   },
   {
-   "prompt": "Name an outdoor game people play at a picnic",
+   "prompt": "Name a reason a plant gets moved to a bigger pot",
    "responses": [
     {
-     "aliases": [
-      "bean bag toss",
-      "bags",
-      "corn hole"
-     ],
-     "count": 34,
-     "label": "cornhole"
-    },
-    {
-     "aliases": [
-      "horseshoe",
-      "horseshoe toss"
-     ],
-     "count": 22,
-     "label": "horseshoes"
-    },
-    {
-     "aliases": [
-      "volley ball"
-     ],
-     "count": 18,
-     "label": "volleyball"
-    },
-    {
-     "aliases": [
-      "disc toss",
-      "disc",
-      "throw a disc"
-     ],
-     "count": 12,
-     "label": "flying disc"
-    },
-    {
-     "aliases": [
-      "bocce",
-      "bocci"
-     ],
-     "count": 8,
-     "label": "bocce ball"
-    },
-    {
-     "aliases": [
-      "shuttlecock game"
-     ],
-     "count": 6,
-     "label": "badminton"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you might find in a desk drawer",
-   "responses": [
-    {
-     "aliases": [
-      "battery",
-      "aa batteries"
-     ],
+     "label": "roots outgrew",
      "count": 30,
-     "label": "batteries"
-    },
-    {
      "aliases": [
-      "duct tape",
-      "masking tape",
-      "clear tape"
-     ],
-     "count": 22,
-     "label": "tape"
-    },
-    {
-     "aliases": [
-      "scissor",
-      "pair of scissors"
-     ],
-     "count": 16,
-     "label": "scissors"
-    },
-    {
-     "aliases": [
-      "pen",
-      "pencils",
-      "pencil"
-     ],
-     "count": 13,
-     "label": "pens"
-    },
-    {
-     "aliases": [
-      "rubber band",
-      "elastic bands"
-     ],
-     "count": 10,
-     "label": "rubber bands"
-    },
-    {
-     "aliases": [
-      "screw",
-      "nails",
-      "nail"
-     ],
-     "count": 9,
-     "label": "screws"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people eat while watching a movie at a theater",
-   "responses": [
-    {
-     "aliases": [
-      "buttered popcorn",
-      "bucket of popcorn"
-     ],
-     "count": 62,
-     "label": "popcorn"
-    },
-    {
-     "aliases": [
-      "chocolate candy",
-      "sweets",
-      "gummy candy"
-     ],
-     "count": 16,
-     "label": "candy"
-    },
-    {
-     "aliases": [
-      "nacho",
-      "chips and cheese"
-     ],
-     "count": 9,
-     "label": "nachos"
-    },
-    {
-     "aliases": [
-      "hotdog",
-      "frankfurter"
-     ],
-     "count": 7,
-     "label": "hot dog"
-    },
-    {
-     "aliases": [
-      "soft pretzel",
-      "pretzels"
-     ],
-     "count": 6,
-     "label": "pretzel"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a decoration people put out for Halloween",
-   "responses": [
-    {
-     "aliases": [
-      "jack-o-lantern",
-      "jack o lantern",
-      "carved pumpkin",
-      "pumpkins"
-     ],
-     "count": 48,
-     "label": "pumpkin"
-    },
-    {
-     "aliases": [
-      "spider webs",
-      "cobwebs",
-      "fake cobwebs"
-     ],
-     "count": 16,
-     "label": "fake spider webs"
-    },
-    {
-     "aliases": [
-      "skeletons",
-      "bones",
-      "skull"
-     ],
-     "count": 13,
-     "label": "skeleton"
-    },
-    {
-     "aliases": [
-      "ghosts",
-      "ghost decoration"
-     ],
-     "count": 11,
-     "label": "ghost"
-    },
-    {
-     "aliases": [
-      "witch decoration"
-     ],
-     "count": 7,
-     "label": "witch"
-    },
-    {
-     "aliases": [
-      "tombstones",
-      "gravestone",
-      "fake grave"
-     ],
-     "count": 5,
-     "label": "tombstone"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people wear on their wrist",
-   "responses": [
-    {
-     "aliases": [
-      "wristwatch",
-      "smartwatch",
-      "wrist watch"
-     ],
-     "count": 58,
-     "label": "watch"
-    },
-    {
-     "aliases": [
-      "bracelets",
-      "bangle"
-     ],
-     "count": 22,
-     "label": "bracelet"
-    },
-    {
-     "aliases": [
-      "hair elastic",
-      "ponytail holder",
-      "scrunchie"
-     ],
-     "count": 9,
-     "label": "hair tie"
-    },
-    {
-     "aliases": [
-      "activity tracker",
-      "step tracker"
-     ],
-     "count": 7,
-     "label": "fitness tracker"
-    },
-    {
-     "aliases": [
-      "sweatband",
-      "wrist band"
-     ],
-     "count": 4,
-     "label": "wristband"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a game played with a deck of cards",
-   "responses": [
-    {
-     "aliases": [
-      "texas holdem",
-      "holdem",
-      "five card draw"
-     ],
-     "count": 38,
-     "label": "poker"
-    },
-    {
-     "aliases": [
-      "patience"
-     ],
-     "count": 22,
-     "label": "solitaire"
-    },
-    {
-     "aliases": [
-      "twenty-one",
-      "21"
-     ],
-     "count": 18,
-     "label": "blackjack"
-    },
-    {
-     "aliases": [
-      "gin rummy"
-     ],
-     "count": 12,
-     "label": "rummy"
-    },
-    {
-     "aliases": [
-      "gofish"
-     ],
-     "count": 10,
-     "label": "go fish"
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name a soup served in a bread bowl",
-   "responses": [
-    {
-     "label": "clam chowder",
-     "count": 48,
-     "aliases": [
-      "chowder"
+      "root bound",
+      "roots showing"
      ]
     },
     {
-     "label": "broccoli cheddar",
+     "label": "growing too tall",
      "count": 22,
      "aliases": [
-      "broccoli cheese",
-      "broccoli cheddar soup"
+      "too big",
+      "outgrew pot"
      ]
     },
     {
-     "label": "tomato",
-     "count": 14,
-     "aliases": [
-      "tomato soup"
-     ]
-    },
-    {
-     "label": "chicken noodle",
-     "count": 9,
-     "aliases": [
-      "chicken noodle soup"
-     ]
-    },
-    {
-     "label": "chili",
-     "count": 7,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you plug in in the bedroom",
-   "responses": [
-    {
-     "label": "phone charger",
-     "count": 52,
-     "aliases": [
-      "charger",
-      "phone"
-     ]
-    },
-    {
-     "label": "lamp",
-     "count": 20,
-     "aliases": []
-    },
-    {
-     "label": "alarm clock",
-     "count": 14,
-     "aliases": [
-      "clock"
-     ]
-    },
-    {
-     "label": "fan",
-     "count": 8,
-     "aliases": []
-    },
-    {
-     "label": "tv",
-     "count": 6,
-     "aliases": [
-      "television"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a snack you take to the movies",
-   "responses": [
-    {
-     "label": "popcorn",
-     "count": 58,
-     "aliases": []
-    },
-    {
-     "label": "candy",
+     "label": "soil exhausted",
      "count": 18,
      "aliases": [
-      "chocolate candy",
-      "sweets"
+      "old soil",
+      "needs fresh soil"
      ]
     },
     {
-     "label": "nachos",
-     "count": 10,
-     "aliases": []
-    },
-    {
-     "label": "pretzel",
-     "count": 8,
-     "aliases": []
-    },
-    {
-     "label": "peanuts",
-     "count": 6,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name something on a dining room table",
-   "responses": [
-    {
-     "label": "plates",
-     "count": 32,
-     "aliases": [
-      "dishes"
-     ]
-    },
-    {
-     "label": "vase",
-     "count": 24,
-     "aliases": [
-      "flowers",
-      "centerpiece"
-     ]
-    },
-    {
-     "label": "napkins",
-     "count": 18,
-     "aliases": []
-    },
-    {
-     "label": "salt shaker",
-     "count": 14,
-     "aliases": [
-      "salt",
-      "salt and pepper"
-     ]
-    },
-    {
-     "label": "placemats",
-     "count": 12,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name a sauce you dip chicken wings in",
-   "responses": [
-    {
-     "label": "ranch",
-     "count": 48,
-     "aliases": [
-      "ranch dressing"
-     ]
-    },
-    {
-     "label": "buffalo sauce",
-     "count": 20,
-     "aliases": [
-      "hot sauce",
-      "buffalo"
-     ]
-    },
-    {
-     "label": "blue cheese",
-     "count": 18,
-     "aliases": [
-      "blue cheese dressing",
-      "bleu cheese"
-     ]
-    },
-    {
-     "label": "barbecue sauce",
-     "count": 8,
-     "aliases": [
-      "bbq sauce",
-      "barbeque sauce"
-     ]
-    },
-    {
-     "label": "honey mustard",
-     "count": 6,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you store in a garage besides a car",
-   "responses": [
-    {
-     "label": "tools",
-     "count": 38,
-     "aliases": [
-      "toolbox"
-     ]
-    },
-    {
-     "label": "boxes",
-     "count": 24,
-     "aliases": [
-      "box",
-      "storage boxes"
-     ]
-    },
-    {
-     "label": "bike",
-     "count": 18,
-     "aliases": [
-      "bicycle"
-     ]
-    },
-    {
-     "label": "lawn mower",
+     "label": "tipping over",
      "count": 12,
      "aliases": [
-      "mower"
+      "top heavy",
+      "falling over"
      ]
     },
     {
-     "label": "paint",
+     "label": "new growth",
      "count": 8,
      "aliases": [
-      "paint cans"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a pie flavor",
-   "responses": [
-    {
-     "label": "apple",
-     "count": 42,
-     "aliases": [
-      "apple pie"
+      "spring growth",
+      "pups"
      ]
     },
     {
-     "label": "pumpkin",
-     "count": 22,
-     "aliases": [
-      "pumpkin pie"
-     ]
-    },
-    {
-     "label": "cherry",
-     "count": 16,
-     "aliases": [
-      "cherry pie"
-     ]
-    },
-    {
-     "label": "pecan",
-     "count": 12,
-     "aliases": [
-      "pecan pie"
-     ]
-    },
-    {
-     "label": "blueberry",
-     "count": 8,
-     "aliases": [
-      "blueberry pie"
-     ]
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name an animal that makes a good first pet",
-   "responses": [
-    {
-     "label": "dog",
-     "count": 46,
-     "aliases": [
-      "dogs",
-      "puppy",
-      "puppies"
-     ]
-    },
-    {
-     "label": "cat",
-     "count": 24,
-     "aliases": [
-      "cats",
-      "kitten",
-      "kittens"
-     ]
-    },
-    {
-     "label": "goldfish",
-     "count": 14,
-     "aliases": [
-      "fish",
-      "pet fish"
-     ]
-    },
-    {
-     "label": "hamster",
-     "count": 8,
-     "aliases": [
-      "hamsters"
-     ]
-    },
-    {
-     "label": "rabbit",
-     "count": 5,
-     "aliases": [
-      "rabbits",
-      "bunny",
-      "bunnies"
-     ]
-    },
-    {
-     "label": "turtle",
-     "count": 3,
-     "aliases": [
-      "turtles",
-      "pet turtle"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a sign that spring has arrived",
-   "responses": [
-    {
-     "label": "flowers blooming",
-     "count": 44,
-     "aliases": [
-      "flowers bloom",
-      "blooming flowers",
-      "flowers",
-      "blossoms"
-     ]
-    },
-    {
-     "label": "warmer weather",
-     "count": 22,
-     "aliases": [
-      "warm weather",
-      "it gets warmer",
-      "temperatures rise"
-     ]
-    },
-    {
-     "label": "birds chirping",
-     "count": 14,
-     "aliases": [
-      "birds singing",
-      "birdsong",
-      "birds return"
-     ]
-    },
-    {
-     "label": "trees budding",
-     "count": 10,
-     "aliases": [
-      "leaves on trees",
-      "new leaves",
-      "buds on trees"
-     ]
-    },
-    {
-     "label": "rain showers",
+     "label": "looks cramped",
      "count": 6,
      "aliases": [
-      "rain",
-      "spring rain",
-      "showers"
+      "cramped"
      ]
     },
     {
-     "label": "baby animals",
+     "label": "gift upgrade",
      "count": 4,
      "aliases": [
-      "baby birds",
-      "lambs",
-      "newborn animals"
+      "nice pot",
+      "decorative pot"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something you do before bed to take care of your body",
+   "prompt": "Name something people do at a county fair",
    "responses": [
     {
-     "label": "brush your teeth",
-     "count": 48,
-     "aliases": [
-      "brush teeth",
-      "brushing teeth",
-      "toothbrush"
-     ]
-    },
-    {
-     "label": "wash your face",
-     "count": 20,
-     "aliases": [
-      "wash face",
-      "cleanse your face",
-      "skincare"
-     ]
-    },
-    {
-     "label": "read a book",
-     "count": 13,
-     "aliases": [
-      "read",
-      "reading"
-     ]
-    },
-    {
-     "label": "stretch",
-     "count": 9,
-     "aliases": [
-      "stretching",
-      "do stretches"
-     ]
-    },
-    {
-     "label": "drink water",
-     "count": 6,
-     "aliases": [
-      "have water",
-      "hydrate",
-      "glass of water"
-     ]
-    },
-    {
-     "label": "put your phone away",
-     "count": 4,
-     "aliases": [
-      "turn off your phone",
-      "no screens",
-      "stop scrolling"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you pack for a picnic",
-   "responses": [
-    {
-     "label": "sandwiches",
-     "count": 38,
-     "aliases": [
-      "sandwich",
-      "subs",
-      "hoagies"
-     ]
-    },
-    {
-     "label": "blanket",
-     "count": 22,
-     "aliases": [
-      "picnic blanket",
-      "a blanket"
-     ]
-    },
-    {
-     "label": "drinks",
-     "count": 16,
-     "aliases": [
-      "soda",
-      "lemonade",
-      "water bottles",
-      "juice"
-     ]
-    },
-    {
-     "label": "chips",
-     "count": 11,
-     "aliases": [
-      "potato chips",
-      "crisps"
-     ]
-    },
-    {
-     "label": "fruit",
-     "count": 8,
-     "aliases": [
-      "apples",
-      "grapes",
-      "watermelon",
-      "berries"
-     ]
-    },
-    {
-     "label": "cooler",
-     "count": 5,
-     "aliases": [
-      "picnic basket",
-      "basket",
-      "ice chest"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a plant that grows in a desert",
-   "responses": [
-    {
-     "label": "cactus",
-     "count": 62,
-     "aliases": [
-      "cacti",
-      "cactuses",
-      "saguaro"
-     ]
-    },
-    {
-     "label": "tumbleweed",
-     "count": 14,
-     "aliases": [
-      "tumbleweeds"
-     ]
-    },
-    {
-     "label": "sagebrush",
-     "count": 9,
-     "aliases": [
-      "sage",
-      "desert sage"
-     ]
-    },
-    {
-     "label": "agave",
-     "count": 7,
-     "aliases": [
-      "agave plant"
-     ]
-    },
-    {
-     "label": "joshua tree",
-     "count": 5,
-     "aliases": [
-      "joshua trees"
-     ]
-    },
-    {
-     "label": "yucca",
-     "count": 3,
-     "aliases": [
-      "yucca plant"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something that melts in the sun",
-   "responses": [
-    {
-     "label": "ice cream",
-     "count": 44,
-     "aliases": [
-      "icecream",
-      "popsicle",
-      "popsicles"
-     ]
-    },
-    {
-     "label": "ice",
-     "count": 24,
-     "aliases": [
-      "ice cubes",
-      "an ice cube"
-     ]
-    },
-    {
-     "label": "snow",
-     "count": 14,
-     "aliases": [
-      "snowman",
-      "snowball"
-     ]
-    },
-    {
-     "label": "chocolate",
-     "count": 9,
-     "aliases": [
-      "chocolate bar",
-      "candy bar"
-     ]
-    },
-    {
-     "label": "butter",
-     "count": 5,
-     "aliases": [
-      "a stick of butter"
-     ]
-    },
-    {
-     "label": "candle",
-     "count": 4,
-     "aliases": [
-      "candles",
-      "wax",
-      "candle wax"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a way to get exercise outdoors",
-   "responses": [
-    {
-     "label": "running",
-     "count": 38,
-     "aliases": [
-      "run",
-      "jogging",
-      "jog",
-      "go for a run"
-     ]
-    },
-    {
-     "label": "walking",
-     "count": 26,
-     "aliases": [
-      "walk",
-      "go for a walk",
-      "hiking walk"
-     ]
-    },
-    {
-     "label": "biking",
-     "count": 15,
-     "aliases": [
-      "bike riding",
-      "cycling",
-      "ride a bike"
-     ]
-    },
-    {
-     "label": "hiking",
-     "count": 10,
-     "aliases": [
-      "hike",
-      "go hiking",
-      "trail hiking"
-     ]
-    },
-    {
-     "label": "swimming",
-     "count": 6,
-     "aliases": [
-      "swim",
-      "lap swimming"
-     ]
-    },
-    {
-     "label": "playing soccer",
-     "count": 5,
-     "aliases": [
-      "soccer",
-      "playing sports",
-      "sports"
-     ]
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name an excuse students give for late homework",
-   "responses": [
-    {
-     "label": "forgot it",
-     "count": 44,
-     "aliases": [
-      "i forgot",
-      "left it at home",
-      "forgot to do it"
-     ]
-    },
-    {
-     "label": "dog ate it",
-     "count": 22,
-     "aliases": [
-      "my dog ate it",
-      "dog ate my homework",
-      "pet ate it"
-     ]
-    },
-    {
-     "label": "was sick",
-     "count": 16,
-     "aliases": [
-      "i was sick",
-      "felt ill",
-      "was ill"
-     ]
-    },
-    {
-     "label": "computer crashed",
-     "count": 10,
-     "aliases": [
-      "computer died",
-      "lost the file",
-      "printer broke",
-      "internet went out"
-     ]
-    },
-    {
-     "label": "too much other homework",
-     "count": 8,
-     "aliases": [
-      "too much homework",
-      "busy with other classes",
-      "ran out of time"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a reason someone might quit their job",
-   "responses": [
-    {
-     "label": "low pay",
-     "count": 42,
-     "aliases": [
-      "not enough money",
-      "better pay elsewhere",
-      "underpaid",
-      "salary"
-     ]
-    },
-    {
-     "label": "bad boss",
-     "count": 24,
-     "aliases": [
-      "terrible manager",
-      "boss",
-      "management",
-      "toxic workplace"
-     ]
-    },
-    {
-     "label": "no growth opportunities",
-     "count": 16,
-     "aliases": [
-      "no advancement",
-      "dead end job",
-      "no promotion",
-      "career growth"
-     ]
-    },
-    {
-     "label": "long commute",
-     "count": 10,
-     "aliases": [
-      "commute",
-      "too far",
-      "drive to work"
-     ]
-    },
-    {
-     "label": "burnout",
-     "count": 8,
-     "aliases": [
-      "burned out",
-      "stress",
-      "overworked",
-      "exhaustion"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people do on their phone while waiting in line",
-   "responses": [
-    {
-     "label": "scroll social media",
-     "count": 38,
-     "aliases": [
-      "social media",
-      "scrolling",
-      "check instagram",
-      "check facebook",
-      "tiktok"
-     ]
-    },
-    {
-     "label": "text someone",
+     "label": "eat fried food",
      "count": 27,
      "aliases": [
-      "texting",
-      "message someone",
-      "send texts"
+      "funnel cake",
+      "corn dog"
      ]
     },
     {
-     "label": "check email",
-     "count": 15,
+     "label": "ride ferris wheel",
+     "count": 22,
      "aliases": [
-      "email",
-      "check emails",
-      "read email"
+      "ferris wheel",
+      "rides"
      ]
     },
     {
-     "label": "play a game",
-     "count": 12,
+     "label": "see livestock",
+     "count": 18,
      "aliases": [
-      "gaming",
-      "mobile game",
-      "play games"
+      "animals",
+      "pigs",
+      "cows"
      ]
     },
     {
-     "label": "read the news",
-     "count": 8,
-     "aliases": [
-      "news",
-      "check the news",
-      "read articles"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a place drivers stop during a long road trip",
-   "responses": [
-    {
-     "label": "gas station",
-     "count": 48,
-     "aliases": [
-      "gas",
-      "fuel stop",
-      "petrol station",
-      "truck stop"
-     ]
-    },
-    {
-     "label": "rest stop",
-     "count": 24,
-     "aliases": [
-      "rest area",
-      "bathroom break",
-      "pit stop"
-     ]
-    },
-    {
-     "label": "fast food restaurant",
-     "count": 16,
-     "aliases": [
-      "restaurant",
-      "mcdonald's",
-      "drive thru",
-      "food stop"
-     ]
-    },
-    {
-     "label": "hotel",
-     "count": 7,
-     "aliases": [
-      "motel",
-      "overnight stop"
-     ]
-    },
-    {
-     "label": "scenic overlook",
-     "count": 5,
-     "aliases": [
-      "overlook",
-      "viewpoint",
-      "tourist attraction"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a school supply teachers often ask students to bring",
-   "responses": [
-    {
-     "label": "pencil",
-     "count": 40,
-     "aliases": [
-      "pencils",
-      "number two pencil",
-      "writing utensil"
-     ]
-    },
-    {
-     "label": "notebook",
-     "count": 26,
-     "aliases": [
-      "spiral notebook",
-      "composition book",
-      "binder"
-     ]
-    },
-    {
-     "label": "paper",
-     "count": 16,
-     "aliases": [
-      "loose leaf paper",
-      "notebook paper",
-      "lined paper"
-     ]
-    },
-    {
-     "label": "calculator",
-     "count": 10,
-     "aliases": [
-      "graphing calculator",
-      "scientific calculator"
-     ]
-    },
-    {
-     "label": "folder",
-     "count": 8,
-     "aliases": [
-      "folders",
-      "pocket folder"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something coworkers often borrow from each other",
-   "responses": [
-    {
-     "label": "pen",
-     "count": 36,
-     "aliases": [
-      "pens",
-      "pencil",
-      "something to write with"
-     ]
-    },
-    {
-     "label": "phone charger",
-     "count": 24,
-     "aliases": [
-      "charger",
-      "charging cable"
-     ]
-    },
-    {
-     "label": "stapler",
-     "count": 16,
-     "aliases": [
-      "staples"
-     ]
-    },
-    {
-     "label": "tape",
+     "label": "play carnival games",
      "count": 13,
      "aliases": [
-      "scotch tape",
-      "roll of tape"
+      "games",
+      "ring toss"
      ]
     },
     {
-     "label": "scissors",
-     "count": 11,
+     "label": "watch demolition derby",
+     "count": 9,
      "aliases": [
-      "pair of scissors"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something drivers check before a long road trip",
-   "responses": [
-    {
-     "label": "fuel level",
-     "count": 38,
-     "aliases": [
-      "gas",
-      "gas tank",
-      "fuel",
-      "fill up"
+      "tractor pull",
+      "derby"
      ]
     },
     {
-     "label": "tire pressure",
-     "count": 28,
-     "aliases": [
-      "tires",
-      "tyre pressure",
-      "air in tires"
-     ]
-    },
-    {
-     "label": "oil",
-     "count": 16,
-     "aliases": [
-      "oil level",
-      "engine oil",
-      "fluids"
-     ]
-    },
-    {
-     "label": "route",
-     "count": 12,
-     "aliases": [
-      "directions",
-      "map",
-      "gps",
-      "navigation"
-     ]
-    },
-    {
-     "label": "weather",
+     "label": "buy crafts",
      "count": 6,
      "aliases": [
-      "forecast",
-      "weather forecast",
-      "road conditions"
-     ]
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name a sport played with a racket",
-   "responses": [
-    {
-     "aliases": [
-      "tennis match"
-     ],
-     "count": 58,
-     "label": "tennis"
-    },
-    {
-     "aliases": [
-      "shuttlecock"
-     ],
-     "count": 16,
-     "label": "badminton"
-    },
-    {
-     "aliases": [
-      "racketball"
-     ],
-     "count": 11,
-     "label": "racquetball"
-    },
-    {
-     "aliases": [
-      "squash game"
-     ],
-     "count": 9,
-     "label": "squash"
-    },
-    {
-     "aliases": [
-      "ping pong",
-      "ping-pong"
-     ],
-     "count": 6,
-     "label": "table tennis"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a reason to go to a pharmacy",
-   "responses": [
-    {
-     "aliases": [
-      "prescription",
-      "get medicine",
-      "pick up medicine",
-      "fill a prescription"
-     ],
-     "count": 58,
-     "label": "pick up a prescription"
-    },
-    {
-     "aliases": [
-      "cold medicine",
-      "pain reliever",
-      "medicine"
-     ],
-     "count": 16,
-     "label": "buy over-the-counter medicine"
-    },
-    {
-     "aliases": [
-      "vaccination",
-      "flu shot",
-      "shot"
-     ],
-     "count": 11,
-     "label": "get a vaccine"
-    },
-    {
-     "aliases": [
-      "toiletries",
-      "shampoo",
-      "toothpaste"
-     ],
-     "count": 9,
-     "label": "buy toiletries"
-    },
-    {
-     "aliases": [
-      "vitamins",
-      "supplements"
-     ],
-     "count": 6,
-     "label": "buy vitamins"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a string instrument",
-   "responses": [
-    {
-     "label": "violin",
-     "count": 44,
-     "aliases": [
-      "fiddle"
+      "crafts",
+      "jam"
      ]
     },
     {
-     "label": "guitar",
-     "count": 28,
-     "aliases": [
-      "acoustic guitar",
-      "electric guitar"
-     ]
-    },
-    {
-     "label": "cello",
-     "count": 12,
-     "aliases": [
-      "violoncello"
-     ]
-    },
-    {
-     "label": "harp",
-     "count": 9,
-     "aliases": [
-      "harps"
-     ]
-    },
-    {
-     "label": "banjo",
-     "count": 7,
-     "aliases": [
-      "banjos"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a gift people give on Mother's Day",
-   "responses": [
-    {
-     "aliases": [
-      "flower",
-      "bouquet",
-      "bouquet of flowers",
-      "roses"
-     ],
-     "count": 52,
-     "label": "flowers"
-    },
-    {
-     "aliases": [
-      "greeting card",
-      "mothers day card"
-     ],
-     "count": 18,
-     "label": "card"
-    },
-    {
-     "aliases": [
-      "chocolate",
-      "box of chocolates",
-      "candy"
-     ],
-     "count": 12,
-     "label": "chocolates"
-    },
-    {
-     "aliases": [
-      "necklace",
-      "bracelet",
-      "earrings"
-     ],
-     "count": 9,
-     "label": "jewelry"
-    },
-    {
-     "aliases": [
-      "breakfast",
-      "brunch"
-     ],
+     "label": "people watch",
      "count": 5,
-     "label": "breakfast in bed"
-    },
-    {
      "aliases": [
-      "gift certificate"
-     ],
-     "count": 4,
-     "label": "gift card"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people wear at the beach",
-   "responses": [
-    {
-     "aliases": [
-      "bathing suit",
-      "swim suit",
-      "bikini",
-      "swim trunks"
-     ],
-     "count": 48,
-     "label": "swimsuit"
-    },
-    {
-     "aliases": [
-      "shades",
-      "sun glasses"
-     ],
-     "count": 18,
-     "label": "sunglasses"
-    },
-    {
-     "aliases": [
-      "board shorts",
-      "beach shorts"
-     ],
-     "count": 14,
-     "label": "shorts"
-    },
-    {
-     "aliases": [
-      "sun hat",
-      "baseball cap",
-      "cap"
-     ],
-     "count": 11,
-     "label": "hat"
-    },
-    {
-     "aliases": [
-      "flip-flops",
-      "flip flops",
-      "sandal"
-     ],
-     "count": 9,
-     "label": "sandals"
-    }
-   ]
-  },
-  {
-   "prompt": "Name an exercise people do at a gym",
-   "responses": [
-    {
-     "aliases": [
-      "weight lifting",
-      "lift weights",
-      "weights",
-      "strength training"
-     ],
-     "count": 38,
-     "label": "lifting weights"
-    },
-    {
-     "aliases": [
-      "treadmill",
-      "running",
-      "jogging"
-     ],
-     "count": 24,
-     "label": "running on a treadmill"
-    },
-    {
-     "aliases": [
-      "stationary bike",
-      "cycling",
-      "exercise bike"
-     ],
-     "count": 14,
-     "label": "riding a stationary bike"
-    },
-    {
-     "aliases": [
-      "rowing machine",
-      "rower"
-     ],
-     "count": 9,
-     "label": "rowing"
-    },
-    {
-     "aliases": [
-      "stretch",
-      "yoga"
-     ],
-     "count": 8,
-     "label": "stretching"
-    },
-    {
-     "aliases": [
-      "elliptical",
-      "elliptical machine"
-     ],
-     "count": 7,
-     "label": "using an elliptical"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people do while waiting in a long line",
-   "responses": [
-    {
-     "aliases": [
-      "check phone",
-      "use phone",
-      "scroll phone",
-      "text",
-      "play on phone"
-     ],
-     "count": 54,
-     "label": "look at their phone"
-    },
-    {
-     "aliases": [
-      "chat",
-      "talk",
-      "conversation"
-     ],
-     "count": 16,
-     "label": "talk to others"
-    },
-    {
-     "aliases": [
-      "people watch",
-      "watch people",
-      "look around"
-     ],
-     "count": 12,
-     "label": "people-watch"
-    },
-    {
-     "aliases": [
-      "read a book",
-      "reading"
-     ],
-     "count": 8,
-     "label": "read"
-    },
-    {
-     "aliases": [
-      "music",
-      "listen to headphones"
-     ],
-     "count": 6,
-     "label": "listen to music"
-    },
-    {
-     "aliases": [
-      "zone out",
-      "stare into space"
-     ],
-     "count": 4,
-     "label": "daydream"
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name a food you grill outdoors",
-   "responses": [
-    {
-     "label": "burgers",
-     "count": 38,
-     "aliases": [
-      "hamburgers",
-      "hamburger"
-     ]
-    },
-    {
-     "label": "hot dogs",
-     "count": 24,
-     "aliases": []
-    },
-    {
-     "label": "steak",
-     "count": 18,
-     "aliases": []
-    },
-    {
-     "label": "chicken",
-     "count": 12,
-     "aliases": [
-      "chicken breast"
-     ]
-    },
-    {
-     "label": "ribs",
-     "count": 8,
-     "aliases": [
-      "barbecue ribs"
+      "watch people"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something in a medicine cabinet",
+   "prompt": "Name a thing that is always in a first aid kit",
    "responses": [
-    {
-     "label": "toothpaste",
-     "count": 34,
-     "aliases": []
-    },
-    {
-     "label": "medicine",
-     "count": 28,
-     "aliases": [
-      "pills",
-      "medication",
-      "painkillers"
-     ]
-    },
     {
      "label": "bandages",
-     "count": 16,
+     "count": 26,
      "aliases": [
-      "band-aids",
+      "bandaids",
       "band aids"
      ]
     },
     {
-     "label": "toothbrush",
-     "count": 12,
+     "label": "antiseptic",
+     "count": 20,
      "aliases": [
-      "toothbrushes"
+      "antibiotic ointment"
      ]
     },
     {
-     "label": "mouthwash",
-     "count": 10,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you put on oatmeal",
-   "responses": [
-    {
-     "label": "brown sugar",
-     "count": 34,
+     "label": "gauze",
+     "count": 17,
      "aliases": [
-      "sugar"
+      "gauze pads"
      ]
     },
     {
-     "label": "berries",
-     "count": 24,
+     "label": "tweezers",
+     "count": 15,
      "aliases": [
-      "blueberries",
-      "strawberries"
+      "tweezer"
      ]
     },
     {
-     "label": "banana",
-     "count": 18,
-     "aliases": []
-    },
-    {
-     "label": "cinnamon",
-     "count": 14,
-     "aliases": []
-    },
-    {
-     "label": "honey",
-     "count": 10,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name a room you vacuum most often",
-   "responses": [
-    {
-     "label": "living room",
-     "count": 52,
+     "label": "pain relievers",
+     "count": 11,
      "aliases": [
-      "family room"
+      "ibuprofen",
+      "acetaminophen"
      ]
     },
     {
-     "label": "bedroom",
-     "count": 24,
-     "aliases": []
-    },
-    {
-     "label": "hallway",
-     "count": 12,
-     "aliases": [
-      "hall"
-     ]
-    },
-    {
-     "label": "dining room",
+     "label": "tape",
      "count": 7,
-     "aliases": []
+     "aliases": [
+      "medical tape"
+     ]
     },
     {
-     "label": "office",
+     "label": "gloves",
+     "count": 4,
+     "aliases": [
+      "disposable gloves"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a song stuck in your head",
+   "responses": [
+    {
+     "label": "catchy chorus",
+     "count": 24,
+     "aliases": [
+      "chorus",
+      "hook"
+     ]
+    },
+    {
+     "label": "repetition",
+     "count": 19,
+     "aliases": [
+      "repeating lyrics"
+     ]
+    },
+    {
+     "label": "hearing it in a store",
+     "count": 16,
+     "aliases": [
+      "store music",
+      "commercial"
+     ]
+    },
+    {
+     "label": "alarm tone",
+     "count": 14,
+     "aliases": [
+      "ringtone"
+     ]
+    },
+    {
+     "label": "kids song",
+     "count": 11,
+     "aliases": [
+      "children song",
+      "nursery rhyme"
+     ]
+    },
+    {
+     "label": "jingle",
+     "count": 9,
+     "aliases": [
+      "ad jingle",
+      "commercial jingle"
+     ]
+    },
+    {
+     "label": "whistling it",
+     "count": 7,
+     "aliases": [
+      "someone humming",
+      "humming"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason to keep a receipt",
+   "responses": [
+    {
+     "label": "returns",
+     "count": 21,
+     "aliases": [
+      "return item",
+      "exchange"
+     ]
+    },
+    {
+     "label": "warranty",
+     "count": 18,
+     "aliases": [
+      "warranty claim",
+      "proof of purchase"
+     ]
+    },
+    {
+     "label": "taxes",
+     "count": 16,
+     "aliases": [
+      "tax deduction",
+      "business expense"
+     ]
+    },
+    {
+     "label": "reimbursement",
+     "count": 14,
+     "aliases": [
+      "work expense",
+      "expense report"
+     ]
+    },
+    {
+     "label": "budgeting",
+     "count": 12,
+     "aliases": [
+      "track spending",
+      "records"
+     ]
+    },
+    {
+     "label": "gift receipt",
+     "count": 10,
+     "aliases": [
+      "gift return"
+     ]
+    },
+    {
+     "label": "serial number",
+     "count": 9,
+     "aliases": [
+      "model number"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name a smell that means a storm is coming",
+   "responses": [
+    {
+     "label": "rain on dirt",
+     "count": 35,
+     "aliases": [
+      "petrichor",
+      "wet earth"
+     ]
+    },
+    {
+     "label": "ozone",
+     "count": 23,
+     "aliases": [
+      "electric smell",
+      "metallic air"
+     ]
+    },
+    {
+     "label": "cut grass before rain",
+     "count": 16,
+     "aliases": [
+      "grass",
+      "humidity smell"
+     ]
+    },
+    {
+     "label": "damp basement",
+     "count": 11,
+     "aliases": [
+      "musty air",
+      "wet wood"
+     ]
+    },
+    {
+     "label": "sea air",
+     "count": 7,
+     "aliases": [
+      "salt air",
+      "ocean breeze"
+     ]
+    },
+    {
+     "label": "worms on sidewalk",
      "count": 5,
      "aliases": [
-      "home office"
+      "earthworms"
+     ]
+    },
+    {
+     "label": "nothing specific",
+     "count": 3,
+     "aliases": [
+      "humidity",
+      "heavy air"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a cheese you'd put on crackers",
+   "prompt": "Name something that makes a tent uncomfortable",
    "responses": [
     {
-     "label": "cheddar",
-     "count": 42,
+     "label": "rock under sleeping pad",
+     "count": 32,
      "aliases": [
-      "cheddar cheese"
+      "rock",
+      "roots",
+      "bumpy ground"
      ]
     },
     {
-     "label": "brie",
-     "count": 18,
-     "aliases": []
+     "label": "condensation drip",
+     "count": 24,
+     "aliases": [
+      "dripping tent",
+      "wet walls"
+     ]
     },
     {
-     "label": "gouda",
+     "label": "too hot at sunrise",
      "count": 16,
-     "aliases": []
-    },
-    {
-     "label": "pepper jack",
-     "count": 14,
-     "aliases": []
-    },
-    {
-     "label": "swiss",
-     "count": 10,
      "aliases": [
-      "swiss cheese"
+      "hot tent",
+      "morning heat"
+     ]
+    },
+    {
+     "label": "zipper stuck",
+     "count": 11,
+     "aliases": [
+      "broken zipper"
+     ]
+    },
+    {
+     "label": "snoring tentmate",
+     "count": 8,
+     "aliases": [
+      "snoring"
+     ]
+    },
+    {
+     "label": "ants",
+     "count": 5,
+     "aliases": [
+      "bugs in tent",
+      "mosquitoes"
+     ]
+    },
+    {
+     "label": "deflated air mattress",
+     "count": 4,
+     "aliases": [
+      "flat mattress",
+      "air bed"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something that makes a house smell good",
+   "prompt": "Name a reason a neighborhood cat visits your porch",
    "responses": [
     {
-     "label": "candle",
-     "count": 38,
+     "label": "food bowl",
+     "count": 30,
      "aliases": [
-      "scented candle"
+      "feeding",
+      "cat food"
+     ]
+    },
+    {
+     "label": "sunny spot",
+     "count": 22,
+     "aliases": [
+      "sun patch",
+      "warm concrete"
+     ]
+    },
+    {
+     "label": "bird feeder to watch",
+     "count": 18,
+     "aliases": [
+      "birds",
+      "bird watching"
+     ]
+    },
+    {
+     "label": "friendly human",
+     "count": 12,
+     "aliases": [
+      "petting",
+      "attention"
+     ]
+    },
+    {
+     "label": "catnip plant",
+     "count": 8,
+     "aliases": [
+      "catnip",
+      "herbs"
+     ]
+    },
+    {
+     "label": "hiding from dogs",
+     "count": 6,
+     "aliases": [
+      "safety",
+      "shelter"
+     ]
+    },
+    {
+     "label": "routine patrol",
+     "count": 4,
+     "aliases": [
+      "territory",
+      "habit"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do with a day off in the middle of the week",
+   "responses": [
+    {
+     "label": "errands",
+     "count": 27,
+     "aliases": [
+      "appointments",
+      "shopping"
+     ]
+    },
+    {
+     "label": "sleep in",
+     "count": 22,
+     "aliases": [
+      "lazy morning",
+      "rest"
+     ]
+    },
+    {
+     "label": "day trip",
+     "count": 18,
+     "aliases": [
+      "drive somewhere",
+      "hike"
+     ]
+    },
+    {
+     "label": "house projects",
+     "count": 13,
+     "aliases": [
+      "repairs",
+      "organizing"
+     ]
+    },
+    {
+     "label": "matinee movie",
+     "count": 9,
+     "aliases": [
+      "movie",
+      "lunch out"
+     ]
+    },
+    {
+     "label": "nothing planned",
+     "count": 6,
+     "aliases": [
+      "pajamas all day"
+     ]
+    },
+    {
+     "label": "volunteer",
+     "count": 5,
+     "aliases": [
+      "help out",
+      "community"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that is always in a junk email folder",
+   "responses": [
+    {
+     "label": "miracle cures",
+     "count": 25,
+     "aliases": [
+      "health scams",
+      "supplements"
+     ]
+    },
+    {
+     "label": "prize notifications",
+     "count": 20,
+     "aliases": [
+      "you won",
+      "lottery scams"
+     ]
+    },
+    {
+     "label": "fake invoices",
+     "count": 17,
+     "aliases": [
+      "invoice scams",
+      "billing"
+     ]
+    },
+    {
+     "label": "dating spam",
+     "count": 15,
+     "aliases": [
+      "dating sites",
+      "singles"
+     ]
+    },
+    {
+     "label": "crypto schemes",
+     "count": 11,
+     "aliases": [
+      "crypto",
+      "investment scams"
+     ]
+    },
+    {
+     "label": "password reset fakes",
+     "count": 7,
+     "aliases": [
+      "phishing",
+      "account alerts"
+     ]
+    },
+    {
+     "label": "extended warranty",
+     "count": 5,
+     "aliases": [
+      "car warranty",
+      "warranty"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a sandwich soggy",
+   "responses": [
+    {
+     "label": "tomatoes",
+     "count": 24,
+     "aliases": [
+      "tomato slices"
+     ]
+    },
+    {
+     "label": "dressing soaking bread",
+     "count": 19,
+     "aliases": [
+      "mayo",
+      "oil and vinegar",
+      "sauce"
+     ]
+    },
+    {
+     "label": "packed too early",
+     "count": 16,
+     "aliases": [
+      "made ahead",
+      "lunchbox hours"
+     ]
+    },
+    {
+     "label": "hot filling steaming",
+     "count": 14,
+     "aliases": [
+      "steam",
+      "hot meat"
+     ]
+    },
+    {
+     "label": "pickles",
+     "count": 11,
+     "aliases": [
+      "pickle juice"
+     ]
+    },
+    {
+     "label": "lettuce wet",
+     "count": 9,
+     "aliases": [
+      "wet lettuce",
+      "unwashed greens"
+     ]
+    },
+    {
+     "label": "microwave reheating",
+     "count": 7,
+     "aliases": [
+      "reheated sandwich"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a plant sale table empties fast",
+   "responses": [
+    {
+     "label": "low prices",
+     "count": 20,
+     "aliases": [
+      "cheap plants",
+      "bargains"
+     ]
+    },
+    {
+     "label": "rare varieties",
+     "count": 17,
+     "aliases": [
+      "rare plants",
+      "heirloom"
+     ]
+    },
+    {
+     "label": "healthy seedlings",
+     "count": 15,
+     "aliases": [
+      "strong starts",
+      "seedlings"
+     ]
+    },
+    {
+     "label": "free advice",
+     "count": 14,
+     "aliases": [
+      "gardening tips",
+      "advice"
+     ]
+    },
+    {
+     "label": "local grown",
+     "count": 12,
+     "aliases": [
+      "local",
+      "adapted plants"
+     ]
+    },
+    {
+     "label": "pretty pots",
+     "count": 11,
+     "aliases": [
+      "decorative pots",
+      "presentation"
+     ]
+    },
+    {
+     "label": "early birds",
+     "count": 11,
+     "aliases": [
+      "first come",
+      "opening rush"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name a snack that disappears fast at a party",
+   "responses": [
+    {
+     "label": "chips and dip",
+     "count": 34,
+     "aliases": [
+      "chips",
+      "guacamole",
+      "queso"
+     ]
+    },
+    {
+     "label": "wings",
+     "count": 23,
+     "aliases": [
+      "chicken wings"
+     ]
+    },
+    {
+     "label": "pizza rolls",
+     "count": 16,
+     "aliases": [
+      "pizza bites"
      ]
     },
     {
      "label": "cookies",
-     "count": 24,
-     "aliases": [
-      "baking cookies",
-      "fresh cookies"
-     ]
-    },
-    {
-     "label": "air freshener",
-     "count": 18,
-     "aliases": []
-    },
-    {
-     "label": "flowers",
-     "count": 12,
-     "aliases": []
-    },
-    {
-     "label": "coffee",
-     "count": 8,
-     "aliases": [
-      "fresh coffee"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a drink you order at a diner",
-   "responses": [
-    {
-     "label": "coffee",
-     "count": 44,
-     "aliases": [
-      "cup of coffee"
-     ]
-    },
-    {
-     "label": "soda",
-     "count": 22,
-     "aliases": [
-      "cola",
-      "pop"
-     ]
-    },
-    {
-     "label": "milkshake",
-     "count": 16,
-     "aliases": [
-      "shake"
-     ]
-    },
-    {
-     "label": "iced tea",
      "count": 12,
      "aliases": [
-      "ice tea",
-      "sweet tea"
+      "cookie tray"
      ]
     },
     {
-     "label": "orange juice",
-     "count": 6,
-     "aliases": [
-      "oj",
-      "juice"
-     ]
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name an animal that hibernates in winter",
-   "responses": [
-    {
-     "label": "bear",
-     "count": 58,
-     "aliases": [
-      "bears",
-      "grizzly bear",
-      "black bear"
-     ]
-    },
-    {
-     "label": "groundhog",
-     "count": 16,
-     "aliases": [
-      "groundhogs",
-      "woodchuck"
-     ]
-    },
-    {
-     "label": "bat",
-     "count": 10,
-     "aliases": [
-      "bats"
-     ]
-    },
-    {
-     "label": "chipmunk",
+     "label": "meatballs",
      "count": 7,
      "aliases": [
-      "chipmunks"
+      "cocktail meatballs"
      ]
     },
     {
-     "label": "frog",
+     "label": "deviled eggs",
      "count": 5,
      "aliases": [
-      "frogs"
+      "deviled egg"
      ]
     },
     {
-     "label": "snake",
-     "count": 4,
-     "aliases": [
-      "snakes"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people complain about in summer heat",
-   "responses": [
-    {
-     "label": "humidity",
-     "count": 36,
-     "aliases": [
-      "humid weather",
-      "mugginess",
-      "sticky air"
-     ]
-    },
-    {
-     "label": "sweating",
-     "count": 24,
-     "aliases": [
-      "sweat",
-      "being sweaty"
-     ]
-    },
-    {
-     "label": "mosquitoes",
-     "count": 16,
-     "aliases": [
-      "mosquitos",
-      "bugs",
-      "insects",
-      "biting flies"
-     ]
-    },
-    {
-     "label": "sunburn",
-     "count": 11,
-     "aliases": [
-      "getting sunburned",
-      "burning in the sun"
-     ]
-    },
-    {
-     "label": "the electric bill",
-     "count": 8,
-     "aliases": [
-      "air conditioning bill",
-      "ac bill",
-      "power bill",
-      "utility bill"
-     ]
-    },
-    {
-     "label": "allergies",
-     "count": 5,
-     "aliases": [
-      "pollen",
-      "hay fever"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a body part that itches when you have allergies",
-   "responses": [
-    {
-     "label": "nose",
-     "count": 42,
-     "aliases": [
-      "your nose",
-      "nostrils"
-     ]
-    },
-    {
-     "label": "eyes",
-     "count": 30,
-     "aliases": [
-      "eye",
-      "eyelids"
-     ]
-    },
-    {
-     "label": "throat",
-     "count": 12,
-     "aliases": [
-      "your throat"
-     ]
-    },
-    {
-     "label": "skin",
-     "count": 8,
-     "aliases": [
-      "your skin",
-      "arms",
-      "hands"
-     ]
-    },
-    {
-     "label": "ears",
-     "count": 5,
-     "aliases": [
-      "ear",
-      "inner ear"
-     ]
-    },
-    {
-     "label": "face",
+     "label": "nuts",
      "count": 3,
      "aliases": [
-      "your face",
-      "cheeks"
+      "mixed nuts"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something you see on a nature trail",
+   "prompt": "Name something that makes a road trip feel official",
    "responses": [
     {
-     "label": "trees",
-     "count": 40,
+     "label": "gas station snacks",
+     "count": 32,
      "aliases": [
-      "tree",
-      "forest",
-      "woods"
+      "snacks",
+      "jerky"
      ]
     },
     {
-     "label": "birds",
-     "count": 22,
+     "label": "playlist",
+     "count": 24,
      "aliases": [
-      "bird",
-      "birdsong"
+      "road trip playlist",
+      "music"
      ]
     },
     {
-     "label": "wildflowers",
+     "label": "leaving before sunrise",
      "count": 15,
      "aliases": [
-      "flowers",
-      "flower",
-      "blooms"
+      "early start"
      ]
     },
     {
-     "label": "rocks",
-     "count": 10,
-     "aliases": [
-      "rock",
-      "boulders",
-      "stones"
-     ]
-    },
-    {
-     "label": "squirrels",
-     "count": 8,
-     "aliases": [
-      "squirrel",
-      "chipmunks",
-      "wildlife"
-     ]
-    },
-    {
-     "label": "a stream",
-     "count": 5,
-     "aliases": [
-      "stream",
-      "creek",
-      "brook",
-      "river"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a fruit that grows on a tree",
-   "responses": [
-    {
-     "label": "apple",
-     "count": 48,
-     "aliases": [
-      "apples",
-      "apple tree"
-     ]
-    },
-    {
-     "label": "orange",
-     "count": 20,
-     "aliases": [
-      "oranges",
-      "orange tree"
-     ]
-    },
-    {
-     "label": "pear",
+     "label": "cooler in back",
      "count": 12,
      "aliases": [
-      "pears",
-      "pear tree"
+      "cooler",
+      "drinks cooler"
      ]
     },
     {
-     "label": "peach",
-     "count": 9,
-     "aliases": [
-      "peaches",
-      "peach tree"
-     ]
-    },
-    {
-     "label": "cherry",
-     "count": 6,
-     "aliases": [
-      "cherries",
-      "cherry tree"
-     ]
-    },
-    {
-     "label": "lemon",
-     "count": 5,
-     "aliases": [
-      "lemons",
-      "lemon tree"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you do when the power goes out during a storm",
-   "responses": [
-    {
-     "label": "light candles",
-     "count": 40,
-     "aliases": [
-      "candles",
-      "light a candle",
-      "candlelight"
-     ]
-    },
-    {
-     "label": "use a flashlight",
-     "count": 26,
-     "aliases": [
-      "flashlight",
-      "torch",
-      "lantern"
-     ]
-    },
-    {
-     "label": "check your phone",
-     "count": 15,
-     "aliases": [
-      "phone",
-      "check the weather",
-      "look at your phone"
-     ]
-    },
-    {
-     "label": "play board games",
-     "count": 9,
-     "aliases": [
-      "board games",
-      "card games",
-      "play cards"
-     ]
-    },
-    {
-     "label": "go to sleep",
-     "count": 6,
-     "aliases": [
-      "sleep",
-      "go to bed",
-      "nap"
-     ]
-    },
-    {
-     "label": "listen to the radio",
-     "count": 4,
-     "aliases": [
-      "radio",
-      "battery radio"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a wild animal you'd never want to meet up close",
-   "responses": [
-    {
-     "label": "bear",
-     "count": 42,
-     "aliases": [
-      "bears",
-      "grizzly",
-      "grizzly bear"
-     ]
-    },
-    {
-     "label": "lion",
-     "count": 20,
-     "aliases": [
-      "lions"
-     ]
-    },
-    {
-     "label": "shark",
-     "count": 15,
-     "aliases": [
-      "sharks",
-      "great white"
-     ]
-    },
-    {
-     "label": "snake",
-     "count": 10,
-     "aliases": [
-      "snakes",
-      "rattlesnake",
-      "venomous snake"
-     ]
-    },
-    {
-     "label": "wolf",
+     "label": "paper map",
      "count": 8,
      "aliases": [
-      "wolves"
+      "map",
+      "gps"
      ]
     },
     {
-     "label": "alligator",
+     "label": "matching shirts",
      "count": 5,
      "aliases": [
-      "alligators",
-      "crocodile",
-      "crocodiles"
+      "group photo",
+      "photo stop"
+     ]
+    },
+    {
+     "label": "first rest stop",
+     "count": 4,
+     "aliases": [
+      "rest area"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that is always in a junk drawer",
+   "responses": [
+    {
+     "label": "batteries",
+     "count": 30,
+     "aliases": [
+      "aa batteries",
+      "dead batteries"
+     ]
+    },
+    {
+     "label": "tape",
+     "count": 22,
+     "aliases": [
+      "scotch tape",
+      "masking tape"
+     ]
+    },
+    {
+     "label": "scissors",
+     "count": 18,
+     "aliases": [
+      "kitchen scissors"
+     ]
+    },
+    {
+     "label": "rubber bands",
+     "count": 12,
+     "aliases": [
+      "twist ties"
+     ]
+    },
+    {
+     "label": "pens that don't work",
+     "count": 9,
+     "aliases": [
+      "dead pens",
+      "pens"
+     ]
+    },
+    {
+     "label": "keys to nothing",
+     "count": 5,
+     "aliases": [
+      "mystery keys",
+      "old keys"
+     ]
+    },
+    {
+     "label": "takeout menus",
+     "count": 4,
+     "aliases": [
+      "menus",
+      "coupons"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do with the last slice of pizza",
+   "responses": [
+    {
+     "label": "split it",
+     "count": 27,
+     "aliases": [
+      "share it",
+      "cut it in half"
+     ]
+    },
+    {
+     "label": "fight over it",
+     "count": 22,
+     "aliases": [
+      "argue",
+      "rock paper scissors"
+     ]
+    },
+    {
+     "label": "save for breakfast",
+     "count": 18,
+     "aliases": [
+      "cold pizza tomorrow"
+     ]
+    },
+    {
+     "label": "eat it fast",
+     "count": 13,
+     "aliases": [
+      "grab it first"
+     ]
+    },
+    {
+     "label": "offer it around",
+     "count": 10,
+     "aliases": [
+      "ask who wants it"
+     ]
+    },
+    {
+     "label": "leave it",
+     "count": 6,
+     "aliases": [
+      "nobody takes it"
+     ]
+    },
+    {
+     "label": "give to dog",
+     "count": 4,
+     "aliases": [
+      "feed dog"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason someone wears sunglasses indoors",
+   "responses": [
+    {
+     "label": "hangover",
+     "count": 25,
+     "aliases": [
+      "headache",
+      "bright lights"
+     ]
+    },
+    {
+     "label": "trying to look cool",
+     "count": 20,
+     "aliases": [
+      "look cool",
+      "fashion"
+     ]
+    },
+    {
+     "label": "eye surgery",
+     "count": 17,
+     "aliases": [
+      "dilated pupils",
+      "eye doctor"
+     ]
+    },
+    {
+     "label": "hiding tears",
+     "count": 15,
+     "aliases": [
+      "crying"
+     ]
+    },
+    {
+     "label": "celebrity disguise",
+     "count": 11,
+     "aliases": [
+      "avoid recognition"
+     ]
+    },
+    {
+     "label": "forgot regular glasses",
+     "count": 7,
+     "aliases": [
+      "prescription sunglasses"
+     ]
+    },
+    {
+     "label": "movie star vibe",
+     "count": 5,
+     "aliases": [
+      "style"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that beeps in a house",
+   "responses": [
+    {
+     "label": "smoke detector",
+     "count": 23,
+     "aliases": [
+      "smoke alarm",
+      "low battery beep"
+     ]
+    },
+    {
+     "label": "microwave",
+     "count": 19,
+     "aliases": [
+      "microwave timer"
+     ]
+    },
+    {
+     "label": "dryer",
+     "count": 17,
+     "aliases": [
+      "washer",
+      "laundry done"
+     ]
+    },
+    {
+     "label": "oven timer",
+     "count": 14,
+     "aliases": [
+      "timer",
+      "kitchen timer"
+     ]
+    },
+    {
+     "label": "fridge door",
+     "count": 11,
+     "aliases": [
+      "refrigerator alarm"
+     ]
+    },
+    {
+     "label": "alarm clock",
+     "count": 9,
+     "aliases": [
+      "alarm"
+     ]
+    },
+    {
+     "label": "dishwasher",
+     "count": 7,
+     "aliases": [
+      "dishwasher done"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that looks better in photos than real life",
+   "responses": [
+    {
+     "label": "hotel rooms",
+     "count": 20,
+     "aliases": [
+      "hotel",
+      "airbnb"
+     ]
+    },
+    {
+     "label": "food",
+     "count": 17,
+     "aliases": [
+      "burgers",
+      "menu photos"
+     ]
+    },
+    {
+     "label": "sunsets",
+     "count": 15,
+     "aliases": [
+      "sunset"
+     ]
+    },
+    {
+     "label": "real estate listings",
+     "count": 14,
+     "aliases": [
+      "houses",
+      "apartments"
+     ]
+    },
+    {
+     "label": "makeup",
+     "count": 12,
+     "aliases": [
+      "makeup looks"
+     ]
+    },
+    {
+     "label": "vacation spots",
+     "count": 11,
+     "aliases": [
+      "beaches",
+      "tourist spots"
+     ]
+    },
+    {
+     "label": "haircuts",
+     "count": 11,
+     "aliases": [
+      "new haircut"
      ]
     }
    ]
@@ -4772,955 +7923,2506 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name an activity students do after school",
+   "prompt": "Name something that squeaks",
    "responses": [
     {
-     "label": "sports",
-     "count": 42,
+     "label": "shoes on gym floor",
+     "count": 34,
      "aliases": [
-      "play sports",
-      "practice",
-      "team sports",
-      "athletics"
+      "sneakers",
+      "squeaky shoes"
      ]
     },
     {
-     "label": "homework",
-     "count": 28,
-     "aliases": [
-      "studying",
-      "study",
-      "schoolwork"
-     ]
-    },
-    {
-     "label": "clubs",
-     "count": 16,
-     "aliases": [
-      "school clubs",
-      "extracurriculars",
-      "after school clubs"
-     ]
-    },
-    {
-     "label": "video games",
-     "count": 9,
-     "aliases": [
-      "gaming",
-      "play games",
-      "games"
-     ]
-    },
-    {
-     "label": "part-time job",
-     "count": 5,
-     "aliases": [
-      "work",
-      "job",
-      "after school job"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a perk employees might want from their job",
-   "responses": [
-    {
-     "label": "work from home",
-     "count": 38,
-     "aliases": [
-      "remote work",
-      "working remotely",
-      "wfh",
-      "hybrid work"
-     ]
-    },
-    {
-     "label": "flexible hours",
+     "label": "door hinge",
      "count": 24,
      "aliases": [
-      "flexible schedule",
-      "flex time",
-      "set own hours"
+      "door",
+      "hinge"
      ]
     },
     {
-     "label": "more vacation days",
-     "count": 20,
+     "label": "dog toy",
+     "count": 15,
      "aliases": [
-      "more time off",
-      "pto",
-      "vacation time",
-      "paid time off"
+      "squeaky toy",
+      "toy"
      ]
     },
     {
-     "label": "health insurance",
-     "count": 10,
+     "label": "chair",
+     "count": 11,
      "aliases": [
-      "healthcare",
-      "medical insurance",
-      "benefits"
+      "office chair",
+      "floorboards"
      ]
     },
     {
-     "label": "free lunch",
-     "count": 8,
+     "label": "brakes",
+     "count": 7,
      "aliases": [
-      "free food",
-      "free snacks",
-      "catered lunch"
+      "car brakes"
+     ]
+    },
+    {
+     "label": "balloon",
+     "count": 5,
+     "aliases": [
+      "balloon animal"
+     ]
+    },
+    {
+     "label": "mouse",
+     "count": 4,
+     "aliases": [
+      "rubber duck"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a reason someone might buy a new phone",
+   "prompt": "Name a food that needs a napkin",
    "responses": [
     {
-     "label": "cracked screen",
-     "count": 36,
+     "label": "ribs",
+     "count": 32,
      "aliases": [
-      "broken screen",
-      "shattered screen",
-      "dropped it"
+      "bbq ribs"
      ]
     },
     {
-     "label": "old phone stopped working",
-     "count": 28,
+     "label": "wings",
+     "count": 24,
      "aliases": [
-      "phone died",
-      "broken phone",
-      "phone broke",
-      "stopped working"
+      "hot wings",
+      "chicken wings"
      ]
     },
     {
-     "label": "better camera",
+     "label": "burger",
      "count": 16,
      "aliases": [
-      "camera upgrade",
-      "new camera",
-      "better photos"
+      "cheeseburger",
+      "hamburger"
      ]
     },
     {
-     "label": "battery problems",
-     "count": 12,
+     "label": "tacos",
+     "count": 11,
      "aliases": [
-      "battery dies",
-      "bad battery",
-      "battery life"
+      "taco"
      ]
     },
     {
-     "label": "new model release",
+     "label": "watermelon",
      "count": 8,
      "aliases": [
-      "upgrade",
-      "newer model",
-      "latest model"
+      "melon"
+     ]
+    },
+    {
+     "label": "corn on cob",
+     "count": 5,
+     "aliases": [
+      "corn"
+     ]
+    },
+    {
+     "label": "pizza",
+     "count": 4,
+     "aliases": [
+      "greasy pizza"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something people do on a long flight",
+   "prompt": "Name something people do when they can't sleep",
+   "responses": [
+    {
+     "label": "scroll phone",
+     "count": 30,
+     "aliases": [
+      "phone",
+      "social media"
+     ]
+    },
+    {
+     "label": "count sheep",
+     "count": 22,
+     "aliases": [
+      "counting"
+     ]
+    },
+    {
+     "label": "read",
+     "count": 18,
+     "aliases": [
+      "book",
+      "reading"
+     ]
+    },
+    {
+     "label": "get water",
+     "count": 12,
+     "aliases": [
+      "glass of water",
+      "snack"
+     ]
+    },
+    {
+     "label": "watch tv",
+     "count": 8,
+     "aliases": [
+      "tv",
+      "shows"
+     ]
+    },
+    {
+     "label": "think about everything",
+     "count": 6,
+     "aliases": [
+      "worry",
+      "overthink"
+     ]
+    },
+    {
+     "label": "take melatonin",
+     "count": 4,
+     "aliases": [
+      "sleep aid",
+      "tea"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that is hard to throw away",
+   "responses": [
+    {
+     "label": "old photos",
+     "count": 27,
+     "aliases": [
+      "photos",
+      "pictures"
+     ]
+    },
+    {
+     "label": "kids artwork",
+     "count": 22,
+     "aliases": [
+      "artwork",
+      "drawings"
+     ]
+    },
+    {
+     "label": "cords and cables",
+     "count": 18,
+     "aliases": [
+      "cables",
+      "chargers"
+     ]
+    },
+    {
+     "label": "boxes",
+     "count": 13,
+     "aliases": [
+      "cardboard boxes",
+      "good box"
+     ]
+    },
+    {
+     "label": "old clothes",
+     "count": 9,
+     "aliases": [
+      "jeans",
+      "shirts"
+     ]
+    },
+    {
+     "label": "broken electronics",
+     "count": 6,
+     "aliases": [
+      "old phone",
+      "laptop"
+     ]
+    },
+    {
+     "label": "greeting cards",
+     "count": 5,
+     "aliases": [
+      "cards",
+      "letters"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a workout harder",
+   "responses": [
+    {
+     "label": "heat",
+     "count": 25,
+     "aliases": [
+      "hot weather",
+      "humidity"
+     ]
+    },
+    {
+     "label": "sore muscles",
+     "count": 20,
+     "aliases": [
+      "soreness",
+      "leg day"
+     ]
+    },
+    {
+     "label": "bad sleep",
+     "count": 17,
+     "aliases": [
+      "tired",
+      "no sleep"
+     ]
+    },
+    {
+     "label": "crowds at gym",
+     "count": 15,
+     "aliases": [
+      "busy gym",
+      "waiting for equipment"
+     ]
+    },
+    {
+     "label": "wrong shoes",
+     "count": 11,
+     "aliases": [
+      "shoes",
+      "gear"
+     ]
+    },
+    {
+     "label": "hungry",
+     "count": 7,
+     "aliases": [
+      "empty stomach"
+     ]
+    },
+    {
+     "label": "music died",
+     "count": 5,
+     "aliases": [
+      "dead headphones",
+      "no music"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a place where you always run into someone you know",
+   "responses": [
+    {
+     "label": "grocery store",
+     "count": 23,
+     "aliases": [
+      "supermarket",
+      "store"
+     ]
+    },
+    {
+     "label": "gym",
+     "count": 19,
+     "aliases": [
+      "fitness center"
+     ]
+    },
+    {
+     "label": "coffee shop",
+     "count": 17,
+     "aliases": [
+      "cafe"
+     ]
+    },
+    {
+     "label": "church",
+     "count": 14,
+     "aliases": [
+      "service",
+      "congregation"
+     ]
+    },
+    {
+     "label": "school pickup",
+     "count": 11,
+     "aliases": [
+      "school",
+      "drop off"
+     ]
+    },
+    {
+     "label": "hometown bar",
+     "count": 9,
+     "aliases": [
+      "local bar",
+      "restaurant"
+     ]
+    },
+    {
+     "label": "airport",
+     "count": 7,
+     "aliases": [
+      "flight home"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do with leftover Halloween candy",
+   "responses": [
+    {
+     "label": "eat it all",
+     "count": 20,
+     "aliases": [
+      "eat it",
+      "snack"
+     ]
+    },
+    {
+     "label": "take to work",
+     "count": 17,
+     "aliases": [
+      "office candy bowl",
+      "share at work"
+     ]
+    },
+    {
+     "label": "freeze it",
+     "count": 15,
+     "aliases": [
+      "freezer"
+     ]
+    },
+    {
+     "label": "bake with it",
+     "count": 14,
+     "aliases": [
+      "cookies",
+      "brownies"
+     ]
+    },
+    {
+     "label": "give away",
+     "count": 12,
+     "aliases": [
+      "donate",
+      "food bank"
+     ]
+    },
+    {
+     "label": "save for gingerbread",
+     "count": 11,
+     "aliases": [
+      "gingerbread houses"
+     ]
+    },
+    {
+     "label": "forget in pantry",
+     "count": 11,
+     "aliases": [
+      "pantry",
+      "drawer"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name something you'd hear at a spelling bee",
+   "responses": [
+    {
+     "label": "can you use it in a sentence",
+     "count": 34,
+     "aliases": [
+      "sentence please",
+      "definition",
+      "use it in a sentence"
+     ]
+    },
+    {
+     "label": "nervous breathing",
+     "count": 24,
+     "aliases": [
+      "silence",
+      "shuffling"
+     ]
+    },
+    {
+     "label": "buzzer",
+     "count": 15,
+     "aliases": [
+      "bell",
+      "ding"
+     ]
+    },
+    {
+     "label": "applause",
+     "count": 11,
+     "aliases": [
+      "clapping",
+      "cheers"
+     ]
+    },
+    {
+     "label": "letter by letter whispering",
+     "count": 7,
+     "aliases": [
+      "whispering letters"
+     ]
+    },
+    {
+     "label": "parents filming",
+     "count": 5,
+     "aliases": [
+      "camera clicks",
+      "phones"
+     ]
+    },
+    {
+     "label": "gasp at hard word",
+     "count": 4,
+     "aliases": [
+      "groans",
+      "oohs"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a kite comes down",
+   "responses": [
+    {
+     "label": "wind died",
+     "count": 32,
+     "aliases": [
+      "no wind",
+      "calm",
+      "wind stopped"
+     ]
+    },
+    {
+     "label": "string tangled",
+     "count": 24,
+     "aliases": [
+      "tangled string",
+      "knot",
+      "string broke"
+     ]
+    },
+    {
+     "label": "stuck in a tree",
+     "count": 16,
+     "aliases": [
+      "tree",
+      "branches"
+     ]
+    },
+    {
+     "label": "kid let go",
+     "count": 11,
+     "aliases": [
+      "let go of string",
+      "dropped string"
+     ]
+    },
+    {
+     "label": "nosedive",
+     "count": 8,
+     "aliases": [
+      "crash",
+      "dove",
+      "crash landing"
+     ]
+    },
+    {
+     "label": "rain",
+     "count": 5,
+     "aliases": [
+      "drizzle",
+      "storm"
+     ]
+    },
+    {
+     "label": "boredom",
+     "count": 4,
+     "aliases": [
+      "lost interest",
+      "gave up"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a smoothie too thick",
+   "responses": [
+    {
+     "label": "frozen banana",
+     "count": 30,
+     "aliases": [
+      "frozen fruit",
+      "banana"
+     ]
+    },
+    {
+     "label": "too much ice",
+     "count": 22,
+     "aliases": [
+      "ice",
+      "ice cubes"
+     ]
+    },
+    {
+     "label": "yogurt overload",
+     "count": 18,
+     "aliases": [
+      "greek yogurt",
+      "yogurt"
+     ]
+    },
+    {
+     "label": "nut butter",
+     "count": 12,
+     "aliases": [
+      "peanut butter",
+      "almond butter"
+     ]
+    },
+    {
+     "label": "chia seeds",
+     "count": 8,
+     "aliases": [
+      "flax seeds",
+      "seeds"
+     ]
+    },
+    {
+     "label": "not enough liquid",
+     "count": 6,
+     "aliases": [
+      "milk shortage",
+      "juice"
+     ]
+    },
+    {
+     "label": "protein powder",
+     "count": 4,
+     "aliases": [
+      "powder",
+      "supplements"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing people do with a finished puzzle",
+   "responses": [
+    {
+     "label": "glue and frame",
+     "count": 27,
+     "aliases": [
+      "frame it",
+      "glue it"
+     ]
+    },
+    {
+     "label": "take photo then box",
+     "count": 22,
+     "aliases": [
+      "photo",
+      "disassemble"
+     ]
+    },
+    {
+     "label": "leave on table",
+     "count": 18,
+     "aliases": [
+      "display on table",
+      "admire"
+     ]
+    },
+    {
+     "label": "swap with friend",
+     "count": 13,
+     "aliases": [
+      "trade puzzles",
+      "exchange"
+     ]
+    },
+    {
+     "label": "donate",
+     "count": 9,
+     "aliases": [
+      "give away",
+      "library"
+     ]
+    },
+    {
+     "label": "redo next winter",
+     "count": 6,
+     "aliases": [
+      "store it",
+      "repeat"
+     ]
+    },
+    {
+     "label": "lose one piece",
+     "count": 5,
+     "aliases": [
+      "missing piece"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that gets passed at a family dinner",
+   "responses": [
+    {
+     "label": "bread basket",
+     "count": 25,
+     "aliases": [
+      "rolls",
+      "bread"
+     ]
+    },
+    {
+     "label": "salad bowl",
+     "count": 20,
+     "aliases": [
+      "salad"
+     ]
+    },
+    {
+     "label": "stories",
+     "count": 17,
+     "aliases": [
+      "family stories",
+      "updates"
+     ]
+    },
+    {
+     "label": "serving spoons",
+     "count": 15,
+     "aliases": [
+      "utensils",
+      "gravy boat"
+     ]
+    },
+    {
+     "label": "photos on phone",
+     "count": 11,
+     "aliases": [
+      "phone photos",
+      "baby pictures"
+     ]
+    },
+    {
+     "label": "leftovers containers",
+     "count": 7,
+     "aliases": [
+      "containers",
+      "to go boxes"
+     ]
+    },
+    {
+     "label": "compliments to cook",
+     "count": 5,
+     "aliases": [
+      "praise",
+      "recipe requests"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a flashlight fails when needed",
+   "responses": [
+    {
+     "label": "dead batteries",
+     "count": 24,
+     "aliases": [
+      "batteries",
+      "corroded batteries"
+     ]
+    },
+    {
+     "label": "bulb burnt out",
+     "count": 19,
+     "aliases": [
+      "bulb",
+      "led dead"
+     ]
+    },
+    {
+     "label": "switch broken",
+     "count": 16,
+     "aliases": [
+      "broken switch",
+      "loose connection"
+     ]
+    },
+    {
+     "label": "borrowed and not returned",
+     "count": 14,
+     "aliases": [
+      "missing",
+      "loaned out"
+     ]
+    },
+    {
+     "label": "wrong drawer memory",
+     "count": 11,
+     "aliases": [
+      "cant find it",
+      "lost"
+     ]
+    },
+    {
+     "label": "water damage",
+     "count": 9,
+     "aliases": [
+      "rust",
+      "corrosion"
+     ]
+    },
+    {
+     "label": "kids drained it playing",
+     "count": 7,
+     "aliases": [
+      "kids used it",
+      "left on"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people keep by the front door",
+   "responses": [
+    {
+     "label": "shoes",
+     "count": 20,
+     "aliases": [
+      "shoe rack",
+      "shoes pile"
+     ]
+    },
+    {
+     "label": "keys bowl",
+     "count": 17,
+     "aliases": [
+      "key bowl",
+      "keys"
+     ]
+    },
+    {
+     "label": "coats",
+     "count": 15,
+     "aliases": [
+      "coat rack",
+      "jackets"
+     ]
+    },
+    {
+     "label": "umbrella stand",
+     "count": 14,
+     "aliases": [
+      "umbrellas",
+      "umbrella"
+     ]
+    },
+    {
+     "label": "mail pile",
+     "count": 12,
+     "aliases": [
+      "mail",
+      "packages"
+     ]
+    },
+    {
+     "label": "dog leash",
+     "count": 11,
+     "aliases": [
+      "leash",
+      "poop bags"
+     ]
+    },
+    {
+     "label": "reusable bags",
+     "count": 11,
+     "aliases": [
+      "grocery bags",
+      "tote bags"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name something you'd do with an extra hour in the day",
    "responses": [
     {
      "label": "sleep",
-     "count": 40,
+     "count": 34,
      "aliases": [
       "nap",
-      "take a nap",
-      "sleeping"
+      "sleep in"
      ]
     },
     {
-     "label": "watch a movie",
-     "count": 30,
+     "label": "exercise",
+     "count": 23,
      "aliases": [
-      "movies",
-      "watch movies",
-      "inflight entertainment",
-      "tv"
+      "workout",
+      "walk"
      ]
     },
     {
-     "label": "read a book",
-     "count": 15,
+     "label": "read",
+     "count": 16,
      "aliases": [
       "reading",
-      "read",
       "book"
      ]
     },
     {
-     "label": "listen to music",
+     "label": "cook",
+     "count": 11,
+     "aliases": [
+      "cook dinner",
+      "bake"
+     ]
+    },
+    {
+     "label": "call family",
+     "count": 7,
+     "aliases": [
+      "call mom",
+      "call friend"
+     ]
+    },
+    {
+     "label": "clean",
+     "count": 5,
+     "aliases": [
+      "tidy up"
+     ]
+    },
+    {
+     "label": "nothing",
+     "count": 4,
+     "aliases": [
+      "relax",
+      "do nothing"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a sound that means summer",
+   "responses": [
+    {
+     "label": "ice cream truck",
+     "count": 32,
+     "aliases": [
+      "ice cream truck music"
+     ]
+    },
+    {
+     "label": "cicadas",
+     "count": 24,
+     "aliases": [
+      "crickets",
+      "bugs chirping"
+     ]
+    },
+    {
+     "label": "pool splashing",
+     "count": 16,
+     "aliases": [
+      "splashing",
+      "kids in pool"
+     ]
+    },
+    {
+     "label": "lawn mower",
+     "count": 11,
+     "aliases": [
+      "mowing"
+     ]
+    },
+    {
+     "label": "fireworks",
+     "count": 8,
+     "aliases": [
+      "firecrackers"
+     ]
+    },
+    {
+     "label": "waves",
+     "count": 5,
+     "aliases": [
+      "ocean waves",
+      "beach"
+     ]
+    },
+    {
+     "label": "grill sizzling",
+     "count": 4,
+     "aliases": [
+      "barbecue"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people blame on the weather",
+   "responses": [
+    {
+     "label": "bad mood",
+     "count": 30,
+     "aliases": [
+      "grumpiness",
+      "mood"
+     ]
+    },
+    {
+     "label": "headaches",
+     "count": 22,
+     "aliases": [
+      "migraine",
+      "headache"
+     ]
+    },
+    {
+     "label": "traffic",
+     "count": 18,
+     "aliases": [
+      "slow traffic",
+      "accidents"
+     ]
+    },
+    {
+     "label": "cancelled plans",
+     "count": 12,
+     "aliases": [
+      "staying home"
+     ]
+    },
+    {
+     "label": "hair frizz",
+     "count": 8,
+     "aliases": [
+      "bad hair day",
+      "frizzy hair"
+     ]
+    },
+    {
+     "label": "achy joints",
+     "count": 6,
+     "aliases": [
+      "knee pain",
+      "joints"
+     ]
+    },
+    {
+     "label": "being late",
+     "count": 4,
+     "aliases": [
+      "running late"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a place where you have to take a number",
+   "responses": [
+    {
+     "label": "deli counter",
+     "count": 28,
+     "aliases": [
+      "deli",
+      "butcher"
+     ]
+    },
+    {
+     "label": "dmv",
+     "count": 23,
+     "aliases": [
+      "license office",
+      "department of motor vehicles"
+     ]
+    },
+    {
+     "label": "bakery",
+     "count": 17,
+     "aliases": [
+      "bakery counter"
+     ]
+    },
+    {
+     "label": "pharmacy",
+     "count": 13,
+     "aliases": [
+      "drugstore"
+     ]
+    },
+    {
+     "label": "post office",
      "count": 9,
      "aliases": [
+      "mail counter"
+     ]
+    },
+    {
+     "label": "meat counter",
+     "count": 6,
+     "aliases": [
+      "seafood counter"
+     ]
+    },
+    {
+     "label": "urgent care",
+     "count": 4,
+     "aliases": [
+      "clinic"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that melts",
+   "responses": [
+    {
+     "label": "ice cream",
+     "count": 26,
+     "aliases": [
+      "icecream cone"
+     ]
+    },
+    {
+     "label": "cheese",
+     "count": 20,
+     "aliases": [
+      "grilled cheese"
+     ]
+    },
+    {
+     "label": "chocolate",
+     "count": 17,
+     "aliases": [
+      "chocolate bar"
+     ]
+    },
+    {
+     "label": "butter",
+     "count": 15,
+     "aliases": [
+      "stick of butter"
+     ]
+    },
+    {
+     "label": "ice",
+     "count": 11,
+     "aliases": [
+      "ice cubes",
+      "snowman"
+     ]
+    },
+    {
+     "label": "candles",
+     "count": 7,
+     "aliases": [
+      "wax"
+     ]
+    },
+    {
+     "label": "popsicles",
+     "count": 4,
+     "aliases": [
+      "popsicle"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason to wear a hat",
+   "responses": [
+    {
+     "label": "sun",
+     "count": 24,
+     "aliases": [
+      "sun protection",
+      "shade"
+     ]
+    },
+    {
+     "label": "cold",
+     "count": 19,
+     "aliases": [
+      "warmth",
+      "winter cold"
+     ]
+    },
+    {
+     "label": "bad hair day",
+     "count": 16,
+     "aliases": [
+      "hair",
+      "bed head"
+     ]
+    },
+    {
+     "label": "sports team",
+     "count": 14,
+     "aliases": [
+      "team cap",
+      "baseball cap"
+     ]
+    },
+    {
+     "label": "fashion",
+     "count": 11,
+     "aliases": [
+      "style",
+      "looks"
+     ]
+    },
+    {
+     "label": "bald spot",
+     "count": 9,
+     "aliases": [
+      "balding",
+      "hair loss"
+     ]
+    },
+    {
+     "label": "rain",
+     "count": 7,
+     "aliases": [
+      "keep dry"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do while brushing teeth",
+   "responses": [
+    {
+     "label": "scroll phone",
+     "count": 20,
+     "aliases": [
+      "check phone"
+     ]
+    },
+    {
+     "label": "walk around",
+     "count": 17,
+     "aliases": [
+      "pace",
+      "wander"
+     ]
+    },
+    {
+     "label": "stare in mirror",
+     "count": 15,
+     "aliases": [
+      "look in mirror"
+     ]
+    },
+    {
+     "label": "plan day",
+     "count": 14,
+     "aliases": [
+      "think",
+      "daydream"
+     ]
+    },
+    {
+     "label": "dance",
+     "count": 12,
+     "aliases": [
+      "hum",
+      "sing"
+     ]
+    },
+    {
+     "label": "make faces",
+     "count": 11,
+     "aliases": [
+      "faces in mirror"
+     ]
+    },
+    {
+     "label": "water plants",
+     "count": 11,
+     "aliases": [
+      "multitask chores"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name a thing that gets louder as it gets older",
+   "responses": [
+    {
+     "label": "car",
+     "count": 35,
+     "aliases": [
+      "old car",
+      "muffler"
+     ]
+    },
+    {
+     "label": "washing machine",
+     "count": 23,
+     "aliases": [
+      "washer",
+      "spin cycle"
+     ]
+    },
+    {
+     "label": "refrigerator",
+     "count": 16,
+     "aliases": [
+      "fridge hum",
+      "fridge"
+     ]
+    },
+    {
+     "label": "furnace",
+     "count": 11,
+     "aliases": [
+      "heater",
+      "ac unit"
+     ]
+    },
+    {
+     "label": "knees",
+     "count": 7,
+     "aliases": [
+      "joints",
+      "creaking knees"
+     ]
+    },
+    {
+     "label": "snoring",
+     "count": 5,
+     "aliases": [
+      "snore"
+     ]
+    },
+    {
+     "label": "dryer",
+     "count": 3,
+     "aliases": [
+      "clothes dryer"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people check before leaving on vacation",
+   "responses": [
+    {
+     "label": "locks",
+     "count": 32,
+     "aliases": [
+      "doors locked",
+      "windows"
+     ]
+    },
+    {
+     "label": "stove off",
+     "count": 24,
+     "aliases": [
+      "oven off",
+      "appliances"
+     ]
+    },
+    {
+     "label": "mail hold",
+     "count": 16,
+     "aliases": [
+      "mail",
+      "packages"
+     ]
+    },
+    {
+     "label": "thermostat",
+     "count": 11,
+     "aliases": [
+      "ac",
+      "heat setting"
+     ]
+    },
+    {
+     "label": "pet care",
+     "count": 8,
+     "aliases": [
+      "pet sitter",
+      "dog boarding"
+     ]
+    },
+    {
+     "label": "lights timer",
+     "count": 5,
+     "aliases": [
+      "lights",
+      "lamps"
+     ]
+    },
+    {
+     "label": "passport",
+     "count": 4,
+     "aliases": [
+      "id",
+      "documents"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a book is hard to finish",
+   "responses": [
+    {
+     "label": "slow start",
+     "count": 30,
+     "aliases": [
+      "boring beginning",
+      "slow"
+     ]
+    },
+    {
+     "label": "too long",
+     "count": 22,
+     "aliases": [
+      "length",
+      "thick book"
+     ]
+    },
+    {
+     "label": "confusing plot",
+     "count": 18,
+     "aliases": [
+      "too many characters",
+      "confusing"
+     ]
+    },
+    {
+     "label": "no time",
+     "count": 12,
+     "aliases": [
+      "busy",
+      "life"
+     ]
+    },
+    {
+     "label": "small print",
+     "count": 8,
+     "aliases": [
+      "font",
+      "dense pages"
+     ]
+    },
+    {
+     "label": "unlikeable characters",
+     "count": 6,
+     "aliases": [
+      "characters"
+     ]
+    },
+    {
+     "label": "lost interest",
+     "count": 4,
+     "aliases": [
+      "distractions",
+      "phone"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a tailgate party work",
+   "responses": [
+    {
+     "label": "grill",
+     "count": 27,
+     "aliases": [
+      "grilling",
+      "burgers"
+     ]
+    },
+    {
+     "label": "cooler of drinks",
+     "count": 22,
+     "aliases": [
+      "cooler",
+      "beer",
+      "soda"
+     ]
+    },
+    {
+     "label": "cornhole",
+     "count": 18,
+     "aliases": [
+      "corn hole",
+      "bags"
+     ]
+    },
+    {
+     "label": "canopy tent",
+     "count": 13,
+     "aliases": [
+      "tent",
+      "shade"
+     ]
+    },
+    {
+     "label": "music",
+     "count": 9,
+     "aliases": [
+      "speaker",
+      "playlist"
+     ]
+    },
+    {
+     "label": "chairs",
+     "count": 6,
+     "aliases": [
+      "folding chairs"
+     ]
+    },
+    {
+     "label": "team colors",
+     "count": 5,
+     "aliases": [
+      "jerseys",
+      "face paint"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing people do with a snow day",
+   "responses": [
+    {
+     "label": "sledding",
+     "count": 25,
+     "aliases": [
+      "sled",
+      "snow tubing"
+     ]
+    },
+    {
+     "label": "build snowman",
+     "count": 20,
+     "aliases": [
+      "snowman",
+      "snow fort"
+     ]
+    },
+    {
+     "label": "hot chocolate",
+     "count": 17,
+     "aliases": [
+      "cocoa",
+      "hot cocoa"
+     ]
+    },
+    {
+     "label": "stay in pajamas",
+     "count": 15,
+     "aliases": [
+      "pajamas",
+      "movies"
+     ]
+    },
+    {
+     "label": "shovel driveway",
+     "count": 11,
+     "aliases": [
+      "shoveling",
+      "clear driveway"
+     ]
+    },
+    {
+     "label": "bake",
+     "count": 7,
+     "aliases": [
+      "baking",
+      "soup"
+     ]
+    },
+    {
+     "label": "work from home",
+     "count": 5,
+     "aliases": [
+      "emails",
+      "laptop"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that expires in a pantry",
+   "responses": [
+    {
+     "label": "spices",
+     "count": 23,
+     "aliases": [
+      "old spices",
+      "seasoning"
+     ]
+    },
+    {
+     "label": "baking powder",
+     "count": 19,
+     "aliases": [
+      "baking soda",
+      "yeast"
+     ]
+    },
+    {
+     "label": "canned soup",
+     "count": 16,
+     "aliases": [
+      "cans",
+      "canned goods"
+     ]
+    },
+    {
+     "label": "crackers",
+     "count": 14,
+     "aliases": [
+      "stale crackers",
+      "chips"
+     ]
+    },
+    {
+     "label": "oils",
+     "count": 11,
+     "aliases": [
+      "olive oil",
+      "cooking oil"
+     ]
+    },
+    {
+     "label": "condiments",
+     "count": 9,
+     "aliases": [
+      "ketchup packets",
+      "sauces"
+     ]
+    },
+    {
+     "label": "tea",
+     "count": 8,
+     "aliases": [
+      "coffee beans",
+      "coffee"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a haircut goes wrong",
+   "responses": [
+    {
+     "label": "miscommunication",
+     "count": 20,
+     "aliases": [
+      "didnt explain",
+      "photo mismatch"
+     ]
+    },
+    {
+     "label": "too short",
+     "count": 17,
+     "aliases": [
+      "cut too much",
+      "short"
+     ]
+    },
+    {
+     "label": "uneven",
+     "count": 15,
+     "aliases": [
+      "lopsided",
+      "uneven sides"
+     ]
+    },
+    {
+     "label": "bangs",
+     "count": 14,
+     "aliases": [
+      "fringe",
+      "bad bangs"
+     ]
+    },
+    {
+     "label": "rushed stylist",
+     "count": 12,
+     "aliases": [
+      "rushed",
+      "distracted"
+     ]
+    },
+    {
+     "label": "home attempt",
+     "count": 11,
+     "aliases": [
+      "diy haircut",
+      "cut own hair"
+     ]
+    },
+    {
+     "label": "cowlick",
+     "count": 11,
+     "aliases": [
+      "cow lick",
+      "hair texture"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name a thing that is hard to eat in a car",
+   "responses": [
+    {
+     "label": "soup",
+     "count": 35,
+     "aliases": [
+      "hot soup",
+      "bowl of soup"
+     ]
+    },
+    {
+     "label": "salad",
+     "count": 23,
+     "aliases": [
+      "big salad",
+      "leafy salad"
+     ]
+    },
+    {
+     "label": "tacos",
+     "count": 16,
+     "aliases": [
+      "taco",
+      "crunchy tacos"
+     ]
+    },
+    {
+     "label": "ice cream cone",
+     "count": 11,
+     "aliases": [
+      "cone",
+      "melting cone"
+     ]
+    },
+    {
+     "label": "spaghetti",
+     "count": 7,
+     "aliases": [
+      "pasta",
+      "noodles"
+     ]
+    },
+    {
+     "label": "watermelon slices",
+     "count": 5,
+     "aliases": [
+      "watermelon"
+     ]
+    },
+    {
+     "label": "corn on the cob",
+     "count": 3,
+     "aliases": [
+      "corn"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a museum visit better",
+   "responses": [
+    {
+     "label": "audio guide",
+     "count": 32,
+     "aliases": [
+      "headphones tour",
+      "guide"
+     ]
+    },
+    {
+     "label": "fewer crowds",
+     "count": 24,
+     "aliases": [
+      "quiet galleries",
+      "weekday visit"
+     ]
+    },
+    {
+     "label": "hands on exhibits",
+     "count": 16,
+     "aliases": [
+      "interactive exhibits"
+     ]
+    },
+    {
+     "label": "cafe break",
+     "count": 11,
+     "aliases": [
+      "museum cafe",
+      "coffee"
+     ]
+    },
+    {
+     "label": "gift shop",
+     "count": 8,
+     "aliases": [
+      "shop",
+      "souvenirs"
+     ]
+    },
+    {
+     "label": "bench seating",
+     "count": 5,
+     "aliases": [
+      "benches",
+      "rest spots"
+     ]
+    },
+    {
+     "label": "special exhibit",
+     "count": 4,
+     "aliases": [
+      "traveling exhibit",
+      "blockbuster show"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a suitcase zipper breaks",
+   "responses": [
+    {
+     "label": "overpacked",
+     "count": 30,
+     "aliases": [
+      "stuffed too much",
+      "too much stuff"
+     ]
+    },
+    {
+     "label": "cheap zipper",
+     "count": 22,
+     "aliases": [
+      "flimsy zipper",
+      "weak zipper"
+     ]
+    },
+    {
+     "label": "sitting on it to close",
+     "count": 18,
+     "aliases": [
+      "sitting on suitcase",
+      "forcing it shut"
+     ]
+    },
+    {
+     "label": "fabric caught",
+     "count": 12,
+     "aliases": [
+      "clothes caught",
+      "caught fabric"
+     ]
+    },
+    {
+     "label": "worn out teeth",
+     "count": 8,
+     "aliases": [
+      "old zipper",
+      "worn teeth"
+     ]
+    },
+    {
+     "label": "airport handling",
+     "count": 6,
+     "aliases": [
+      "baggage handlers",
+      "rough handling"
+     ]
+    },
+    {
+     "label": "expansion zipper misuse",
+     "count": 4,
+     "aliases": [
+      "expansion zipper",
+      "overstuffed expansion"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do with a snow globe",
+   "responses": [
+    {
+     "label": "shake it",
+     "count": 27,
+     "aliases": [
+      "shake",
+      "watch snow fall"
+     ]
+    },
+    {
+     "label": "display on shelf",
+     "count": 22,
+     "aliases": [
+      "shelf display",
+      "mantel"
+     ]
+    },
+    {
+     "label": "gift it",
+     "count": 18,
+     "aliases": [
+      "souvenir gift",
+      "gift"
+     ]
+    },
+    {
+     "label": "collect cities",
+     "count": 13,
+     "aliases": [
+      "travel collection",
+      "cities"
+     ]
+    },
+    {
+     "label": "desk decoration",
+     "count": 9,
+     "aliases": [
+      "desk",
+      "office decor"
+     ]
+    },
+    {
+     "label": "photograph it",
+     "count": 6,
+     "aliases": [
+      "photos",
+      "social posts"
+     ]
+    },
+    {
+     "label": "store with holiday decor",
+     "count": 5,
+     "aliases": [
+      "christmas box",
+      "seasonal storage"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that is always in a school backpack",
+   "responses": [
+    {
+     "label": "crumpled papers",
+     "count": 25,
+     "aliases": [
+      "worksheets",
+      "homework papers"
+     ]
+    },
+    {
+     "label": "water bottle",
+     "count": 20,
+     "aliases": [
+      "bottle",
+      "leaky bottle"
+     ]
+    },
+    {
+     "label": "snack wrappers",
+     "count": 17,
+     "aliases": [
+      "wrappers",
+      "crumbs"
+     ]
+    },
+    {
+     "label": "pencils without erasers",
+     "count": 15,
+     "aliases": [
+      "pencils",
+      "broken pencils"
+     ]
+    },
+    {
+     "label": "library book overdue",
+     "count": 11,
+     "aliases": [
+      "library book",
+      "book"
+     ]
+    },
+    {
+     "label": "gym clothes",
+     "count": 7,
+     "aliases": [
+      "pe clothes",
+      "sweaty shirt"
+     ]
+    },
+    {
+     "label": "mysterious sticky spot",
+     "count": 5,
+     "aliases": [
+      "sticky residue",
+      "spill"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a campfire smoke too much",
+   "responses": [
+    {
+     "label": "wet wood",
+     "count": 24,
+     "aliases": [
+      "damp logs",
+      "green wood"
+     ]
+    },
+    {
+     "label": "leaves in fire",
+     "count": 19,
+     "aliases": [
+      "leaves",
+      "pine needles"
+     ]
+    },
+    {
+     "label": "no airflow",
+     "count": 16,
+     "aliases": [
+      "smothered fire",
+      "packed logs"
+     ]
+    },
+    {
+     "label": "trash burning",
+     "count": 14,
+     "aliases": [
+      "cardboard",
+      "garbage"
+     ]
+    },
+    {
+     "label": "wind shifting",
+     "count": 11,
+     "aliases": [
+      "smoke follows you",
+      "wind"
+     ]
+    },
+    {
+     "label": "sap heavy pine",
+     "count": 9,
+     "aliases": [
+      "pine sap",
+      "resin"
+     ]
+    },
+    {
+     "label": "starting with paper only",
+     "count": 7,
+     "aliases": [
+      "too much paper",
+      "kindling"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a recipe card is unreadable",
+   "responses": [
+    {
+     "label": "sauce splatters",
+     "count": 20,
+     "aliases": [
+      "splatters",
+      "stains"
+     ]
+    },
+    {
+     "label": "faded ink",
+     "count": 17,
+     "aliases": [
+      "faded writing",
+      "pencil faded"
+     ]
+    },
+    {
+     "label": "grandma handwriting",
+     "count": 15,
+     "aliases": [
+      "cursive",
+      "handwriting"
+     ]
+    },
+    {
+     "label": "abbreviations",
+     "count": 14,
+     "aliases": [
+      "short hand",
+      "measurements shorthand"
+     ]
+    },
+    {
+     "label": "torn corner",
+     "count": 12,
+     "aliases": [
+      "torn",
+      "missing piece"
+     ]
+    },
+    {
+     "label": "water damage",
+     "count": 11,
+     "aliases": [
+      "wet card",
+      "warped"
+     ]
+    },
+    {
+     "label": "notes in margins",
+     "count": 11,
+     "aliases": [
+      "scribbles",
+      "adjustments"
+     ]
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "prompt": "Name a thing that is harder to fold than it looks",
+   "responses": [
+    {
+     "label": "fitted sheet",
+     "count": 35,
+     "aliases": [
+      "fitted sheets",
+      "bed sheet"
+     ]
+    },
+    {
+     "label": "road map",
+     "count": 23,
+     "aliases": [
+      "map",
+      "paper map"
+     ]
+    },
+    {
+     "label": "tent",
+     "count": 16,
+     "aliases": [
+      "camping tent"
+     ]
+    },
+    {
+     "label": "dress shirt",
+     "count": 11,
+     "aliases": [
+      "button up shirt"
+     ]
+    },
+    {
+     "label": "origami crane",
+     "count": 7,
+     "aliases": [
+      "origami",
+      "paper crane"
+     ]
+    },
+    {
+     "label": "sleeping bag",
+     "count": 5,
+     "aliases": [
+      "sleeping bags"
+     ]
+    },
+    {
+     "label": "burrito",
+     "count": 3,
+     "aliases": [
+      "wrap"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do on a plane to pass time",
+   "responses": [
+    {
+     "label": "watch movies",
+     "count": 32,
+     "aliases": [
+      "movies",
+      "films",
+      "inflight movie"
+     ]
+    },
+    {
+     "label": "sleep",
+     "count": 24,
+     "aliases": [
+      "nap",
+      "doze"
+     ]
+    },
+    {
+     "label": "read",
+     "count": 15,
+     "aliases": [
+      "book",
+      "reading"
+     ]
+    },
+    {
+     "label": "listen to music",
+     "count": 12,
+     "aliases": [
       "music",
-      "headphones",
-      "podcast",
       "podcasts"
      ]
     },
     {
      "label": "work",
-     "count": 6,
-     "aliases": [
-      "laptop work",
-      "check email",
-      "working"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a language subject students might study in school",
-   "responses": [
-    {
-     "label": "english",
-     "count": 64,
-     "aliases": [
-      "english class",
-      "language arts"
-     ]
-    },
-    {
-     "label": "spanish",
-     "count": 18,
-     "aliases": [
-      "spanish class"
-     ]
-    },
-    {
-     "label": "french",
      "count": 8,
      "aliases": [
-      "french class"
+      "laptop",
+      "emails"
      ]
     },
     {
-     "label": "german",
-     "count": 6,
+     "label": "look out window",
+     "count": 5,
      "aliases": [
-      "german class"
+      "window watching",
+      "clouds"
      ]
     },
     {
-     "label": "sign language",
+     "label": "talk to neighbor",
      "count": 4,
      "aliases": [
-      "asl",
-      "american sign language"
+      "chat"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something found in an office break room",
+   "prompt": "Name a food that comes in a can that people actually like",
    "responses": [
     {
-     "label": "coffee maker",
-     "count": 34,
-     "aliases": [
-      "coffee machine",
-      "coffee pot",
-      "keurig"
-     ]
-    },
-    {
-     "label": "refrigerator",
-     "count": 28,
-     "aliases": [
-      "fridge",
-      "mini fridge"
-     ]
-    },
-    {
-     "label": "microwave",
-     "count": 20,
-     "aliases": [
-      "microwave oven"
-     ]
-    },
-    {
-     "label": "table",
-     "count": 11,
-     "aliases": [
-      "tables",
-      "lunch table",
-      "chairs"
-     ]
-    },
-    {
-     "label": "vending machine",
-     "count": 7,
-     "aliases": [
-      "snack machine",
-      "drink machine"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name an amenity travelers look for in a hotel",
-   "responses": [
-    {
-     "label": "free wifi",
-     "count": 40,
-     "aliases": [
-      "wifi",
-      "internet",
-      "wireless internet"
-     ]
-    },
-    {
-     "label": "free breakfast",
-     "count": 26,
-     "aliases": [
-      "breakfast",
-      "continental breakfast",
-      "hot breakfast"
-     ]
-    },
-    {
-     "label": "swimming pool",
-     "count": 16,
-     "aliases": [
-      "pool",
-      "indoor pool",
-      "hot tub"
-     ]
-    },
-    {
-     "label": "gym",
-     "count": 10,
-     "aliases": [
-      "fitness center",
-      "workout room",
-      "exercise room"
-     ]
-    },
-    {
-     "label": "free parking",
-     "count": 8,
-     "aliases": [
-      "parking",
-      "parking lot"
-     ]
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name a decoration people put on a Christmas tree",
-   "responses": [
-    {
-     "aliases": [
-      "ornament",
-      "baubles",
-      "christmas ornaments"
-     ],
-     "count": 42,
-     "label": "ornaments"
-    },
-    {
-     "aliases": [
-      "christmas lights",
-      "string lights",
-      "light"
-     ],
-     "count": 28,
-     "label": "lights"
-    },
-    {
-     "aliases": [
-      "tree topper",
-      "star topper"
-     ],
-     "count": 15,
-     "label": "star"
-    },
-    {
-     "aliases": [
-      "garland"
-     ],
-     "count": 8,
-     "label": "tinsel"
-    },
-    {
-     "aliases": [
-      "angel topper"
-     ],
-     "count": 7,
-     "label": "angel"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people wear to a job interview",
-   "responses": [
-    {
-     "aliases": [
-      "business suit",
-      "suit and tie"
-     ],
-     "count": 42,
-     "label": "suit"
-    },
-    {
-     "aliases": [
-      "button-down shirt",
-      "button up shirt",
-      "collared shirt"
-     ],
-     "count": 20,
-     "label": "dress shirt"
-    },
-    {
-     "aliases": [
-      "sport coat",
-      "jacket"
-     ],
-     "count": 14,
-     "label": "blazer"
-    },
-    {
-     "aliases": [
-      "necktie"
-     ],
-     "count": 11,
-     "label": "tie"
-    },
-    {
-     "aliases": [
-      "slacks",
-      "trousers",
-      "khakis"
-     ],
-     "count": 8,
-     "label": "dress pants"
-    },
-    {
-     "aliases": [
-      "business dress"
-     ],
-     "count": 5,
-     "label": "dress"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a piece of playground equipment",
-   "responses": [
-    {
-     "aliases": [
-      "swings",
-      "swing set"
-     ],
-     "count": 44,
-     "label": "swing"
-    },
-    {
-     "aliases": [
-      "slides",
-      "playground slide"
-     ],
+     "label": "soup",
      "count": 30,
-     "label": "slide"
+     "aliases": [
+      "canned soup",
+      "tomato soup"
+     ]
     },
     {
-     "aliases": [
-      "monkey bar",
-      "jungle gym"
-     ],
-     "count": 12,
-     "label": "monkey bars"
-    },
-    {
-     "aliases": [
-      "see-saw",
-      "teeter totter"
-     ],
-     "count": 8,
-     "label": "seesaw"
-    },
-    {
-     "aliases": [
-      "merry go round",
-      "carousel"
-     ],
-     "count": 6,
-     "label": "merry-go-round"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a chore people do in the kitchen",
-   "responses": [
-    {
-     "aliases": [
-      "do dishes",
-      "dishes",
-      "load dishwasher",
-      "unload dishwasher"
-     ],
-     "count": 48,
-     "label": "wash dishes"
-    },
-    {
-     "aliases": [
-      "clean counters",
-      "wipe countertops",
-      "clean up"
-     ],
-     "count": 16,
-     "label": "wipe counters"
-    },
-    {
-     "aliases": [
-      "trash",
-      "empty trash",
-      "garbage"
-     ],
-     "count": 14,
-     "label": "take out the trash"
-    },
-    {
-     "aliases": [
-      "sweep",
-      "mop the floor",
-      "mop"
-     ],
-     "count": 12,
-     "label": "sweep the floor"
-    },
-    {
-     "aliases": [
-      "cooking",
-      "prepare food",
-      "make dinner"
-     ],
-     "count": 10,
-     "label": "cook"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a job someone has on a movie set",
-   "responses": [
-    {
-     "aliases": [
-      "film director"
-     ],
-     "count": 38,
-     "label": "director"
-    },
-    {
-     "aliases": [
-      "actress",
-      "actors",
-      "performer"
-     ],
-     "count": 26,
-     "label": "actor"
-    },
-    {
-     "aliases": [
-      "cameraman",
-      "camera person",
-      "cinematographer"
-     ],
-     "count": 14,
-     "label": "camera operator"
-    },
-    {
-     "aliases": [
-      "film producer"
-     ],
-     "count": 10,
-     "label": "producer"
-    },
-    {
-     "aliases": [
-      "makeup",
-      "make-up artist"
-     ],
-     "count": 7,
-     "label": "makeup artist"
-    },
-    {
-     "aliases": [
-      "film editor",
-      "video editor"
-     ],
-     "count": 5,
-     "label": "editor"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people do to celebrate the Fourth of July",
-   "responses": [
-    {
-     "aliases": [
-      "fireworks",
-      "see fireworks",
-      "fireworks show"
-     ],
-     "count": 48,
-     "label": "watch fireworks"
-    },
-    {
-     "aliases": [
-      "barbecue",
-      "bbq",
-      "cookout",
-      "grill"
-     ],
+     "label": "tuna",
      "count": 22,
-     "label": "have a barbecue"
-    },
-    {
      "aliases": [
-      "parade",
-      "watch a parade"
-     ],
-     "count": 12,
-     "label": "go to a parade"
-    },
-    {
-     "aliases": [
-      "picnic"
-     ],
-     "count": 10,
-     "label": "have a picnic"
-    },
-    {
-     "aliases": [
-      "swim",
-      "pool party",
-      "go to the lake"
-     ],
-     "count": 8,
-     "label": "go swimming"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people wear when it is raining",
-   "responses": [
-    {
-     "aliases": [
-      "rain coat",
-      "rain jacket",
-      "poncho"
-     ],
-     "count": 42,
-     "label": "raincoat"
-    },
-    {
-     "aliases": [
-      "boots",
-      "galoshes",
-      "rubber boots"
-     ],
-     "count": 24,
-     "label": "rain boots"
-    },
-    {
-     "aliases": [
-      "waterproof jacket",
-      "coat"
-     ],
-     "count": 16,
-     "label": "jacket"
-    },
-    {
-     "aliases": [
-      "rain hat",
-      "cap"
-     ],
-     "count": 10,
-     "label": "hat"
-    },
-    {
-     "aliases": [
-      "carry an umbrella"
-     ],
-     "count": 8,
-     "label": "umbrella"
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name a pasta shape",
-   "responses": [
-    {
-     "label": "spaghetti",
-     "count": 44,
-     "aliases": []
-    },
-    {
-     "label": "penne",
-     "count": 20,
-     "aliases": []
-    },
-    {
-     "label": "macaroni",
-     "count": 16,
-     "aliases": [
-      "elbow macaroni",
-      "mac"
+      "canned tuna"
      ]
     },
     {
-     "label": "fettuccine",
-     "count": 12,
-     "aliases": [
-      "fettucine"
-     ]
-    },
-    {
-     "label": "rotini",
-     "count": 8,
-     "aliases": [
-      "spirals"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you keep by the front door",
-   "responses": [
-    {
-     "label": "shoes",
-     "count": 38,
-     "aliases": [
-      "shoe"
-     ]
-    },
-    {
-     "label": "keys",
-     "count": 24,
-     "aliases": [
-      "car keys"
-     ]
-    },
-    {
-     "label": "coats",
+     "label": "beans",
      "count": 18,
      "aliases": [
-      "jacket",
-      "jackets"
+      "black beans",
+      "baked beans"
      ]
     },
     {
-     "label": "mat",
+     "label": "corn",
      "count": 12,
      "aliases": [
-      "doormat",
-      "welcome mat"
+      "sweet corn"
      ]
     },
     {
-     "label": "umbrella",
+     "label": "peaches",
      "count": 8,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name a food wrapped in a tortilla",
-   "responses": [
-    {
-     "label": "burrito",
-     "count": 48,
-     "aliases": []
-    },
-    {
-     "label": "taco",
-     "count": 28,
-     "aliases": []
-    },
-    {
-     "label": "quesadilla",
-     "count": 14,
-     "aliases": []
-    },
-    {
-     "label": "fajita",
-     "count": 6,
-     "aliases": []
-    },
-    {
-     "label": "enchilada",
-     "count": 4,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name a room with a ceiling fan",
-   "responses": [
-    {
-     "label": "living room",
-     "count": 48,
      "aliases": [
-      "family room"
+      "canned peaches",
+      "fruit"
+     ]
+    },
+    {
+     "label": "chili",
+     "count": 6,
+     "aliases": [
+      "canned chili"
+     ]
+    },
+    {
+     "label": "whipped cream",
+     "count": 4,
+     "aliases": [
+      "spray cream"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a campfire better",
+   "responses": [
+    {
+     "label": "marshmallows",
+     "count": 27,
+     "aliases": [
+      "smores",
+      "s'mores"
+     ]
+    },
+    {
+     "label": "stories",
+     "count": 22,
+     "aliases": [
+      "ghost stories"
+     ]
+    },
+    {
+     "label": "guitar",
+     "count": 18,
+     "aliases": [
+      "singing",
+      "songs"
+     ]
+    },
+    {
+     "label": "friends",
+     "count": 13,
+     "aliases": [
+      "good company"
+     ]
+    },
+    {
+     "label": "hot dogs",
+     "count": 9,
+     "aliases": [
+      "roasting hot dogs"
+     ]
+    },
+    {
+     "label": "stars",
+     "count": 6,
+     "aliases": [
+      "clear sky",
+      "stargazing"
+     ]
+    },
+    {
+     "label": "beer",
+     "count": 5,
+     "aliases": [
+      "drinks"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a cat knocks things off a table",
+   "responses": [
+    {
+     "label": "boredom",
+     "count": 26,
+     "aliases": [
+      "bored",
+      "entertainment"
+     ]
+    },
+    {
+     "label": "attention",
+     "count": 20,
+     "aliases": [
+      "wants attention",
+      "look at me"
+     ]
+    },
+    {
+     "label": "hunting instinct",
+     "count": 17,
+     "aliases": [
+      "instinct",
+      "playing"
+     ]
+    },
+    {
+     "label": "spite",
+     "count": 15,
+     "aliases": [
+      "being a jerk",
+      "chaos"
+     ]
+    },
+    {
+     "label": "curiosity",
+     "count": 11,
+     "aliases": [
+      "curious",
+      "testing gravity"
+     ]
+    },
+    {
+     "label": "in the way",
+     "count": 7,
+     "aliases": [
+      "clearing space"
+     ]
+    },
+    {
+     "label": "accident",
+     "count": 4,
+     "aliases": [
+      "clumsy"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people keep on top of the fridge",
+   "responses": [
+    {
+     "label": "cereal boxes",
+     "count": 24,
+     "aliases": [
+      "cereal"
+     ]
+    },
+    {
+     "label": "cookbooks",
+     "count": 18,
+     "aliases": [
+      "recipes",
+      "cookbook"
+     ]
+    },
+    {
+     "label": "baskets",
+     "count": 16,
+     "aliases": [
+      "storage basket"
+     ]
+    },
+    {
+     "label": "liquor bottles",
+     "count": 14,
+     "aliases": [
+      "alcohol",
+      "wine bottles"
+     ]
+    },
+    {
+     "label": "pet food",
+     "count": 11,
+     "aliases": [
+      "cat food",
+      "dog treats"
+     ]
+    },
+    {
+     "label": "plants",
+     "count": 9,
+     "aliases": [
+      "houseplant"
+     ]
+    },
+    {
+     "label": "cookie jar",
+     "count": 8,
+     "aliases": [
+      "cookies"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that is always cold in a house",
+   "responses": [
+    {
+     "label": "basement",
+     "count": 20,
+     "aliases": [
+      "cellar"
+     ]
+    },
+    {
+     "label": "bathroom tile",
+     "count": 18,
+     "aliases": [
+      "tile floor",
+      "bathroom floor"
      ]
     },
     {
      "label": "bedroom",
-     "count": 36,
+     "count": 16,
      "aliases": [
-      "master bedroom"
+      "guest room"
      ]
     },
     {
-     "label": "kitchen",
-     "count": 8,
-     "aliases": []
-    },
-    {
-     "label": "porch",
-     "count": 5,
-     "aliases": [
-      "patio"
-     ]
-    },
-    {
-     "label": "office",
-     "count": 3,
-     "aliases": [
-      "home office"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a cookie flavor",
-   "responses": [
-    {
-     "label": "chocolate chip",
-     "count": 58,
-     "aliases": [
-      "chocolate chip cookie"
-     ]
-    },
-    {
-     "label": "oatmeal",
+     "label": "garage",
      "count": 14,
      "aliases": [
-      "oatmeal raisin"
+      "attached garage"
      ]
     },
     {
-     "label": "sugar",
+     "label": "kitchen floor",
      "count": 12,
      "aliases": [
-      "sugar cookie"
+      "tile"
      ]
     },
     {
-     "label": "peanut butter",
+     "label": "windows",
      "count": 10,
      "aliases": [
-      "peanut butter cookie"
+      "drafty windows"
      ]
     },
     {
-     "label": "snickerdoodle",
-     "count": 6,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you wash by hand",
-   "responses": [
-    {
-     "label": "dishes",
-     "count": 42,
-     "aliases": [
-      "dish",
-      "plates"
-     ]
-    },
-    {
-     "label": "wine glass",
-     "count": 18,
-     "aliases": [
-      "glasses"
-     ]
-    },
-    {
-     "label": "pots",
-     "count": 16,
-     "aliases": [
-      "pans",
-      "pan"
-     ]
-    },
-    {
-     "label": "knives",
-     "count": 14,
-     "aliases": [
-      "knife"
-     ]
-    },
-    {
-     "label": "delicate clothes",
+     "label": "stairs",
      "count": 10,
      "aliases": [
-      "delicates",
-      "clothes"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a salad dressing",
-   "responses": [
-    {
-     "label": "ranch",
-     "count": 46,
-     "aliases": [
-      "ranch dressing"
-     ]
-    },
-    {
-     "label": "caesar",
-     "count": 20,
-     "aliases": [
-      "caesar dressing"
-     ]
-    },
-    {
-     "label": "italian",
-     "count": 16,
-     "aliases": [
-      "italian dressing"
-     ]
-    },
-    {
-     "label": "vinaigrette",
-     "count": 10,
-     "aliases": [
-      "balsamic vinaigrette"
-     ]
-    },
-    {
-     "label": "blue cheese",
-     "count": 8,
-     "aliases": [
-      "bleu cheese"
+      "stairwell"
      ]
     }
    ]
@@ -5728,388 +10430,421 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name an animal with stripes",
+   "prompt": "Name something you'd find in a garage that isn't a car",
    "responses": [
     {
-     "label": "zebra",
-     "count": 56,
+     "label": "bikes",
+     "count": 34,
      "aliases": [
-      "zebras"
+      "bicycles",
+      "bike"
      ]
     },
     {
-     "label": "tiger",
+     "label": "tools",
      "count": 24,
      "aliases": [
-      "tigers"
+      "toolbox",
+      "wrenches"
      ]
     },
     {
-     "label": "bee",
-     "count": 8,
-     "aliases": [
-      "bees",
-      "bumblebee",
-      "wasp"
-     ]
-    },
-    {
-     "label": "skunk",
-     "count": 5,
-     "aliases": [
-      "skunks"
-     ]
-    },
-    {
-     "label": "chipmunk",
-     "count": 4,
-     "aliases": [
-      "chipmunks"
-     ]
-    },
-    {
-     "label": "clownfish",
-     "count": 3,
-     "aliases": [
-      "clown fish",
-      "nemo fish"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something that grows in a garden",
-   "responses": [
-    {
-     "label": "tomatoes",
-     "count": 38,
-     "aliases": [
-      "tomato",
-      "tomato plants"
-     ]
-    },
-    {
-     "label": "carrots",
-     "count": 20,
-     "aliases": [
-      "carrot"
-     ]
-    },
-    {
-     "label": "flowers",
-     "count": 16,
-     "aliases": [
-      "flower",
-      "roses",
-      "tulips"
-     ]
-    },
-    {
-     "label": "lettuce",
-     "count": 11,
-     "aliases": [
-      "salad greens",
-      "greens",
-      "kale"
-     ]
-    },
-    {
-     "label": "peppers",
-     "count": 9,
-     "aliases": [
-      "pepper",
-      "bell peppers",
-      "bell pepper"
-     ]
-    },
-    {
-     "label": "herbs",
-     "count": 6,
-     "aliases": [
-      "basil",
-      "mint",
-      "parsley",
-      "cilantro"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a symptom of being dehydrated",
-   "responses": [
-    {
-     "label": "feeling thirsty",
-     "count": 48,
-     "aliases": [
-      "thirst",
-      "thirsty",
-      "dry mouth"
-     ]
-    },
-    {
-     "label": "headache",
-     "count": 20,
-     "aliases": [
-      "head pain"
-     ]
-    },
-    {
-     "label": "tiredness",
-     "count": 13,
-     "aliases": [
-      "fatigue",
-      "tired",
-      "exhaustion"
-     ]
-    },
-    {
-     "label": "dizziness",
-     "count": 9,
-     "aliases": [
-      "dizzy",
-      "lightheaded",
-      "light-headed"
-     ]
-    },
-    {
-     "label": "dry skin",
-     "count": 6,
-     "aliases": [
-      "dry lips",
-      "chapped lips"
-     ]
-    },
-    {
-     "label": "muscle cramps",
-     "count": 4,
-     "aliases": [
-      "cramps",
-      "cramping"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you put on before going out in the sun",
-   "responses": [
-    {
-     "label": "sunscreen",
-     "count": 64,
-     "aliases": [
-      "sunblock",
-      "sun screen",
-      "spf",
-      "sun lotion"
-     ]
-    },
-    {
-     "label": "hat",
+     "label": "lawn mower",
      "count": 15,
      "aliases": [
-      "a hat",
-      "cap",
-      "sun hat"
+      "mower",
+      "yard tools"
      ]
     },
     {
-     "label": "sunglasses",
-     "count": 10,
+     "label": "boxes of stuff",
+     "count": 11,
      "aliases": [
-      "shades",
-      "sun glasses"
+      "storage boxes",
+      "christmas decorations"
      ]
     },
     {
-     "label": "t-shirt",
+     "label": "freezer",
+     "count": 7,
+     "aliases": [
+      "chest freezer",
+      "extra fridge"
+     ]
+    },
+    {
+     "label": "sports gear",
      "count": 5,
      "aliases": [
-      "shirt",
-      "cover-up",
-      "long sleeves"
+      "golf clubs",
+      "balls"
+     ]
+    },
+    {
+     "label": "paint cans",
+     "count": 4,
+     "aliases": [
+      "paint",
+      "chemicals"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a food people eat with chopsticks besides sushi",
+   "responses": [
+    {
+     "label": "noodles",
+     "count": 32,
+     "aliases": [
+      "ramen",
+      "lo mein",
+      "pad thai"
+     ]
+    },
+    {
+     "label": "dumplings",
+     "count": 24,
+     "aliases": [
+      "potstickers",
+      "gyoza"
+     ]
+    },
+    {
+     "label": "stir fry",
+     "count": 16,
+     "aliases": [
+      "rice bowl",
+      "fried rice"
+     ]
+    },
+    {
+     "label": "spring rolls",
+     "count": 11,
+     "aliases": [
+      "egg rolls"
+     ]
+    },
+    {
+     "label": "dim sum",
+     "count": 8,
+     "aliases": [
+      "bao",
+      "buns"
+     ]
+    },
+    {
+     "label": "salad",
+     "count": 5,
+     "aliases": [
+      "asian salad"
+     ]
+    },
+    {
+     "label": "popcorn",
+     "count": 4,
+     "aliases": [
+      "snacks"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a commute better",
+   "responses": [
+    {
+     "label": "audiobooks",
+     "count": 30,
+     "aliases": [
+      "podcasts",
+      "audiobook",
+      "podcast"
+     ]
+    },
+    {
+     "label": "coffee",
+     "count": 22,
+     "aliases": [
+      "travel mug",
+      "coffee cup"
+     ]
+    },
+    {
+     "label": "good traffic",
+     "count": 18,
+     "aliases": [
+      "no traffic",
+      "green lights"
+     ]
+    },
+    {
+     "label": "music",
+     "count": 12,
+     "aliases": [
+      "playlist",
+      "radio"
+     ]
+    },
+    {
+     "label": "comfortable shoes",
+     "count": 8,
+     "aliases": [
+      "walking shoes"
+     ]
+    },
+    {
+     "label": "seat on train",
+     "count": 6,
+     "aliases": [
+      "empty seat",
+      "window seat"
+     ]
+    },
+    {
+     "label": "sunrise",
+     "count": 4,
+     "aliases": [
+      "scenery",
+      "view"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a reason a garden fails",
+   "responses": [
+    {
+     "label": "drought",
+     "count": 27,
+     "aliases": [
+      "no rain",
+      "watering"
+     ]
+    },
+    {
+     "label": "pests",
+     "count": 22,
+     "aliases": [
+      "bugs",
+      "aphids",
+      "rabbits",
+      "deer"
+     ]
+    },
+    {
+     "label": "weeds",
+     "count": 18,
+     "aliases": [
+      "weed takeover"
+     ]
+    },
+    {
+     "label": "wrong season",
+     "count": 13,
+     "aliases": [
+      "planted too late",
+      "frost"
+     ]
+    },
+    {
+     "label": "poor soil",
+     "count": 9,
+     "aliases": [
+      "soil",
+      "clay"
+     ]
+    },
+    {
+     "label": "shade",
+     "count": 6,
+     "aliases": [
+      "not enough sun"
+     ]
+    },
+    {
+     "label": "neglect",
+     "count": 5,
+     "aliases": [
+      "forgot about it",
+      "vacation"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something people do while waiting for a table at a restaurant",
+   "responses": [
+    {
+     "label": "look at menu",
+     "count": 25,
+     "aliases": [
+      "menu",
+      "decide order"
+     ]
+    },
+    {
+     "label": "bar drink",
+     "count": 20,
+     "aliases": [
+      "drink at bar",
+      "cocktail"
+     ]
+    },
+    {
+     "label": "scroll phone",
+     "count": 17,
+     "aliases": [
+      "phone",
+      "text"
+     ]
+    },
+    {
+     "label": "people watch",
+     "count": 15,
+     "aliases": [
+      "watch people",
+      "chat"
+     ]
+    },
+    {
+     "label": "walk around block",
+     "count": 11,
+     "aliases": [
+      "stroll",
+      "shops nearby"
+     ]
+    },
+    {
+     "label": "complain about wait",
+     "count": 7,
+     "aliases": [
+      "ask host",
+      "check wait time"
+     ]
+    },
+    {
+     "label": "sit in car",
+     "count": 5,
+     "aliases": [
+      "wait in car"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing that gets passed around a campfire",
+   "responses": [
+    {
+     "label": "marshmallow sticks",
+     "count": 23,
+     "aliases": [
+      "roasting sticks",
+      "smores"
+     ]
+    },
+    {
+     "label": "stories",
+     "count": 19,
+     "aliases": [
+      "ghost stories"
+     ]
+    },
+    {
+     "label": "guitar",
+     "count": 16,
+     "aliases": [
+      "songs",
+      "singing"
+     ]
+    },
+    {
+     "label": "drinks",
+     "count": 14,
+     "aliases": [
+      "beer",
+      "hot chocolate"
+     ]
+    },
+    {
+     "label": "flashlight",
+     "count": 11,
+     "aliases": [
+      "torch"
+     ]
+    },
+    {
+     "label": "blanket",
+     "count": 9,
+     "aliases": [
+      "shared blanket"
      ]
     },
     {
      "label": "bug spray",
-     "count": 4,
+     "count": 8,
      "aliases": [
-      "insect repellent",
-      "mosquito spray"
-     ]
-    },
-    {
-     "label": "lip balm",
-     "count": 2,
-     "aliases": [
-      "chapstick",
-      "lip sunscreen"
+      "insect repellent"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something people do on the first warm day of spring",
+   "prompt": "Name something people name their wifi after",
    "responses": [
     {
-     "label": "go for a walk",
-     "count": 34,
+     "label": "funny puns",
+     "count": 20,
      "aliases": [
-      "walk",
-      "take a walk",
-      "go walking"
+      "pun names",
+      "jokes"
      ]
     },
     {
-     "label": "open the windows",
-     "count": 22,
-     "aliases": [
-      "open windows",
-      "air out the house"
-     ]
-    },
-    {
-     "label": "have a picnic",
+     "label": "family name",
      "count": 17,
      "aliases": [
-      "picnic",
-      "eat outside",
-      "barbecue",
-      "bbq"
+      "last name",
+      "household name"
      ]
     },
     {
-     "label": "do yard work",
+     "label": "address",
+     "count": 15,
+     "aliases": [
+      "street",
+      "apartment number"
+     ]
+    },
+    {
+     "label": "router default",
+     "count": 14,
+     "aliases": [
+      "default name",
+      "provider"
+     ]
+    },
+    {
+     "label": "pets",
      "count": 12,
      "aliases": [
-      "gardening",
-      "garden",
-      "yardwork",
-      "mow the lawn"
+      "dog name",
+      "cat name"
      ]
     },
     {
-     "label": "go hiking",
-     "count": 9,
+     "label": "movies",
+     "count": 11,
      "aliases": [
-      "hike",
-      "hiking",
-      "hit the trails"
+      "movie references",
+      "shows"
      ]
     },
     {
-     "label": "wear shorts",
-     "count": 6,
+     "label": "neighbors",
+     "count": 11,
      "aliases": [
-      "shorts",
-      "put on shorts",
-      "ditch the coat"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a place where you'd go fishing",
-   "responses": [
-    {
-     "label": "lake",
-     "count": 52,
-     "aliases": [
-      "a lake",
-      "the lake"
-     ]
-    },
-    {
-     "label": "river",
-     "count": 20,
-     "aliases": [
-      "a river",
-      "the river"
-     ]
-    },
-    {
-     "label": "ocean",
-     "count": 12,
-     "aliases": [
-      "sea",
-      "the ocean",
-      "beach",
-      "coast"
-     ]
-    },
-    {
-     "label": "pond",
-     "count": 8,
-     "aliases": [
-      "a pond",
-      "fishing pond"
-     ]
-    },
-    {
-     "label": "dock",
-     "count": 5,
-     "aliases": [
-      "pier",
-      "a dock",
-      "the pier"
-     ]
-    },
-    {
-     "label": "stream",
-     "count": 3,
-     "aliases": [
-      "creek",
-      "a stream",
-      "brook"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a nocturnal animal",
-   "responses": [
-    {
-     "label": "owl",
-     "count": 54,
-     "aliases": [
-      "owls",
-      "barn owl"
-     ]
-    },
-    {
-     "label": "bat",
-     "count": 22,
-     "aliases": [
-      "bats"
-     ]
-    },
-    {
-     "label": "raccoon",
-     "count": 10,
-     "aliases": [
-      "raccoons",
-      "coon"
-     ]
-    },
-    {
-     "label": "fox",
-     "count": 6,
-     "aliases": [
-      "foxes",
-      "red fox"
-     ]
-    },
-    {
-     "label": "opossum",
-     "count": 5,
-     "aliases": [
-      "possum",
-      "opossums"
-     ]
-    },
-    {
-     "label": "coyote",
-     "count": 3,
-     "aliases": [
-      "coyotes"
+      "keep out",
+      "free wifi jokes"
      ]
     }
    ]
@@ -6117,2011 +10852,428 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name a reason a student might be sent to the principal's office",
+   "prompt": "Name something you'd find in a beach bag besides a towel",
    "responses": [
     {
-     "label": "fighting",
+     "label": "sunscreen",
      "count": 34,
      "aliases": [
-      "a fight",
-      "got in a fight",
-      "hitting someone"
+      "sunblock",
+      "spf"
      ]
     },
     {
-     "label": "skipping class",
-     "count": 26,
-     "aliases": [
-      "skipped class",
-      "cutting class",
-      "ditching"
-     ]
-    },
-    {
-     "label": "talking back",
-     "count": 18,
-     "aliases": [
-      "disrespecting the teacher",
-      "being disrespectful",
-      "arguing with teacher"
-     ]
-    },
-    {
-     "label": "cheating",
-     "count": 12,
-     "aliases": [
-      "cheated on a test",
-      "copying homework"
-     ]
-    },
-    {
-     "label": "being late",
-     "count": 10,
-     "aliases": [
-      "tardiness",
-      "late to class",
-      "repeatedly late"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a common reason for being late to work",
-   "responses": [
-    {
-     "label": "traffic",
-     "count": 48,
-     "aliases": [
-      "traffic jam",
-      "stuck in traffic",
-      "heavy traffic"
-     ]
-    },
-    {
-     "label": "oversleeping",
-     "count": 26,
-     "aliases": [
-      "overslept",
-      "alarm didn't go off",
-      "slept in"
-     ]
-    },
-    {
-     "label": "car trouble",
-     "count": 12,
-     "aliases": [
-      "car broke down",
-      "flat tire",
-      "car wouldn't start"
-     ]
-    },
-    {
-     "label": "bad weather",
-     "count": 8,
-     "aliases": [
-      "snow",
-      "rain",
-      "storm",
-      "weather"
-     ]
-    },
-    {
-     "label": "public transit delay",
-     "count": 6,
-     "aliases": [
-      "bus was late",
-      "train delay",
-      "subway delay"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people screenshot on their phone",
-   "responses": [
-    {
-     "label": "text conversation",
-     "count": 36,
-     "aliases": [
-      "texts",
-      "text messages",
-      "chat",
-      "messages"
-     ]
-    },
-    {
-     "label": "receipt",
+     "label": "sunglasses",
      "count": 24,
      "aliases": [
-      "order receipt",
-      "proof of purchase",
-      "confirmation"
+      "shades",
+      "extra sunglasses"
      ]
     },
     {
-     "label": "directions",
-     "count": 16,
+     "label": "snacks",
+     "count": 15,
      "aliases": [
-      "map",
-      "address",
-      "route"
+      "chips",
+      "fruit"
      ]
     },
     {
-     "label": "social media post",
-     "count": 14,
+     "label": "book",
+     "count": 11,
      "aliases": [
-      "post",
-      "tweet",
-      "instagram post",
-      "meme"
+      "novel",
+      "magazine"
      ]
     },
     {
-     "label": "confirmation number",
-     "count": 10,
+     "label": "water bottle",
+     "count": 7,
      "aliases": [
-      "booking confirmation",
-      "ticket",
-      "reservation"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a vehicle people use for a road trip",
-   "responses": [
-    {
-     "label": "car",
-     "count": 46,
-     "aliases": [
-      "sedan",
-      "automobile",
-      "family car"
+      "water",
+      "drinks"
      ]
     },
     {
-     "label": "suv",
-     "count": 28,
-     "aliases": [
-      "sport utility vehicle",
-      "crossover"
-     ]
-    },
-    {
-     "label": "minivan",
-     "count": 12,
-     "aliases": [
-      "van",
-      "mini van"
-     ]
-    },
-    {
-     "label": "rv",
-     "count": 8,
-     "aliases": [
-      "recreational vehicle",
-      "camper",
-      "motorhome"
-     ]
-    },
-    {
-     "label": "motorcycle",
-     "count": 6,
-     "aliases": [
-      "bike",
-      "motorbike"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something a teacher writes on during class",
-   "responses": [
-    {
-     "label": "whiteboard",
-     "count": 52,
-     "aliases": [
-      "dry erase board",
-      "white board"
-     ]
-    },
-    {
-     "label": "chalkboard",
-     "count": 28,
-     "aliases": [
-      "blackboard",
-      "chalk board"
-     ]
-    },
-    {
-     "label": "smart board",
-     "count": 12,
-     "aliases": [
-      "interactive board",
-      "smartboard",
-      "digital board"
-     ]
-    },
-    {
-     "label": "paper",
+     "label": "sand toys",
      "count": 5,
      "aliases": [
-      "notebook paper",
-      "handout",
-      "worksheet"
+      "bucket",
+      "shovel"
      ]
     },
     {
-     "label": "projector screen",
-     "count": 3,
+     "label": "phone in zip bag",
+     "count": 4,
      "aliases": [
-      "screen",
-      "projector",
-      "overhead projector"
+      "waterproof pouch",
+      "phone"
      ]
     }
    ]
   },
   {
-   "prompt": "Name an office supply that often runs out",
+   "prompt": "Name a reason a farmers market vendor sells out",
    "responses": [
     {
-     "label": "pens",
+     "label": "ripe peaches",
      "count": 32,
      "aliases": [
-      "pen",
-      "pencils"
+      "peaches",
+      "stone fruit"
      ]
     },
     {
-     "label": "paper",
-     "count": 28,
+     "label": "fresh eggs",
+     "count": 24,
      "aliases": [
-      "printer paper",
-      "copy paper",
-      "notebook paper"
+      "eggs",
+      "dozen eggs"
      ]
     },
     {
-     "label": "printer ink",
+     "label": "sourdough loaves",
+     "count": 16,
+     "aliases": [
+      "bread",
+      "sourdough"
+     ]
+    },
+    {
+     "label": "flowers bouquets",
+     "count": 11,
+     "aliases": [
+      "bouquets",
+      "flowers"
+     ]
+    },
+    {
+     "label": "sweet corn",
+     "count": 8,
+     "aliases": [
+      "corn",
+      "first corn"
+     ]
+    },
+    {
+     "label": "honey jars",
+     "count": 5,
+     "aliases": [
+      "honey",
+      "local honey"
+     ]
+    },
+    {
+     "label": "limited batch jam",
+     "count": 4,
+     "aliases": [
+      "jam",
+      "preserves"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that makes a roadside diner charming",
+   "responses": [
+    {
+     "label": "pie case",
+     "count": 30,
+     "aliases": [
+      "rotating pies",
+      "pie display"
+     ]
+    },
+    {
+     "label": "counter stools",
+     "count": 22,
+     "aliases": [
+      "counter seats",
+      "stools"
+     ]
+    },
+    {
+     "label": "jukebox",
+     "count": 18,
+     "aliases": [
+      "jukebox music"
+     ]
+    },
+    {
+     "label": "waitress who knows regulars",
+     "count": 12,
+     "aliases": [
+      "regulars",
+      "friendly staff"
+     ]
+    },
+    {
+     "label": "neon sign",
+     "count": 8,
+     "aliases": [
+      "neon",
+      "sign"
+     ]
+    },
+    {
+     "label": "bottomless coffee",
+     "count": 6,
+     "aliases": [
+      "coffee refills",
+      "coffee pot"
+     ]
+    },
+    {
+     "label": "booths",
+     "count": 4,
+     "aliases": [
+      "vinyl booths",
+      "booth"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name a thing people do with a beach umbrella",
+   "responses": [
+    {
+     "label": "anchor with sand",
+     "count": 27,
+     "aliases": [
+      "bury pole",
+      "sand anchor"
+     ]
+    },
+    {
+     "label": "chase it in wind",
+     "count": 22,
+     "aliases": [
+      "wind blown",
+      "run after it"
+     ]
+    },
+    {
+     "label": "shade cooler",
+     "count": 18,
+     "aliases": [
+      "shade drinks",
+      "cooler shade"
+     ]
+    },
+    {
+     "label": "mark territory",
+     "count": 13,
+     "aliases": [
+      "spot marker",
+      "home base"
+     ]
+    },
+    {
+     "label": "nap under it",
+     "count": 9,
+     "aliases": [
+      "sleep in shade",
+      "nap"
+     ]
+    },
+    {
+     "label": "hang towels on it",
+     "count": 6,
+     "aliases": [
+      "dry towels",
+      "towel rack"
+     ]
+    },
+    {
+     "label": "photograph stripes",
+     "count": 5,
+     "aliases": [
+      "photos",
+      "striped umbrella"
+     ]
+    }
+   ]
+  },
+  {
+   "prompt": "Name something that gets left at a playground",
+   "responses": [
+    {
+     "label": "water bottles",
+     "count": 25,
+     "aliases": [
+      "bottles",
+      "bottle"
+     ]
+    },
+    {
+     "label": "jackets",
      "count": 20,
      "aliases": [
-      "ink",
-      "toner",
-      "ink cartridge"
+      "hoodies",
+      "sweaters"
      ]
     },
     {
-     "label": "sticky notes",
-     "count": 12,
+     "label": "single shoe",
+     "count": 17,
      "aliases": [
-      "post-it notes",
-      "post its",
-      "sticky note"
+      "one shoe",
+      "sock"
      ]
     },
     {
-     "label": "staples",
-     "count": 8,
+     "label": "toys",
+     "count": 15,
      "aliases": [
-      "stapler refills"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a key on a keyboard people use often",
-   "responses": [
-    {
-     "label": "spacebar",
-     "count": 42,
-     "aliases": [
-      "space bar",
-      "space"
+      "ball",
+      "sand toys"
      ]
     },
     {
-     "label": "enter",
-     "count": 24,
+     "label": "snack containers",
+     "count": 11,
      "aliases": [
-      "enter key",
-      "return",
-      "return key"
-     ]
-    },
-    {
-     "label": "backspace",
-     "count": 18,
-     "aliases": [
-      "delete",
-      "backspace key",
-      "delete key"
-     ]
-    },
-    {
-     "label": "shift",
-     "count": 9,
-     "aliases": [
-      "shift key"
-     ]
-    },
-    {
-     "label": "tab",
-     "count": 7,
-     "aliases": [
-      "tab key"
-     ]
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name something people plug in before bed",
-   "responses": [
-    {
-     "aliases": [
-      "cell phone",
-      "cellphone",
-      "smartphone",
-      "mobile phone"
-     ],
-     "count": 62,
-     "label": "phone"
-    },
-    {
-     "aliases": [
-      "computer",
-      "notebook computer"
-     ],
-     "count": 14,
-     "label": "laptop"
-    },
-    {
-     "aliases": [
-      "tablet computer",
-      "e-reader"
-     ],
-     "count": 10,
-     "label": "tablet"
-    },
-    {
-     "aliases": [
-      "watch",
-      "fitness tracker"
-     ],
-     "count": 8,
-     "label": "smartwatch"
-    },
-    {
-     "aliases": [
-      "earbuds",
-      "wireless earbuds",
-      "headphone"
-     ],
-     "count": 6,
-     "label": "headphones"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a musical instrument with keys",
-   "responses": [
-    {
-     "aliases": [
-      "grand piano",
-      "upright piano"
-     ],
-     "count": 62,
-     "label": "piano"
-    },
-    {
-     "aliases": [
-      "electric keyboard",
-      "synthesizer",
-      "synth"
-     ],
-     "count": 18,
-     "label": "keyboard"
-    },
-    {
-     "aliases": [
-      "pipe organ",
-      "church organ"
-     ],
-     "count": 10,
-     "label": "organ"
-    },
-    {
-     "aliases": [
-      "accordian"
-     ],
-     "count": 6,
-     "label": "accordion"
-    },
-    {
-     "aliases": [
-      "harpsichords"
-     ],
-     "count": 4,
-     "label": "harpsichord"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something hidden for children to find at an Easter egg hunt",
-   "responses": [
-    {
-     "aliases": [
-      "easter eggs",
-      "plastic eggs",
-      "colored eggs",
-      "egg"
-     ],
-     "count": 58,
-     "label": "eggs"
-    },
-    {
-     "aliases": [
-      "chocolate",
-      "jelly beans",
-      "sweets"
-     ],
-     "count": 22,
-     "label": "candy"
-    },
-    {
-     "aliases": [
-      "coins",
-      "cash",
-      "quarters"
-     ],
-     "count": 9,
-     "label": "money"
-    },
-    {
-     "aliases": [
-      "toys",
-      "toy",
-      "prizes"
-     ],
-     "count": 7,
-     "label": "small toys"
-    },
-    {
-     "aliases": [
-      "sticker"
-     ],
-     "count": 4,
-     "label": "stickers"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something kept in a dresser drawer",
-   "responses": [
-    {
-     "aliases": [
-      "undies",
-      "boxers",
-      "briefs",
-      "underpants"
-     ],
-     "count": 34,
-     "label": "underwear"
-    },
-    {
-     "aliases": [
-      "sock",
-      "pairs of socks"
-     ],
-     "count": 28,
-     "label": "socks"
-    },
-    {
-     "aliases": [
-      "t-shirt",
-      "tee shirts",
-      "shirts"
-     ],
-     "count": 18,
-     "label": "t-shirts"
-    },
-    {
-     "aliases": [
-      "pjs",
-      "sleepwear"
-     ],
-     "count": 12,
-     "label": "pajamas"
-    },
-    {
-     "aliases": [
-      "pants",
-      "folded pants"
-     ],
-     "count": 8,
-     "label": "jeans"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a swimming stroke",
-   "responses": [
-    {
-     "aliases": [
-      "front crawl",
-      "free style"
-     ],
-     "count": 48,
-     "label": "freestyle"
-    },
-    {
-     "aliases": [
-      "back stroke"
-     ],
-     "count": 22,
-     "label": "backstroke"
-    },
-    {
-     "aliases": [
-      "breast stroke"
-     ],
-     "count": 16,
-     "label": "breaststroke"
-    },
-    {
-     "aliases": [
-      "butterfly stroke",
-      "fly"
-     ],
-     "count": 10,
-     "label": "butterfly"
-    },
-    {
-     "aliases": [
-      "doggy paddle"
-     ],
-     "count": 4,
-     "label": "dog paddle"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a place people go to get a haircut",
-   "responses": [
-    {
-     "aliases": [
-      "barber shop",
-      "barber"
-     ],
-     "count": 38,
-     "label": "barbershop"
-    },
-    {
-     "aliases": [
-      "salon",
-      "beauty salon",
-      "hairdresser"
-     ],
-     "count": 34,
-     "label": "hair salon"
-    },
-    {
-     "aliases": [
-      "at home",
-      "bathroom",
-      "kitchen"
-     ],
-     "count": 16,
-     "label": "home"
-    },
-    {
-     "aliases": [
-      "shopping mall",
-      "mall salon"
-     ],
-     "count": 7,
-     "label": "mall"
-    },
-    {
-     "aliases": [
-      "beauty school",
-      "cosmetology school"
-     ],
-     "count": 5,
-     "label": "barber school"
-    }
-   ]
-  },
-  {
-   "prompt": "Name part of a song people are most likely to remember",
-   "responses": [
-    {
-     "aliases": [
-      "hook",
-      "refrain",
-      "catchy part"
-     ],
-     "count": 52,
-     "label": "chorus"
-    },
-    {
-     "aliases": [
-      "words",
-      "lyric"
-     ],
-     "count": 22,
-     "label": "lyrics"
-    },
-    {
-     "aliases": [
-      "tune"
-     ],
-     "count": 14,
-     "label": "melody"
-    },
-    {
-     "aliases": [
-      "rhythm"
-     ],
-     "count": 7,
-     "label": "beat"
-    },
-    {
-     "aliases": [
-      "song title",
-      "name of the song"
-     ],
-     "count": 5,
-     "label": "title"
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name a fruit you peel before eating",
-   "responses": [
-    {
-     "label": "banana",
-     "count": 52,
-     "aliases": []
-    },
-    {
-     "label": "orange",
-     "count": 24,
-     "aliases": []
-    },
-    {
-     "label": "mango",
-     "count": 10,
-     "aliases": []
-    },
-    {
-     "label": "kiwi",
-     "count": 8,
-     "aliases": []
-    },
-    {
-     "label": "grapefruit",
-     "count": 6,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name something in a closet",
-   "responses": [
-    {
-     "label": "clothes",
-     "count": 54,
-     "aliases": [
-      "clothing",
-      "shirts"
-     ]
-    },
-    {
-     "label": "shoes",
-     "count": 22,
-     "aliases": [
-      "shoe"
-     ]
-    },
-    {
-     "label": "hangers",
-     "count": 12,
-     "aliases": []
-    },
-    {
-     "label": "boxes",
-     "count": 8,
-     "aliases": [
-      "box"
+      "lunch boxes",
+      "containers"
      ]
     },
     {
      "label": "hats",
-     "count": 4,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name a baked good sold at a bakery",
-   "responses": [
-    {
-     "label": "croissant",
-     "count": 32,
-     "aliases": []
-    },
-    {
-     "label": "muffin",
-     "count": 24,
-     "aliases": [
-      "blueberry muffin"
-     ]
-    },
-    {
-     "label": "donut",
-     "count": 20,
-     "aliases": [
-      "doughnut",
-      "doughnuts"
-     ]
-    },
-    {
-     "label": "bagel",
-     "count": 14,
-     "aliases": []
-    },
-    {
-     "label": "scone",
-     "count": 10,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name a piece of furniture in a living room",
-   "responses": [
-    {
-     "label": "couch",
-     "count": 58,
-     "aliases": [
-      "sofa"
-     ]
-    },
-    {
-     "label": "coffee table",
-     "count": 18,
-     "aliases": []
-    },
-    {
-     "label": "chair",
-     "count": 14,
-     "aliases": [
-      "armchair"
-     ]
-    },
-    {
-     "label": "bookshelf",
-     "count": 6,
-     "aliases": [
-      "bookcase"
-     ]
-    },
-    {
-     "label": "lamp",
-     "count": 4,
-     "aliases": []
-    }
-   ]
-  },
-  {
-   "prompt": "Name a condiment in a squeeze bottle",
-   "responses": [
-    {
-     "label": "ketchup",
-     "count": 42,
-     "aliases": [
-      "catsup"
-     ]
-    },
-    {
-     "label": "mustard",
-     "count": 28,
-     "aliases": [
-      "yellow mustard"
-     ]
-    },
-    {
-     "label": "mayonnaise",
-     "count": 16,
-     "aliases": [
-      "mayo"
-     ]
-    },
-    {
-     "label": "hot sauce",
-     "count": 8,
-     "aliases": []
-    },
-    {
-     "label": "barbecue sauce",
-     "count": 6,
-     "aliases": [
-      "bbq sauce"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you use to hang a picture",
-   "responses": [
-    {
-     "label": "nail",
-     "count": 48,
-     "aliases": []
-    },
-    {
-     "label": "hook",
-     "count": 24,
-     "aliases": [
-      "picture hook"
-     ]
-    },
-    {
-     "label": "hammer",
-     "count": 16,
-     "aliases": []
-    },
-    {
-     "label": "wire",
      "count": 7,
      "aliases": [
-      "picture wire"
+      "caps",
+      "sun hats"
      ]
     },
     {
-     "label": "adhesive strip",
+     "label": "homework folder",
      "count": 5,
      "aliases": [
-      "command strip"
+      "folder",
+      "papers"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a food you eat with chopsticks",
+   "prompt": "Name a reason a porch light stays on all night",
    "responses": [
     {
-     "label": "sushi",
-     "count": 42,
-     "aliases": []
-    },
-    {
-     "label": "noodles",
-     "count": 28,
+     "label": "waiting for someone home",
+     "count": 23,
      "aliases": [
-      "ramen"
+      "teen curfew",
+      "family coming home"
      ]
     },
     {
-     "label": "rice",
-     "count": 18,
-     "aliases": []
-    },
-    {
-     "label": "dumplings",
-     "count": 8,
-     "aliases": []
-    },
-    {
-     "label": "stir fry",
-     "count": 4,
+     "label": "security",
+     "count": 19,
      "aliases": [
-      "stir-fry"
-     ]
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name an animal you'd find on a farm",
-   "responses": [
-    {
-     "label": "cow",
-     "count": 44,
-     "aliases": [
-      "cows",
-      "cattle",
-      "calf"
+      "safety",
+      "deterrent"
      ]
     },
     {
-     "label": "pig",
-     "count": 20,
+     "label": "forgot to turn off",
+     "count": 16,
      "aliases": [
-      "pigs",
-      "hog",
-      "hogs"
+      "forgot",
+      "left on"
      ]
     },
     {
-     "label": "chicken",
-     "count": 15,
+     "label": "moths entertainment",
+     "count": 14,
      "aliases": [
-      "chickens",
-      "hen",
-      "hens",
-      "rooster"
+      "bugs",
+      "moths"
      ]
     },
     {
-     "label": "horse",
+     "label": "delivery expected",
      "count": 11,
      "aliases": [
-      "horses",
-      "pony"
+      "packages",
+      "late delivery"
      ]
     },
     {
-     "label": "goat",
-     "count": 6,
+     "label": "neighborly signal",
+     "count": 9,
      "aliases": [
-      "goats"
+      "friendly house",
+      "welcome"
      ]
     },
     {
-     "label": "sheep",
-     "count": 4,
+     "label": "broken switch",
+     "count": 8,
      "aliases": [
-      "lamb",
-      "lambs",
-      "ewe"
+      "stuck switch",
+      "timer broken"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something you check before deciding what to wear outside",
+   "prompt": "Name something people do with a porch swing",
    "responses": [
     {
-     "label": "weather forecast",
-     "count": 52,
-     "aliases": [
-      "the forecast",
-      "forecast",
-      "weather app",
-      "the weather"
-     ]
-    },
-    {
-     "label": "temperature",
-     "count": 24,
-     "aliases": [
-      "the temperature",
-      "how cold it is",
-      "how hot it is"
-     ]
-    },
-    {
-     "label": "whether it's raining",
-     "count": 12,
-     "aliases": [
-      "if it's raining",
-      "rain",
-      "chance of rain"
-     ]
-    },
-    {
-     "label": "the sky",
-     "count": 6,
-     "aliases": [
-      "sky",
-      "clouds",
-      "look outside"
-     ]
-    },
-    {
-     "label": "the season",
-     "count": 4,
-     "aliases": [
-      "season",
-      "time of year"
-     ]
-    },
-    {
-     "label": "the wind",
-     "count": 2,
-     "aliases": [
-      "wind",
-      "windy",
-      "how windy it is"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something that makes your heart beat faster",
-   "responses": [
-    {
-     "label": "exercise",
-     "count": 46,
-     "aliases": [
-      "running",
-      "working out",
-      "workout",
-      "cardio"
-     ]
-    },
-    {
-     "label": "being scared",
+     "label": "morning coffee",
      "count": 20,
-     "aliases": [
-      "fear",
-      "a scare",
-      "being frightened",
-      "scary movie"
-     ]
-    },
-    {
-     "label": "caffeine",
-     "count": 13,
      "aliases": [
       "coffee",
-      "energy drinks",
-      "espresso"
+      "tea"
      ]
     },
     {
-     "label": "excitement",
-     "count": 10,
+     "label": "read",
+     "count": 17,
      "aliases": [
-      "being excited",
-      "thrill",
-      "roller coaster"
+      "book",
+      "reading"
      ]
     },
     {
-     "label": "climbing stairs",
-     "count": 6,
-     "aliases": [
-      "stairs",
-      "climbing hills",
-      "going uphill"
-     ]
-    },
-    {
-     "label": "nervousness",
-     "count": 5,
-     "aliases": [
-      "nerves",
-      "being nervous",
-      "anxiety",
-      "stress"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something you use to start a campfire",
-   "responses": [
-    {
-     "label": "matches",
-     "count": 42,
-     "aliases": [
-      "match",
-      "a match",
-      "matchbox"
-     ]
-    },
-    {
-     "label": "a lighter",
-     "count": 30,
-     "aliases": [
-      "lighter",
-      "lighters"
-     ]
-    },
-    {
-     "label": "kindling",
-     "count": 12,
-     "aliases": [
-      "twigs",
-      "small sticks",
-      "dry leaves"
-     ]
-    },
-    {
-     "label": "firewood",
-     "count": 8,
-     "aliases": [
-      "logs",
-      "wood",
-      "sticks"
-     ]
-    },
-    {
-     "label": "newspaper",
-     "count": 5,
-     "aliases": [
-      "paper",
-      "old newspaper"
-     ]
-    },
-    {
-     "label": "lighter fluid",
-     "count": 3,
-     "aliases": [
-      "fire starter",
-      "starter fluid"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a flower people give on Mother's Day",
-   "responses": [
-    {
-     "label": "roses",
-     "count": 48,
-     "aliases": [
-      "rose",
-      "bouquet of roses"
-     ]
-    },
-    {
-     "label": "tulips",
-     "count": 20,
-     "aliases": [
-      "tulip"
-     ]
-    },
-    {
-     "label": "lilies",
-     "count": 14,
-     "aliases": [
-      "lily",
-      "lillies"
-     ]
-    },
-    {
-     "label": "carnations",
-     "count": 9,
-     "aliases": [
-      "carnation"
-     ]
-    },
-    {
-     "label": "daisies",
-     "count": 5,
-     "aliases": [
-      "daisy"
-     ]
-    },
-    {
-     "label": "orchids",
-     "count": 4,
-     "aliases": [
-      "orchid"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something that floats on water",
-   "responses": [
-    {
-     "label": "boat",
-     "count": 40,
-     "aliases": [
-      "boats",
-      "a boat",
-      "canoe",
-      "kayak"
-     ]
-    },
-    {
-     "label": "duck",
-     "count": 22,
-     "aliases": [
-      "ducks",
-      "a duck"
-     ]
-    },
-    {
-     "label": "leaf",
+     "label": "nap",
      "count": 15,
      "aliases": [
-      "leaves",
-      "a leaf"
+      "doze",
+      "sleep"
      ]
     },
     {
-     "label": "beach ball",
-     "count": 10,
-     "aliases": [
-      "ball",
-      "beach balls"
-     ]
-    },
-    {
-     "label": "raft",
-     "count": 8,
-     "aliases": [
-      "rafts",
-      "a raft",
-      "float",
-      "pool float"
-     ]
-    },
-    {
-     "label": "log",
-     "count": 5,
-     "aliases": [
-      "logs",
-      "a log",
-      "driftwood"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a reason people go for a walk in the park",
-   "responses": [
-    {
-     "label": "exercise",
-     "count": 38,
-     "aliases": [
-      "get exercise",
-      "stay fit",
-      "fitness",
-      "work out"
-     ]
-    },
-    {
-     "label": "fresh air",
-     "count": 24,
-     "aliases": [
-      "get fresh air",
-      "be outside",
-      "get outdoors"
-     ]
-    },
-    {
-     "label": "to relax",
-     "count": 16,
-     "aliases": [
-      "relax",
-      "clear your head",
-      "unwind",
-      "de-stress"
-     ]
-    },
-    {
-     "label": "to walk the dog",
-     "count": 11,
-     "aliases": [
-      "walk the dog",
-      "dog walking",
-      "walk their dog"
-     ]
-    },
-    {
-     "label": "to enjoy nature",
-     "count": 6,
-     "aliases": [
-      "enjoy nature",
-      "see nature",
-      "nature"
-     ]
-    },
-    {
-     "label": "to spend time with family",
-     "count": 5,
-     "aliases": [
-      "family time",
-      "time with friends",
-      "be with friends",
-      "socialize"
-     ]
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name a popular college major",
-   "responses": [
-    {
-     "label": "business",
-     "count": 36,
-     "aliases": [
-      "business administration",
-      "marketing",
-      "finance"
-     ]
-    },
-    {
-     "label": "nursing",
-     "count": 22,
-     "aliases": [
-      "nurse",
-      "healthcare"
-     ]
-    },
-    {
-     "label": "psychology",
-     "count": 16,
-     "aliases": [
-      "psych"
-     ]
-    },
-    {
-     "label": "computer science",
-     "count": 15,
-     "aliases": [
-      "cs",
-      "comp sci",
-      "programming"
-     ]
-    },
-    {
-     "label": "engineering",
-     "count": 11,
-     "aliases": [
-      "mechanical engineering",
-      "electrical engineering"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people do during their lunch break at work",
-   "responses": [
-    {
-     "label": "eat at their desk",
-     "count": 32,
-     "aliases": [
-      "eat lunch at desk",
-      "eat at desk",
-      "working lunch"
-     ]
-    },
-    {
-     "label": "go out to eat",
-     "count": 28,
-     "aliases": [
-      "eat out",
-      "restaurant",
-      "grab lunch",
-      "get food"
-     ]
-    },
-    {
-     "label": "take a walk",
-     "count": 18,
-     "aliases": [
-      "walk",
-      "go for a walk",
-      "get fresh air"
-     ]
-    },
-    {
-     "label": "run errands",
-     "count": 12,
-     "aliases": [
-      "errands",
-      "go shopping",
-      "personal errands"
-     ]
-    },
-    {
-     "label": "take a nap",
-     "count": 10,
-     "aliases": [
-      "nap",
-      "sleep",
-      "rest"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a reason someone forgets their password",
-   "responses": [
-    {
-     "label": "too many passwords",
-     "count": 44,
-     "aliases": [
-      "so many passwords",
-      "different password for everything",
-      "many accounts"
-     ]
-    },
-    {
-     "label": "rarely log in",
-     "count": 24,
-     "aliases": [
-      "don't use it often",
-      "haven't logged in",
-      "infrequent use"
-     ]
-    },
-    {
-     "label": "changed it recently",
-     "count": 16,
-     "aliases": [
-      "just changed it",
-      "new password",
-      "reset it"
-     ]
-    },
-    {
-     "label": "caps lock is on",
-     "count": 9,
-     "aliases": [
-      "caps lock",
-      "capital letters",
-      "typing error"
-     ]
-    },
-    {
-     "label": "account is old",
-     "count": 7,
-     "aliases": [
-      "old account",
-      "made it years ago"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a reason for a traffic jam",
-   "responses": [
-    {
-     "label": "car accident",
-     "count": 46,
-     "aliases": [
-      "accident",
-      "crash",
-      "wreck",
-      "collision"
-     ]
-    },
-    {
-     "label": "rush hour",
-     "count": 30,
-     "aliases": [
-      "too many cars",
-      "congestion",
-      "commute traffic"
-     ]
-    },
-    {
-     "label": "road construction",
+     "label": "watch storms",
      "count": 14,
      "aliases": [
-      "construction",
-      "road work",
-      "lane closure"
+      "storm watching",
+      "rain watching"
      ]
     },
     {
-     "label": "bad weather",
-     "count": 6,
-     "aliases": [
-      "rain",
-      "snow",
-      "storm",
-      "weather"
-     ]
-    },
-    {
-     "label": "broken traffic light",
-     "count": 4,
-     "aliases": [
-      "traffic light out",
-      "stoplight",
-      "signal failure"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something students keep in a school locker",
-   "responses": [
-    {
-     "label": "textbooks",
-     "count": 38,
-     "aliases": [
-      "books",
-      "school books",
-      "textbook"
-     ]
-    },
-    {
-     "label": "backpack",
-     "count": 24,
-     "aliases": [
-      "book bag",
-      "bag",
-      "bookbag"
-     ]
-    },
-    {
-     "label": "jacket",
-     "count": 16,
-     "aliases": [
-      "coat",
-      "hoodie",
-      "sweatshirt"
-     ]
-    },
-    {
-     "label": "lunch",
+     "label": "chat with neighbors",
      "count": 12,
      "aliases": [
-      "lunch box",
-      "lunchbox",
-      "food"
+      "talk",
+      "visit"
      ]
     },
     {
-     "label": "gym clothes",
-     "count": 10,
-     "aliases": [
-      "gym uniform",
-      "change of clothes",
-      "sneakers"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name something employees do during a meeting",
-   "responses": [
-    {
-     "label": "take notes",
-     "count": 36,
-     "aliases": [
-      "notes",
-      "write notes",
-      "note taking"
-     ]
-    },
-    {
-     "label": "check their phone",
-     "count": 24,
-     "aliases": [
-      "look at phone",
-      "scroll phone",
-      "texting"
-     ]
-    },
-    {
-     "label": "ask questions",
-     "count": 18,
-     "aliases": [
-      "questions",
-      "ask a question"
-     ]
-    },
-    {
-     "label": "present slides",
-     "count": 12,
-     "aliases": [
-      "give a presentation",
-      "present",
-      "slideshow"
-     ]
-    },
-    {
-     "label": "daydream",
-     "count": 10,
-     "aliases": [
-      "zone out",
-      "tune out",
-      "doodle"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name a seat many passengers prefer on a plane",
-   "responses": [
-    {
-     "label": "window seat",
-     "count": 52,
-     "aliases": [
-      "window",
-      "by the window"
-     ]
-    },
-    {
-     "label": "aisle seat",
-     "count": 36,
-     "aliases": [
-      "aisle",
-      "on the aisle"
-     ]
-    },
-    {
-     "label": "exit row seat",
-     "count": 7,
-     "aliases": [
-      "exit row",
-      "extra legroom"
-     ]
-    },
-    {
-     "label": "front seat",
-     "count": 3,
-     "aliases": [
-      "front of plane",
-      "near the front",
-      "first class"
-     ]
-    },
-    {
-     "label": "middle seat",
-     "count": 2,
-     "aliases": [
-      "middle",
-      "center seat"
-     ]
-    }
-   ]
-  }
- ],
- [
-  {
-   "prompt": "Name something people do at a wedding reception",
-   "responses": [
-    {
-     "aliases": [
-      "dancing",
-      "dance floor"
-     ],
-     "count": 44,
-     "label": "dance"
-    },
-    {
-     "aliases": [
-      "wedding cake",
-      "cake"
-     ],
-     "count": 20,
-     "label": "eat cake"
-    },
-    {
-     "aliases": [
-      "toast",
-      "make a toast",
-      "champagne toast"
-     ],
-     "count": 13,
-     "label": "drink champagne"
-    },
-    {
-     "aliases": [
-      "photos",
-      "pictures",
-      "take pictures"
-     ],
-     "count": 12,
-     "label": "take photos"
-    },
-    {
-     "aliases": [
-      "dinner",
-      "eat",
-      "meal",
-      "buffet"
-     ],
+     "label": "shell peas",
      "count": 11,
-     "label": "eat dinner"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people wear around their neck",
-   "responses": [
-    {
      "aliases": [
-      "chain",
-      "pendant",
-      "necklaces"
-     ],
-     "count": 38,
-     "label": "necklace"
-    },
-    {
-     "aliases": [
-      "winter scarf",
-      "neck scarf"
-     ],
-     "count": 26,
-     "label": "scarf"
-    },
-    {
-     "aliases": [
-      "necktie",
-      "bow tie",
-      "bowtie"
-     ],
-     "count": 18,
-     "label": "tie"
-    },
-    {
-     "aliases": [
-      "id badge",
-      "badge",
-      "work badge"
-     ],
-     "count": 10,
-     "label": "lanyard"
-    },
-    {
-     "aliases": [
-      "turtle neck",
-      "turtleneck sweater"
-     ],
-     "count": 8,
-     "label": "turtleneck"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a sport where players wear a helmet",
-   "responses": [
-    {
-     "aliases": [
-      "american football"
-     ],
-     "count": 52,
-     "label": "football"
-    },
-    {
-     "aliases": [
-      "ice hockey"
-     ],
-     "count": 18,
-     "label": "hockey"
-    },
-    {
-     "aliases": [
-      "batting"
-     ],
-     "count": 14,
-     "label": "baseball"
-    },
-    {
-     "aliases": [
-      "bike racing",
-      "bicycling",
-      "biking"
-     ],
-     "count": 9,
-     "label": "cycling"
-    },
-    {
-     "aliases": [
-      "lacrosse game"
-     ],
-     "count": 7,
-     "label": "lacrosse"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people buy at a hardware store",
-   "responses": [
-    {
-     "aliases": [
-      "hammers"
-     ],
-     "count": 32,
-     "label": "hammer"
-    },
-    {
-     "aliases": [
-      "nail",
-      "screws",
-      "screw"
-     ],
-     "count": 22,
-     "label": "nails"
-    },
-    {
-     "aliases": [
-      "paint can",
-      "house paint"
-     ],
-     "count": 18,
-     "label": "paint"
-    },
-    {
-     "aliases": [
-      "light bulb",
-      "bulbs",
-      "bulb"
-     ],
-     "count": 12,
-     "label": "light bulbs"
-    },
-    {
-     "aliases": [
-      "measuring tape",
-      "tape"
-     ],
-     "count": 9,
-     "label": "tape measure"
-    },
-    {
-     "aliases": [
-      "power drill",
-      "electric drill"
-     ],
-     "count": 7,
-     "label": "drill"
-    }
-   ]
-  },
-  {
-   "prompt": "Name a place where people hear live music",
-   "responses": [
-    {
-     "aliases": [
-      "arena",
-      "stadium",
-      "concert hall",
-      "venue"
-     ],
-     "count": 34,
-     "label": "concert venue"
-    },
-    {
-     "aliases": [
-      "pub",
-      "club",
-      "nightclub"
-     ],
-     "count": 24,
-     "label": "bar"
-    },
-    {
-     "aliases": [
-      "festival",
-      "outdoor festival"
-     ],
-     "count": 18,
-     "label": "music festival"
-    },
-    {
-     "aliases": [
-      "theatre",
-      "auditorium"
-     ],
-     "count": 14,
-     "label": "theater"
-    },
-    {
-     "aliases": [
-      "outdoor park",
-      "outdoors"
-     ],
-     "count": 6,
-     "label": "park"
-    },
-    {
-     "aliases": [
-      "cafe",
-      "coffee shop"
-     ],
-     "count": 4,
-     "label": "restaurant"
-    }
-   ]
-  },
-  {
-   "prompt": "Name something people do on Valentine's Day",
-   "responses": [
-    {
-     "label": "go out to dinner",
-     "count": 42,
-     "aliases": [
-      "dinner date",
-      "eat out",
-      "restaurant dinner",
-      "date night"
+      "food prep",
+      "peeling"
      ]
     },
     {
-     "label": "give flowers",
-     "count": 22,
-     "aliases": [
-      "flowers",
-      "roses",
-      "bouquet"
-     ]
-    },
-    {
-     "label": "give chocolates",
-     "count": 16,
-     "aliases": [
-      "chocolates",
-      "chocolate",
-      "box of chocolates",
-      "candy"
-     ]
-    },
-    {
-     "label": "watch a movie",
-     "count": 12,
-     "aliases": [
-      "movie",
-      "film",
-      "go to the movies"
-     ]
-    },
-    {
-     "label": "exchange cards",
-     "count": 8,
-     "aliases": [
-      "cards",
-      "valentine cards",
-      "give a card"
-     ]
-    }
-   ]
-  },
-  {
-   "prompt": "Name an item of clothing people iron",
-   "responses": [
-    {
-     "aliases": [
-      "button-down shirt",
-      "shirt",
-      "button up shirt"
-     ],
-     "count": 44,
-     "label": "dress shirt"
-    },
-    {
-     "aliases": [
-      "dress pants",
-      "slacks",
-      "trousers"
-     ],
-     "count": 20,
-     "label": "pants"
-    },
-    {
-     "aliases": [
-      "dresses"
-     ],
-     "count": 16,
-     "label": "dress"
-    },
-    {
-     "aliases": [
-      "blouses"
-     ],
+     "label": "rock and think",
      "count": 11,
-     "label": "blouse"
-    },
-    {
      "aliases": [
-      "suit jacket",
-      "blazer"
-     ],
-     "count": 9,
-     "label": "suit"
+      "thinking",
+      "rocking"
+     ]
     }
    ]
   }

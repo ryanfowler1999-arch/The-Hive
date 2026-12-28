@@ -1,28 +1,76 @@
-// Validates LLM-estimated boards + prompt uniqueness across all boards.
+// Validates all 30 boards: integrity + v3 difficulty design.
 // Run: node --experimental-strip-types scripts/validate-boards.mjs
-import { readFileSync } from "node:fs";
+//
+// Estimated boards (LLM priors): shares sum to 100, 6-8 clusters, top share
+// 18-38% (flatter than the old 30-65%), top-vs-#2 gap <= 14 so a plausible
+// rival always exists, descending shares, generous aliases (>=4/prompt, no
+// label/alias collisions inside a prompt), and a difficulty ramp: top share
+// non-increasing from Q1 to Q7.
+// ProtoQA boards (surveyed counts, sums vary): descending counts, top count
+// <= 45 (no gimmes), >=5 clusters, same ramp.
+// Everywhere: 30 boards x 7 prompts, no duplicate prompts across sources.
+// (boards.ts itself is not imported: its extensionless imports only resolve
+// under Next/bundler resolution; composition is covered by tsc + build.)
 import { estimatedBoards } from "../app/api/hive/estimated.ts";
+import { publishedBoards } from "../app/api/hive/published.ts";
 
 let failures = 0;
+const fail = (msg) => { console.error(msg); failures++; };
 const seen = new Map();
-const publishedSrc = readFileSync(new URL("../app/api/hive/published.ts", import.meta.url), "utf8");
-for (const m of publishedSrc.matchAll(/"prompt": "([^"]+)"/g)) {
-  seen.set(m[1].toLowerCase().replace(/[?.\s]+$/, ""), "protoqa");
-}
-estimatedBoards.forEach((board, bi) => {
-  if (board.length !== 7) { console.error(`estimated board ${bi}: ${board.length} prompts, want 7`); failures++; }
-  for (const q of board) {
+
+function checkBoard(board, kind, bi) {
+  if (board.length !== 7) fail(`${kind} board ${bi}: ${board.length} prompts, want 7`);
+  let prevTop = Infinity;
+  board.forEach((q, qi) => {
     const key = q.prompt.toLowerCase().replace(/[?.\s]+$/, "");
-    if (seen.has(key)) { console.error(`duplicate prompt: "${q.prompt}"`); failures++; }
-    seen.set(key, bi);
-    const counts = q.responses.map(r => r.count);
+    if (seen.has(key)) fail(`duplicate prompt: "${q.prompt}" (${seen.get(key)} + ${kind} ${bi})`);
+    seen.set(key, `${kind} ${bi}`);
+    const counts = q.responses.map((r) => r.count);
     const sum = counts.reduce((a, c) => a + c, 0);
-    if (sum !== 100) { console.error(`"${q.prompt}": shares sum ${sum}, want 100`); failures++; }
-    if (q.responses.length < 5) { console.error(`"${q.prompt}": <5 responses`); failures++; }
-    if (counts[0] < 30 || counts[0] > 65) { console.error(`"${q.prompt}": top share ${counts[0]} outside 30-65`); failures++; }
-    if (counts.some((c, i) => i > 0 && c > counts[i - 1])) { console.error(`"${q.prompt}": counts not descending`); failures++; }
-  }
-});
-console.log(`${estimatedBoards.length} estimated boards, ${seen.size} unique prompts total (incl. ProtoQA)`);
+    if (counts.some((c, i) => i > 0 && c > counts[i - 1]))
+      fail(`"${q.prompt}": counts not descending (${counts.join(",")})`);
+    if (counts[0] > prevTop)
+      fail(`${kind} board ${bi} Q${qi + 1}: top ${counts[0]} breaks ramp (prev ${prevTop}) "${q.prompt}"`);
+    prevTop = counts[0];
+    const names = new Set();
+    for (const r of q.responses) {
+      for (const name of [r.label, ...r.aliases]) {
+        const k = name.toLowerCase().trim();
+        if (names.has(k)) fail(`"${q.prompt}": label/alias collision "${name}"`);
+        names.add(k);
+      }
+    }
+    if (kind === "estimated") {
+      if (sum !== 100) fail(`"${q.prompt}": shares sum ${sum}, want 100`);
+      if (q.responses.length < 6 || q.responses.length > 8)
+        fail(`"${q.prompt}": ${q.responses.length} clusters, want 6-8`);
+      if (counts[0] < 18 || counts[0] > 38)
+        fail(`"${q.prompt}": top share ${counts[0]} outside 18-38`);
+      if (counts[0] - counts[1] > 14)
+        fail(`"${q.prompt}": top-#2 gap ${counts[0] - counts[1]} > 14 (no plausible rival)`);
+      const aliasTotal = q.responses.reduce((a, r) => a + r.aliases.length, 0);
+      if (aliasTotal < 4) fail(`"${q.prompt}": only ${aliasTotal} aliases, want >=4`);
+    } else {
+      if (q.responses.length < 5) fail(`"${q.prompt}": <5 survey clusters`);
+      if (counts[0] > 45) fail(`"${q.prompt}": ProtoQA top ${counts[0]} > 45 (gimme)`);
+      if (sum < 75 || sum > 105) fail(`"${q.prompt}": survey counts sum ${sum}, implausible`);
+    }
+  });
+}
+
+estimatedBoards.forEach((b, i) => checkBoard(b, "estimated", i));
+publishedBoards.forEach((b, i) => checkBoard(b, "protoqa", i));
+const totalBoards = estimatedBoards.length + publishedBoards.length;
+if (totalBoards !== 30) fail(`estimated + protoqa = ${totalBoards} boards, want 30`);
+
+const stats = (boards) => {
+  const tops = boards.flat().map((q) => q.responses[0].count);
+  const mean = tops.reduce((a, c) => a + c, 0) / tops.length;
+  return `top ${Math.min(...tops)}-${Math.max(...tops)}, mean ${mean.toFixed(1)}`;
+};
+console.log(
+  `${totalBoards} boards (${estimatedBoards.length} estimated + ${publishedBoards.length} ProtoQA), ` +
+  `${seen.size} unique prompts; estimated ${stats(estimatedBoards)}; ProtoQA ${stats(publishedBoards)}`
+);
 if (failures) { console.error(`${failures} failure(s)`); process.exit(1); }
 console.log("boards OK");
