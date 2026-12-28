@@ -186,8 +186,8 @@ export default function Home() {
   const maximum = board?.maxPoints ?? 0;
   const ratio = maximum ? score / maximum : 0;
   const rank = ratio >= .82 ? "Queen Bee" : ratio >= .62 ? "Royal Advisor" : ratio >= .4 ? "Busy Bee" : "Lone Bee";
-  const date = board && new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" })
-    .format(new Date(board.date + "T00:00:00Z"));
+  const date = board && new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "America/Chicago" })
+    .format(new Date(board.date + "T12:00:00Z"));
 
   async function copyScore() {
     if (!results || !board) return;
@@ -225,7 +225,7 @@ export default function Home() {
           </button>
           <details>
             <summary>How to play</summary>
-            <p>You have 20 seconds to type and confirm each guess. Take your time between chambers. Each locked guess gets a verdict. Better guesses move you toward the queen: Hive-Minded +3 depth, Common Thought +2, Same Field +1, Wrong Hive −2. Reach 17 depth to enter the Queen’s Chamber. The answer breakdowns open after the seventh guess. A new board opens at midnight UTC.</p>
+            <p>You have 20 seconds to type and confirm each guess. Take your time between chambers. Each locked guess gets a verdict. Better guesses move you toward the queen: Hive-Minded +3 depth, Common Thought +2, Same Field +1, Wrong Hive −2. Reach 17 depth to enter the Queen’s Chamber. The answer breakdowns open after the seventh guess. A new board opens at midnight Central.</p>
           </details>
         </section>
       )}
@@ -323,7 +323,7 @@ export default function Home() {
           ) : <button className="primary" disabled={busy} onClick={() => void send("start")}>Start question</button>}
         </section>
       )}
-      <footer>New board at midnight UTC <a href="https://github.com/iesl/protoqa-data">Survey data from ProtoQA</a></footer>
+      <footer>New board at midnight Central <a href="https://github.com/iesl/protoqa-data">Survey data from ProtoQA</a></footer>
     </main>
   );
 }

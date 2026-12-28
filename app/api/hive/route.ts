@@ -2,10 +2,10 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { publishedBoards } from "./published";
 import { matches, normalize } from "./matching";
+import { ctDay } from "./daily";
 
 export const dynamic = "force-dynamic";
 
-const dayMs = 86_400_000;
 const cookieName = "hive-survey-v1";
 const tierFor = (index: number) => index < 0 ? -1 : index === 0 ? 0 : index < 3 ? 1 : 2;
 const tierPoints = [50, 34, 18];
@@ -14,11 +14,11 @@ const roundMs = 20_000;
 type Progress = { guesses: string[]; deadline: number | null };
 const secret = () => process.env.HIVE_GAME_SECRET;
 const sign = (value: string) => createHmac("sha256", secret()!).update(value).digest();
+// Daily reset is midnight Central (America/Chicago), DST-aware — see daily.ts.
 function dailyBoard() {
-  const day = Math.floor(Date.now() / dayMs);
-  const date = new Date(day * dayMs).toISOString().slice(0, 10);
-  const board = publishedBoards[day % publishedBoards.length]!;
-  return { date, board, resetsAt: (day + 1) * dayMs };
+  const { date, dayIndex, resetsAt } = ctDay(Date.now());
+  const board = publishedBoards[((dayIndex % publishedBoards.length) + publishedBoards.length) % publishedBoards.length]!;
+  return { date, board, resetsAt };
 }
 
 function readProgress(request: NextRequest, date: string): Progress {

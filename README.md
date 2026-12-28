@@ -1,6 +1,6 @@
 # The Hive Mind
 
-A daily consensus game. The server rotates three seven-question survey boards at midnight UTC. Players have 20 seconds per question. Each guess gets a verdict immediately, and the full ranked answer breakdown appears after all seven.
+A daily consensus game. The server rotates seven-question survey boards at midnight Central (America/Chicago). Players have 20 seconds per question. Each guess gets a verdict immediately, and the full ranked answer breakdown appears after all seven.
 
 ## Run and deploy
 
