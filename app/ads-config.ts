@@ -9,10 +9,23 @@
 //   NEXT_PUBLIC_ADSENSE_SLOT_RESULTS       numeric ad-unit slot id
 //   NEXT_PUBLIC_ADSENSE_SLOT_INTERSTITIAL  numeric ad-unit slot id
 
+/**
+ * Ryan's AdSense publisher id (obtained Dec 29, 2026). Public by design —
+ * it appears in /ads.txt and page source. Used as the default so site
+ * verification (ads.txt + google-adsense-account meta) works without a
+ * Vercel env var; NEXT_PUBLIC_ADSENSE_CLIENT_ID overrides it if set.
+ */
+export const DEFAULT_ADSENSE_CLIENT_ID = "ca-pub-9852834495716504";
+
 /** Valid AdSense client id ("ca-pub-…"), or null if unset/malformed. */
 export function parseAdsenseClientId(raw: string | null | undefined): string | null {
   const value = raw?.trim();
   return value && /^ca-pub-\d{6,}$/.test(value) ? value : null;
+}
+
+/** Env client id if valid, else Ryan's default publisher id above. */
+export function resolveAdsenseClientId(raw: string | null | undefined): string {
+  return parseAdsenseClientId(raw) ?? DEFAULT_ADSENSE_CLIENT_ID;
 }
 
 /** Valid numeric ad-unit slot id, or null if unset/malformed. */

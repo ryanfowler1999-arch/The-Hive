@@ -6,6 +6,8 @@ import {
   consentDefaultScript,
   parseAdsenseClientId,
   parseAdsenseSlotId,
+  resolveAdsenseClientId,
+  DEFAULT_ADSENSE_CLIENT_ID,
   publisherIdFromClientId,
 } from "../app/ads-config.ts";
 
@@ -53,4 +55,11 @@ test("consent stub defaults denied for EEA/UK/CH only", () => {
   assert.ok(!ADSENSE_CONSENT_REGIONS.includes("US"));
   assert.ok(script.includes("'GB'"));
   assert.ok(!script.includes("'US'"));
+});
+
+test("resolve falls back to Ryan's default publisher id", () => {
+  assert.equal(resolveAdsenseClientId(undefined), DEFAULT_ADSENSE_CLIENT_ID);
+  assert.equal(resolveAdsenseClientId("garbage"), DEFAULT_ADSENSE_CLIENT_ID);
+  assert.equal(resolveAdsenseClientId(CLIENT), CLIENT); // env overrides
+  assert.match(DEFAULT_ADSENSE_CLIENT_ID, /^ca-pub-\d{16}$/);
 });

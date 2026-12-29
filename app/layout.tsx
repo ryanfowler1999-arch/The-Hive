@@ -9,9 +9,9 @@ import "./globals.css";
 //     cookies, loads nothing) that must run before the AdSense script in
 //     app/ads.tsx. It is not a CMP — see docs-adsense.md.
 // Unconfigured, the layout renders exactly as before.
-import { consentDefaultScript, parseAdsenseClientId } from "./ads-config";
+import { consentDefaultScript, resolveAdsenseClientId } from "./ads-config";
 
-const adsenseClientId = parseAdsenseClientId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID);
+const adsenseClientId = resolveAdsenseClientId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID);
 
 export function generateMetadata(): Metadata {
   return {

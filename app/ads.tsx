@@ -19,7 +19,7 @@
 
 import Script from "next/script";
 import { useEffect, useRef } from "react";
-import { parseAdsenseClientId, parseAdsenseSlotId } from "./ads-config";
+import { parseAdsenseSlotId, resolveAdsenseClientId } from "./ads-config";
 
 declare global {
   interface Window {
@@ -27,7 +27,7 @@ declare global {
   }
 }
 
-const CLIENT_ID = parseAdsenseClientId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID);
+const CLIENT_ID = resolveAdsenseClientId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID);
 const SLOT_IDS = {
   results: parseAdsenseSlotId(process.env.NEXT_PUBLIC_ADSENSE_SLOT_RESULTS),
   interstitial: parseAdsenseSlotId(process.env.NEXT_PUBLIC_ADSENSE_SLOT_INTERSTITIAL),
