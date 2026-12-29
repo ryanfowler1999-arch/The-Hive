@@ -1,4 +1,79 @@
-# Boards — QA notes (v3 difficulty pass, Dec 28, 2026)
+# Boards — QA notes (v4 pop-culture pass, Dec 28, 2026)
+
+## Why v4
+Ryan's verdict on v3: questions "a bit odd, not super easy" — he asked for
+celebrities, sports, current events, etc. The count backed him up: only
+**10 of 210 prompts (~5%)** were in the celebrity / sports / pop-culture
+(movies, TV, music, games) / current-life (streaming, phones, social
+media) categories — 9 estimated (group-chat arguments, movie sequels,
+phone battery, skipped songs, old phones, earworms, junk email, tailgates,
+wifi names) plus 1 ProtoQA ("sport that requires a lot of equipment").
+The other 200 were everyday-life scenarios.
+
+## What changed in v4
+**81 estimated prompts replaced — exactly 3 per board** — targeting the
+weakest/oddest everyday prompts (garden-hose kinks, snow globes, porch
+swings, recipe cards, spelling bees…). The 9 already-on-topic estimated
+prompts were kept, so the categories now total **91/210 (~43%)**,
+clearing the ≥84 (40%) target. Even excluding the two most borderline
+kept prompts (junk email, tailgate party) it is 89/210 (~42%).
+
+| Category | Before (of 210) | After (of 210) |
+|---|---|---|
+| Sports | 2 (1 est. + 1 ProtoQA) | 23 |
+| Celebrities | 0 | 17 |
+| Movies / TV | 1 | 18 |
+| Music | 2 | 9 |
+| Games (video/party/game shows) | 0 | 6 |
+| Current life (streaming/phones/social) | 5 | 18 |
+| **Total on-topic** | **10 (~5%)** | **91 (~43%)** |
+| Everyday/other | 200 | 119 |
+
+Method, so difficulty is untouched:
+- Each replacement **keeps its slot's exact top share** (verified: all 189
+  slot tops identical to v3, so every board's Q1→Q7 ramp is unchanged) and
+  reuses the set's existing share pattern for that top — 7 clusters,
+  descending, sum 100, top–#2 gap ≤14 as before.
+- Prompt strength was matched to the slot: high-top slots (32–35) got
+  prompts with a plausible consensus leader (Taylor Swift, Home Alone,
+  football crowds); low-top slots (20–23) got wide-open fields (celebrity
+  chefs, movie endings, famous laughs). Runaway-leader phrasings were
+  avoided or reworded (no "most famous athlete", no Monopoly-ruins-
+  friendships, no Super Bowl party) so tops stay in the 19–38 band.
+- **Evergreen only**: established stars/athletes, no politics/partisan
+  prompts, nothing expiring in weeks — "current" means streaming habits,
+  phones, group chats, autocorrect, not this week's news.
+- Celebrity clusters carry first-name, last-name, full-name, and nickname
+  aliases ("the rock", "queen bey", "king james"); 14 aliases per new
+  prompt (set average now 13.0/prompt).
+- No duplicate prompts vs the remaining estimated set or the 21 ProtoQA
+  prompts (validator + an explicit cross-check). The 108 untouched
+  estimated prompts are byte-identical to v3; ProtoQA untouched.
+- Replacements were applied programmatically (Python: parse the JSON body
+  of `estimated.ts`, swap 81 slots, re-emit with the file's exact 1-space
+  indent, which round-trips byte-identical for untouched content).
+
+### v4 examples
+| Slot (top) | Prompt | Distribution |
+|---|---|---|
+| 00.2 (33) | Name a sport that's way harder than it looks on TV | golf 33, gymnastics 22, figure skating 17, tennis 12, ice hockey 8, baseball 5, surfing 3 |
+| 00.6 (23) | Name a celebrity chef people actually cook from | Gordon Ramsay 23, Martha Stewart 19, Ina Garten 17, Ree Drummond 14, Bobby Flay 11, Guy Fieri 9, Jamie Oliver 7 |
+| 00.7 (21) | Name something every streaming service does that annoys people | raises prices 21, removes favorite shows 18, adds ads 16, cancels shows early 14, password-sharing crackdown 12, autoplay previews 10, hard to cancel 9 |
+| 01.3 (30) | Name an athlete even non-fans know | LeBron James 30, Michael Jordan 22, Tom Brady 18, Serena Williams 12, Tiger Woods 8, Simone Biles 6, Cristiano Ronaldo 4 |
+| 08.1 (34) | Name a movie people watch every Christmas | Home Alone 34, Elf 24, Christmas Vacation 15, A Christmas Story 11, It's a Wonderful Life 7, Die Hard 5, The Grinch 4 |
+| 20.1 (34) | Name a famous person known for giving away lots of money | MrBeast 34, Oprah Winfrey 24, Bill Gates 15, Dolly Parton 11, Taylor Swift 7, LeBron James 5, Warren Buffett 4 |
+| 24.5 (26) | Name an athlete known for a signature celebration | Stephen Curry 26, Cristiano Ronaldo 20, LeBron James 17, Usain Bolt 15, Tiger Woods 11, Aaron Rodgers 7, Tim Tebow 4 |
+
+Validation after v4 (unchanged validator):
+`30 boards (27 estimated + 3 ProtoQA), 210 unique prompts; estimated top
+19-36, mean 27.6; ProtoQA top 19-40, mean 31.1 — boards OK.`
+Known v4 risk: celebrity/sports priors skew by age cohort (Mean Girls vs
+Princess Bride quoting, MrBeast vs Oprah giving) — same misrank risk as
+v3, same tier-scoring mitigation; real guess data (phase 2) is the fix.
+
+---
+
+# v3 difficulty pass (Dec 28, 2026) — history
 
 ## Why v3
 Ryan's verdict on the previous set: questions way too basic, top answer too

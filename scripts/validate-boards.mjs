@@ -1,4 +1,6 @@
-// Validates all 30 boards: integrity + v3 difficulty design.
+// Validates all 30 boards: integrity + v3 difficulty design (v4 kept every
+// slot's top share while swapping in pop-culture prompts, so the same
+// checks cover it; category mix is documented in docs-estimated-boards-qa.md).
 // Run: node --experimental-strip-types scripts/validate-boards.mjs
 //
 // Estimated boards (LLM priors): shares sum to 100, 6-8 clusters, top share
