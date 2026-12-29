@@ -1,4 +1,6 @@
-// Board selection for daily / archive / practice modes. Pure + unit-testable.
+// Board selection for daily / archive / practice / reverse / duel modes.
+// Pure + unit-testable. Reverse is an unlimited random board and duel
+// replays the board for a signed token's date; both are free (no premium).
 
 const dayMs = 86_400_000;
 const dateRe = /^\d{4}-\d{2}-\d{2}$/;
@@ -28,7 +30,9 @@ export function isArchiveDate(date: unknown, todayCt: string): date is string {
   return diff >= 1 && diff <= 730;
 }
 
-export type Mode = "daily" | "archive" | "practice";
+export type Mode = "daily" | "archive" | "practice" | "reverse" | "duel";
 export function parseMode(value: unknown): Mode {
-  return value === "archive" || value === "practice" ? value : "daily";
+  return value === "archive" || value === "practice" || value === "reverse" || value === "duel"
+    ? value
+    : "daily";
 }

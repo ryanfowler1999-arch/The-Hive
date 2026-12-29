@@ -6,7 +6,7 @@ const base = "https://thehivemind.me";
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [string, number][] = [
     ["/", 1], ["/how-to-play", 0.9], ["/about", 0.8], ["/faq", 0.8],
-    ["/articles", 0.8], ["/archive-info", 0.7], ["/privacy", 0.4], ["/terms", 0.4],
+    ["/articles", 0.8], ["/rush", 0.8], ["/reverse", 0.8], ["/archive-info", 0.7], ["/privacy", 0.4], ["/terms", 0.4],
   ];
   return [
     ...pages.map(([path, priority]) => ({
