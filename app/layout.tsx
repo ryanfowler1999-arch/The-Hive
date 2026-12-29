@@ -15,8 +15,11 @@ const adsenseClientId = parseAdsenseClientId(process.env.NEXT_PUBLIC_ADSENSE_CLI
 
 export function generateMetadata(): Metadata {
   return {
+    metadataBase: new URL("https://thehivemind.me"),
     title: "The Hive Mind | Think Like the Hive",
     description: "A daily consensus guessing game. Can you think like everyone else and reach the queen?",
+    openGraph: { title: "The Hive Mind | Think Like the Hive", description: "Seven prompts, twenty seconds each. Guess the most common answer, descend through the hive, reach the queen.", type: "website", url: "https://thehivemind.me", siteName: "The Hive Mind" },
+    twitter: { card: "summary", title: "The Hive Mind | Think Like the Hive", description: "A daily consensus guessing game. Can you think like everyone else?" },
     ...(adsenseClientId
       ? { other: { "google-adsense-account": adsenseClientId } }
       : {}),
@@ -36,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             dangerouslySetInnerHTML={{ __html: consentDefaultScript() }}
           />
         )}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [ { "@type": "WebSite", name: "The Hive Mind", url: "https://thehivemind.me", description: "A daily consensus guessing game." }, { "@type": "VideoGame", name: "The Hive Mind", url: "https://thehivemind.me", genre: "Puzzle", gamePlatform: "Web browser", applicationCategory: "Game", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } } ] }) }} />
         {children}
       </body>
     </html>
