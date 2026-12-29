@@ -58,6 +58,19 @@ export function matches(group: string, guess: string, partial: boolean) {
   });
 }
 
+/**
+ * Which answer cluster a guess lands in, or -1 for no match. `groups` are
+ * "label|alias|alias" strings in ranked order. An exact/near-miss match
+ * wins; otherwise a partial match counts only when it is unique, so an
+ * ambiguous guess never silently picks a cluster.
+ */
+export function matchedIndex(groups: string[], guess: string): number {
+  const exact = groups.findIndex(group => matches(group, guess, false));
+  if (exact >= 0) return exact;
+  const partial = groups.flatMap((group, i) => matches(group, guess, true) ? [i] : []);
+  return partial.length === 1 ? partial[0] : -1;
+}
+
 // Test cases (from Dec 28 playthrough + edges):
 // normalize("light bulbs") === normalize("light bulb")  -> "light bulb"
 // normalize("oatmeal") vs "oats" -> partial containment fails ("oat" in "oatmeal" not whole word)

@@ -7,6 +7,8 @@ const links = [
   ["/faq", "FAQ"],
   ["/articles", "Articles"],
   ["/archive-info", "Archive"],
+  ["/rush", "Pollen Rush"],
+  ["/reverse", "Reverse Hive"],
 ] as const;
 
 export function SiteNav() {

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { ArrowRight, Check, Crown, Hexagon, Share2 } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, Check, Crown, Hexagon, Share2, Swords, Zap } from "lucide-react";
 import { HiveWorld, QueenBee, QueenBelowHint } from "./hive-world";
+import { GamesNav } from "./games-nav";
 import { AdSlot } from "./ads"; // Hive ads (Build D) — see app/ads.tsx
 import {
   DEPTH_STEPS,
@@ -193,6 +194,11 @@ export default function Home() {
   const [error, setError] = useState("");
   const [share, setShare] = useState("");
   const [copied, setCopied] = useState(false);
+  const [challengeName, setChallengeName] = useState("");
+  const [challengeBusy, setChallengeBusy] = useState(false);
+  const [challengeLink, setChallengeLink] = useState("");
+  const [challengeCopied, setChallengeCopied] = useState(false);
+  const [challengeError, setChallengeError] = useState("");
   const [mode, setMode] = useState<"daily" | "archive" | "practice">("daily");
   const [archiveDate, setArchiveDate] = useState("");
   const [adDismissed, setAdDismissed] = useState(false);
@@ -255,6 +261,9 @@ export default function Home() {
       setGuess("");
       setShare("");
       setCopied(false);
+      setChallengeLink("");
+      setChallengeCopied(false);
+      setChallengeError("");
       void loadBoard();
     };
     const timer = window.setTimeout(refresh, remaining > 0 ? remaining + 100 : 1000);
@@ -384,6 +393,9 @@ export default function Home() {
   async function enterMode(nextMode: "daily" | "archive" | "practice", date?: string, fresh = false) {
     setPlaying(false);
     setAdDismissed(false);
+    setChallengeLink("");
+    setChallengeCopied(false);
+    setChallengeError("");
     await loadBoard(nextMode, date, fresh);
     setPlaying(true);
   }
@@ -401,6 +413,46 @@ export default function Home() {
     }
   }
 
+  // Challenge a friend to this exact board (daily/archive only — practice
+  // boards have no date a duel token can carry). The server mints the
+  // signed token from its own record of the finished run.
+  async function createChallenge() {
+    if (!board || (board.mode !== "daily" && board.mode !== "archive")) return;
+    setChallengeBusy(true);
+    setChallengeError("");
+    try {
+      const response = await fetch("/api/hive", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "createDuel",
+          mode: board.mode,
+          date: board.date,
+          ...(board.mode === "archive" ? { archiveDate: board.date } : {}),
+          ...(challengeName.trim() ? { name: challengeName.trim() } : {}),
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Could not create a challenge link.");
+      const link = data.duelPath
+        ? new URL(data.duelPath, window.location.origin).href
+        : `${window.location.origin}/duel?c=${data.duelToken}`;
+      setChallengeLink(link);
+      try {
+        await navigator.clipboard.writeText(link);
+        setChallengeCopied(true);
+      } catch {
+        setChallengeCopied(false);
+      }
+    } catch (failure) {
+      setChallengeError(
+        failure instanceof Error ? failure.message : "Could not create a challenge link.",
+      );
+    } finally {
+      setChallengeBusy(false);
+    }
+  }
+
   return (
     <main className={`${playing && board && !results ? "shell arcade" : "shell"}${playing && queenReached ? " queen-chamber" : ""}${reducedMotion ? " reduced-motion" : ""}`} style={{ "--depth": cameraDepth } as CSSProperties}>
       <HiveWorld cameraDepth={cameraDepth} depth={depth} perfect={perfect} reduced={reducedMotion} transitionMs={cameraTransitionMs} />
@@ -409,6 +461,7 @@ export default function Home() {
       {playing && board && <BeeBuddy reduced={reducedMotion} />}
       <header className="masthead">
         <button className="brand" onClick={() => setPlaying(false)}><Hexagon size={22} aria-hidden /> The Hive Mind</button>
+        <GamesNav current="daily" />
         <span className="masthead-actions">
           <button type="button" className="mode motion-toggle" aria-pressed={lowPower}
             onClick={() => { const next = !lowPower; setLowPower(next); window.localStorage.setItem("hive-low-power", next ? "1" : "0"); }}>
@@ -432,6 +485,24 @@ export default function Home() {
             <summary>How to play</summary>
             <p>You have 20 seconds to type and confirm each guess. Take your time between chambers. Each locked guess gets a verdict. Better guesses move you down toward the queen: Hive-Minded +3 depth, Common Thought +2, Same Field +1, Wrong Hive +0 — the hive holds still, and you never move backwards. Reach {QUEEN_DEPTH} depth to enter the Queen’s Chamber: three Hive-Minded answers and three Common Thoughts gets you there, even with one miss. The answer breakdowns open after the seventh guess. A new board opens at midnight Central.</p>
           </details>
+          <nav className="mini-cards" aria-label="More hive games">
+            <a className="mini-card mini-card-rush" href="/rush">
+              <span className="mini-card-icon"><Zap size={22} aria-hidden /></span>
+              <span className="mini-card-text">
+                <strong>Pollen Rush</strong>
+                <span>60 seconds, prompt after prompt. Streaks multiply your points.</span>
+              </span>
+              <ArrowRight size={18} aria-hidden />
+            </a>
+            <a className="mini-card mini-card-reverse" href="/reverse">
+              <span className="mini-card-icon"><ArrowLeftRight size={22} aria-hidden /></span>
+              <span className="mini-card-text">
+                <strong>Reverse Hive</strong>
+                <span>The rarest listed answer wins — the top answer earns only 5. Unlimited &amp; free.</span>
+              </span>
+              <ArrowRight size={18} aria-hidden />
+            </a>
+          </nav>
           {premiumNotice && <p className="premium-notice" role="status">{premiumNotice}</p>}
           {board && (
             <section className="premium-box" aria-label="Hive Premium">
@@ -541,6 +612,28 @@ export default function Home() {
                   <Share2 size={18} aria-hidden /> {copied ? "Copied!" : "Copy score"}
                 </button>
                 {share && <textarea aria-label="Score to copy" value={share} readOnly onFocus={event => event.target.select()} />}
+                {(board.mode === "daily" || board.mode === "archive") && (
+                  <div className="challenge-box">
+                    <p><strong>Challenge a friend</strong> to this exact board — they play the same seven questions and try to beat your {score}.</p>
+                    <div className="challenge-row">
+                      <label className="challenge-name">
+                        Your name <span>(optional)</span>
+                        <input value={challengeName} onChange={event => setChallengeName(event.target.value)}
+                          maxLength={24} autoComplete="off" placeholder="e.g. Ryan" />
+                      </label>
+                      <button className="primary" disabled={challengeBusy} onClick={() => void createChallenge()}>
+                        <Swords size={18} aria-hidden /> {challengeBusy ? "Creating link…" : "Challenge a friend"}
+                      </button>
+                    </div>
+                    {challengeLink && (
+                      <p className="challenge-link-row">
+                        <input aria-label="Challenge link" value={challengeLink} readOnly onFocus={event => event.target.select()} />
+                        <span role="status">{challengeCopied ? "Copied — send it to a friend!" : "Copy this link and send it."}</span>
+                      </p>
+                    )}
+                    {challengeError && <p className="error" role="alert">{challengeError}</p>}
+                  </div>
+                )}
               </div>
               {!board.premium && <HouseAd slot="results" />}
               {board.mode === "practice" && (

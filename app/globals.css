@@ -686,6 +686,318 @@ footer a { color: inherit; }
 .adsense-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
 /* ===== end Hive ads (Build D) ===== */
 
+/* ============================================================ MINI-GAMES
+   Pollen Rush (/rush), Reverse Hive (/reverse), Duel (/duel), the games
+   nav, hero mini-game cards, and the challenge-a-friend box. Accents:
+   rush coral, reverse lavender, duel mint — each shell sets
+   --mini-accent, and primary buttons / eyebrows / chips pick it up.
+   Contrast: accents are light tints on the dark panel; button text stays
+   the dark ink used by the daily primary. */
+.mini-rush { --mini-accent: #ffab7a; --mini-accent-deep: #9a4a1f; }
+.mini-reverse { --mini-accent: #c9a7ff; --mini-accent-deep: #5b3a9a; }
+.mini-duel { --mini-accent: #7fe3c0; --mini-accent-deep: #1f6b52; }
+.mini-shell .eyebrow { color: var(--mini-accent, var(--amber)); }
+.mini-shell .primary {
+  background: var(--mini-accent, var(--amber));
+  border-color: #fff2d3;
+  box-shadow: 0 4px var(--mini-accent-deep, #9a501f);
+}
+.mini-shell .primary:hover:not(:disabled) { background: #fff2d3; }
+.mini-shell .prompt-panel { border-left-color: var(--mini-accent, #ffbe5b); }
+.mini-shell .round-clock strong { color: var(--mini-accent, var(--amber)); }
+.mini-shell .depth-readout strong { color: var(--mini-accent, var(--amber)); }
+.mini-shell .matched .track span { background: var(--mini-accent, var(--amber)); }
+.mini-shell h1 em { color: var(--mini-accent, var(--amber)); text-shadow: 0 .055em var(--mini-accent-deep, #8f451b); }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* games nav (home masthead + mini mastheads) */
+.games-nav { display: inline-flex; gap: .4rem; flex-wrap: wrap; justify-content: center; }
+.games-nav-link {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .72rem;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid #bb8246;
+  border-radius: 999px;
+  padding: .45rem .7rem;
+  background: rgba(27, 17, 11, .55);
+  white-space: nowrap;
+}
+.games-nav-link:hover { border-color: var(--amber); }
+.games-nav-link.current {
+  background: var(--amber);
+  border-color: #ffe0a0;
+  color: #2c1a0d;
+  font-weight: 600;
+}
+.mini-rush .games-nav-link.current { background: var(--mini-accent); }
+.mini-reverse .games-nav-link.current { background: var(--mini-accent); }
+.mini-masthead { flex-wrap: wrap; }
+.mini-masthead .brand { text-decoration: none; }
+
+/* hero mini-game cards (home) */
+.mini-cards { display: grid; gap: .7rem; margin: 1.6rem auto 0; max-width: 29rem; text-align: left; }
+.mini-card {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .85rem 1rem;
+  border: 1px solid #684728;
+  border-radius: 1rem;
+  background: rgba(35, 18, 13, .55);
+  color: var(--ink);
+  text-decoration: none;
+}
+.mini-card:hover { border-color: var(--amber); }
+.mini-card-icon {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: .8rem;
+  background: rgba(27, 17, 11, .8);
+}
+.mini-card-rush .mini-card-icon { color: #ffab7a; border: 1px solid #9a4a1f; }
+.mini-card-reverse .mini-card-icon { color: #c9a7ff; border: 1px solid #5b3a9a; }
+.mini-card-text { flex: 1; display: grid; gap: .15rem; }
+.mini-card-text strong { font-size: 1.02rem; }
+.mini-card-text span { color: var(--muted); font-size: .88rem; line-height: 1.4; }
+.mini-card > svg { flex: none; color: var(--muted); }
+
+/* mini start screens */
+.mini-hero { width: min(100%, 42rem); }
+.mini-title { font-size: clamp(2.4rem, 8vw, 4.6rem); }
+.mini-howto {
+  margin: 1.4rem auto 0;
+  max-width: 31rem;
+  text-align: left;
+  padding: 1rem 1.15rem;
+  border: 1px solid #684728;
+  border-radius: 1rem;
+  background: rgba(35, 18, 13, .55);
+}
+.mini-howto-title {
+  margin: 0 0 .55rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .82rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--mini-accent, var(--amber));
+}
+.mini-howto ul { margin: 0; padding-left: 1.15rem; color: var(--muted); line-height: 1.55; }
+.mini-howto li + li { margin-top: .35rem; }
+.mini-scoring { display: flex; flex-wrap: wrap; gap: .45rem; margin: .9rem 0 0; }
+.mini-chip {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .72rem;
+  font-weight: 600;
+  padding: .38rem .6rem;
+  border-radius: 999px;
+  border: 1px solid var(--mini-accent-deep, #8a642f);
+  color: var(--mini-accent, var(--amber));
+  background: rgba(27, 17, 11, .65);
+}
+.mini-start { margin-top: 1.5rem; width: min(100%, 25rem); }
+.mini-load-detail { color: var(--muted); font-size: .9rem; }
+.mini-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.1rem;
+}
+.mini-secondary-link { color: var(--mini-accent, var(--amber)); font-weight: 600; padding: .5rem .4rem; }
+.mini-link-button { text-decoration: none; }
+.mini-review-note { color: var(--mini-accent, var(--amber)) !important; font-weight: 600; }
+
+/* 20s timer bar (mini board prompt panel) */
+.mini-timer {
+  height: .45rem;
+  margin-top: .8rem;
+  border-radius: .25rem;
+  background: #47321f;
+  overflow: hidden;
+}
+.mini-timer span {
+  display: block;
+  height: 100%;
+  background: var(--mini-accent, var(--amber));
+  border-radius: .25rem;
+  transition: width 150ms linear;
+}
+.mini-timer.low span { background: #ff9c95; }
+.reduced-motion .mini-timer span { transition: none; }
+
+/* challenge-a-friend / rematch box (home results + duel results) */
+.challenge-box {
+  margin-top: 1.2rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #684728;
+  border-radius: 1rem;
+  background: rgba(35, 18, 13, .55);
+  text-align: left;
+}
+.challenge-box > p { margin: 0 0 .8rem; }
+.challenge-row { display: flex; flex-wrap: wrap; gap: .7rem; align-items: end; }
+.challenge-name { display: grid; gap: .3rem; font-size: .85rem; flex: 1 1 10rem; }
+.challenge-name span { color: var(--muted); font-weight: 400; }
+.challenge-name input { padding: .65rem .8rem; }
+.challenge-row .primary { flex: 1 1 12rem; }
+.challenge-link-row { display: grid; gap: .45rem; margin: .9rem 0 0; }
+.challenge-link-row input { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .82rem; }
+.challenge-link-row span { color: var(--amber); font-weight: 600; font-size: .9rem; }
+.mini-duel .challenge-link-row span { color: var(--mini-accent); }
+
+/* duel landing + head-to-head */
+.duel-challenger {
+  margin: 1.3rem auto 0;
+  max-width: 31rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--mini-accent-deep);
+  border-radius: 1rem;
+  background: rgba(16, 38, 30, .55);
+  text-align: left;
+}
+.duel-challenger-name {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--mini-accent);
+}
+.duel-challenger-stats { margin: .5rem 0 0; color: var(--ink); line-height: 1.5; }
+.duel-note { margin: .7rem 0 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.duel-results { margin-top: 1rem; }
+.duel-winner {
+  margin: 0 auto 1rem;
+  width: fit-content;
+  padding: .6rem 1rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-weight: 700;
+  background: rgba(27, 17, 11, .8);
+}
+.duel-winner.you { color: var(--mini-accent); }
+.duel-winner.them { color: #ff9c95; }
+.duel-winner.draw { color: var(--amber); }
+.duel-versus {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: .8rem;
+}
+.duel-side {
+  flex: 1 1 0;
+  max-width: 13rem;
+  padding: .9rem .7rem;
+  border: 1px solid #684728;
+  border-radius: 1rem;
+  background: rgba(27, 17, 11, .65);
+}
+.duel-side.winner { border-color: var(--mini-accent); box-shadow: 0 0 22px rgba(127, 227, 192, .25); }
+.duel-side-name { margin: 0; color: var(--muted); font-weight: 600; overflow-wrap: anywhere; }
+.duel-side-score {
+  margin: .25rem 0 0;
+  font-family: "Archivo Black", system-ui, sans-serif;
+  font-size: 2.2rem;
+  color: var(--ink) !important;
+}
+.duel-side-depth { margin: .15rem 0 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .8rem; }
+.duel-vs { align-self: center; margin: 0; font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
+
+/* pollen rush */
+.rush-best { margin: 1.1rem 0 0; color: var(--muted); }
+.rush-best svg { vertical-align: -3px; color: var(--mini-accent); }
+.rush-best strong { color: var(--ink); }
+.rush-game { width: min(100%, 46rem); }
+.rush-hud {
+  display: flex;
+  justify-content: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+.rush-hud-item {
+  margin: 0;
+  padding: .55rem .85rem;
+  background: rgba(27, 17, 11, .88);
+  border: 1px solid #936439;
+  border-radius: .6rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.rush-hud-item strong { color: var(--mini-accent); font-size: 1.05rem; }
+.rush-hud-item svg { vertical-align: -2px; color: #ff9d5c; }
+.rush-clock { margin: .9rem auto 0; max-width: 34rem; }
+.rush-clock-label {
+  margin: 0 0 .4rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.rush-clock-label svg { vertical-align: -3px; }
+.rush-clock-label strong { color: var(--ink); font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.rush-clock-bar {
+  height: .65rem;
+  border-radius: .35rem;
+  background: #47321f;
+  overflow: hidden;
+  border: 1px solid #684728;
+}
+.rush-clock-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--mini-accent-deep), var(--mini-accent));
+  border-radius: .35rem;
+  transition: width 100ms linear;
+}
+.rush-clock.low .rush-clock-label strong { color: #ff9c95; }
+.rush-clock.low .rush-clock-bar span { background: #ff9c95; }
+.reduced-motion .rush-clock-bar span { transition: none; }
+.rush-verdict-area { min-height: 2.9rem; margin-top: .7rem; }
+.rush-verdict { animation: verdict-arrival 320ms ease-out both; }
+.rush-verdict-streak { display: inline-flex; align-items: center; gap: .25rem; color: #ff9d5c !important; font-weight: 600; }
+.rush-verdict-top { font-size: .85em; }
+.reduced-motion .rush-verdict { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rush-verdict, .mini-timer span, .rush-clock-bar span { animation: none !important; transition: none; }
+}
+.rush-playfield { grid-template-rows: minmax(8rem, auto) auto; gap: 1.2rem; }
+.rush-stats {
+  display: flex;
+  justify-content: center;
+  gap: .7rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 .4rem;
+}
+.rush-stats p {
+  margin: 0;
+  min-width: 6.2rem;
+  padding: .7rem .6rem;
+  border: 1px solid #684728;
+  border-radius: .9rem;
+  background: rgba(27, 17, 11, .65);
+  display: grid;
+  gap: .1rem;
+}
+.rush-stats strong { font-size: 1.5rem; color: var(--ink); }
+.rush-stats span { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+
+/* mini-games responsive */
+@media (max-width: 640px) {
+  .masthead { flex-wrap: wrap; }
+  .games-nav { order: 3; width: 100%; justify-content: flex-start; }
+  .games-nav-link { font-size: .68rem; padding: .42rem .6rem; }
+  .mini-title { font-size: clamp(2.1rem, 11vw, 3rem); }
+  .duel-versus { gap: .5rem; }
+  .duel-side-score { font-size: 1.7rem; }
+  .challenge-row .primary { flex-basis: 100%; }
+  .rush-stats p { min-width: 5.2rem; }
+}
 /* ---------------------------------------------------------- content pages */
 .content-shell { min-height: 100svh; display: flex; flex-direction: column; background: radial-gradient(120% 60% at 50% 0%, #4a2f16 0%, #1b110b 55%); }
 .content-nav { position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: .85rem clamp(1rem, 4vw, 2.5rem); border-bottom: 1px solid #d99c5466; background: rgba(27,17,11,.85); backdrop-filter: blur(12px); }
