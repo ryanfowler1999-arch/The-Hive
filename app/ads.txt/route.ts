@@ -10,12 +10,12 @@
 // during AdSense site review. Env changes need a redeploy to take effect
 // on Vercel, same as the client bundle.
 
-import { adsTxtLine, parseAdsenseClientId } from "../ads-config";
+import { adsTxtLine, resolveAdsenseClientId } from "../ads-config";
 
 export const dynamic = "force-dynamic";
 
 export function GET() {
-  const clientId = parseAdsenseClientId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID);
+  const clientId = resolveAdsenseClientId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID);
   if (!clientId) {
     return new Response(
       "AdSense is not configured for this site yet: " +
