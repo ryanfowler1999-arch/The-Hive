@@ -21,6 +21,7 @@
 
 import { useEffect, useRef } from "react";
 import { parseAdsenseSlotId, resolveAdsenseClientId } from "./ads-config";
+import { premiumEnabled } from "./premium-config";
 
 declare global {
   interface Window {
@@ -68,7 +69,9 @@ export function AdSlot({ slot }: { slot: "results" | "interstitial" }) {
     return (
     <aside className={`house-ad ${slot}`} aria-label="Advertisement">
         <span className="ad-label">Ad</span>
-        <p><strong>🐝 Go Premium — $5 once.</strong> Remove ads, unlock the archive and unlimited practice.</p>
+        {premiumEnabled
+          ? <p><strong>🐝 Go Premium — $5 once.</strong> Remove ads, unlock the archive and unlimited practice.</p>
+          : <p><strong>🐝 Enjoying the hive?</strong> A new board lands every midnight Central — challenge a friend to this one.</p>}
       </aside>
     );
   }

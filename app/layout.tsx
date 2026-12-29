@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 // ===== Hive ads (Build D: AdSense) ========================================
 // Active whenever a client id resolves (env override or Ryan's default
@@ -58,6 +59,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [ { "@type": "WebSite", name: "The Hive Mind", url: "https://thehivemind.me", description: "A daily consensus guessing game." }, { "@type": "VideoGame", name: "The Hive Mind", url: "https://thehivemind.me", genre: "Puzzle", gamePlatform: "Web browser", applicationCategory: "Game", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } } ] }) }} />
         {children}
+        {/* Vercel Web Analytics: privacy-friendly, cookieless,
+            aggregate page views only. No keys needed; enable
+            Web Analytics in the Vercel project dashboard. */}
+        <Analytics />
       </body>
     </html>
   );

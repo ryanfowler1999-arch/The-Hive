@@ -49,3 +49,16 @@ test("mode parsing defaults to daily", () => {
   assert.equal(parseMode(null), "daily");
   assert.equal(parseMode("hax"), "daily");
 });
+
+import { resolvePremiumEnabled } from "../app/premium-config.ts";
+
+test("premium flag defaults off, only explicit true/1 enables", () => {
+  assert.equal(resolvePremiumEnabled(undefined), false);
+  assert.equal(resolvePremiumEnabled(null), false);
+  assert.equal(resolvePremiumEnabled(""), false);
+  assert.equal(resolvePremiumEnabled("false"), false);
+  assert.equal(resolvePremiumEnabled("yes"), false);
+  assert.equal(resolvePremiumEnabled("true"), true);
+  assert.equal(resolvePremiumEnabled(" TRUE "), true);
+  assert.equal(resolvePremiumEnabled("1"), true);
+});
