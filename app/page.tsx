@@ -268,10 +268,15 @@ export default function Home() {
     };
     const timer = window.setTimeout(refresh, remaining > 0 ? remaining + 100 : 1000);
     const onFocus = () => { if (Date.now() >= board.resetsAt) refresh(); };
+    // Mobile tab returns fire visibilitychange, not always focus; without
+    // this a tab left open overnight can keep showing yesterday's board.
+    const onVisible = () => { if (document.visibilityState === "visible") onFocus(); };
     window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, [board]);
 

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ctDay } from "../app/api/hive/daily.ts";
+import { boardIndexForDate, dayIndexForDate } from "../app/api/hive/modes.ts";
 
 const utc = (s) => Date.parse(s);
 
@@ -52,5 +53,46 @@ test("resetsAt is always the next CT midnight after now", () => {
     assert.ok(resetsAt > utc(s), s);
     assert.equal(ctDay(resetsAt).date > ctDay(utc(s)).date, true);
     assert.equal(ctDay(resetsAt - 1).date, ctDay(utc(s)).date);
+  }
+});
+
+const BOARD_COUNT = 30;
+const dateForDayIndex = (dayIndex) =>
+  new Date(dayIndex * 86_400_000).toISOString().slice(0, 10);
+
+test("Dec 28 and Dec 29, 2026 get different boards (reported repeat)", () => {
+  const dec28 = boardIndexForDate("2026-12-28", BOARD_COUNT);
+  const dec29 = boardIndexForDate("2026-12-29", BOARD_COUNT);
+  assert.notEqual(dec28, dec29);
+  // Neither is the old fixed-order board for that date (25 / 26), so the
+  // shuffle visibly changes today's questions.
+  assert.notEqual(dec29, 26);
+  assert.equal(boardIndexForDate("2026-12-29", BOARD_COUNT), dec29);
+});
+
+test("every board appears exactly once per 30-day cycle", () => {
+  for (const startDate of ["2026-12-01", "2027-03-01", "2027-11-01"]) {
+    const start = dayIndexForDate(startDate);
+    const cycleStart = Math.floor(start / BOARD_COUNT) * BOARD_COUNT;
+    const boards = Array.from({ length: BOARD_COUNT }, (_, i) =>
+      boardIndexForDate(dateForDayIndex(cycleStart + i), BOARD_COUNT));
+    assert.equal(new Set(boards).size, BOARD_COUNT, startDate);
+  }
+});
+
+test("consecutive days never repeat, incl. cycle and DST boundaries", () => {
+  // Two years of days covers many cycle boundaries and both DST shifts;
+  // board selection is a pure function of the CT calendar date.
+  const start = dayIndexForDate("2026-12-28");
+  let previous = boardIndexForDate(dateForDayIndex(start), BOARD_COUNT);
+  for (let i = 1; i <= 730; i++) {
+    const board = boardIndexForDate(dateForDayIndex(start + i), BOARD_COUNT);
+    assert.notEqual(board, previous, dateForDayIndex(start + i));
+    previous = board;
+  }
+  for (const [a, b] of [["2027-03-13", "2027-03-14"], ["2027-03-14", "2027-03-15"],
+                        ["2027-11-06", "2027-11-07"], ["2027-11-07", "2027-11-08"]]) {
+    assert.notEqual(
+      boardIndexForDate(a, BOARD_COUNT), boardIndexForDate(b, BOARD_COUNT), `${a} vs ${b}`);
   }
 });
