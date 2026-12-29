@@ -4,11 +4,12 @@
 // price_data used otherwise). Without the key this returns 503 and the UI
 // shows a "coming soon" state — the game works fully unconfigured.
 import { NextRequest, NextResponse } from "next/server";
+import { stripeKey, logStripeError, logStripeFetchError } from "./stripe";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = stripeKey();
   if (!key) {
     return NextResponse.json({ error: "Premium checkout is coming soon." }, { status: 503 });
   }
@@ -30,13 +31,20 @@ export async function POST(request: NextRequest) {
     form.set("line_items[0][price_data][product_data][description]",
       "One-time payment: remove ads, unlock the archive and unlimited practice.");
   }
-  const stripeRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
-    body: form,
-  });
+  let stripeRes: Response;
+  try {
+    stripeRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
+      body: form,
+    });
+  } catch (error) {
+    logStripeFetchError("checkout.create", error);
+    return NextResponse.json({ error: "Could not start checkout. Try again." }, { status: 502 });
+  }
   const session = await stripeRes.json().catch(() => null);
   if (!stripeRes.ok || !session?.url) {
+    logStripeError("checkout.create", stripeRes.status, session);
     return NextResponse.json({ error: "Could not start checkout. Try again." }, { status: 502 });
   }
   return NextResponse.json({ url: session.url });
