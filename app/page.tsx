@@ -4,6 +4,15 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import { ArrowRight, Check, Crown, Hexagon, Share2 } from "lucide-react";
 import { HiveWorld, QueenBee, QueenBelowHint } from "./hive-world";
 import { AdSlot } from "./ads"; // Hive ads (Build D) — see app/ads.tsx
+import {
+  DEPTH_STEPS,
+  MAX_DEPTH,
+  QUEEN_DEPTH,
+  depthForTiers,
+  depthStepLabel,
+  locationForDepth,
+  reachedQueen,
+} from "./api/hive/depth";
 
 type Result = {
   prompt: string;
@@ -29,11 +38,13 @@ type Board = {
   results: Result[] | null;
 };
 
+// Depth steps come from app/api/hive/depth.ts: +3 / +2 / +1 / 0.
+// A wrong answer holds still — depth never goes backwards.
 const verdicts = [
-  { label: "Hive-Minded", step: 3, className: "hive-minded" },
-  { label: "Common Thought", step: 2, className: "common-thought" },
-  { label: "In the Same Field", step: 1, className: "same-field" },
-  { label: "Wrong Hive", step: -2, className: "wrong-hive" },
+  { label: "Hive-Minded", step: DEPTH_STEPS[0], className: "hive-minded" },
+  { label: "Common Thought", step: DEPTH_STEPS[1], className: "common-thought" },
+  { label: "In the Same Field", step: DEPTH_STEPS[2], className: "same-field" },
+  { label: "Wrong Hive", step: DEPTH_STEPS[3], className: "wrong-hive" },
 ];
 
 function verdict(tier: number) {
@@ -101,7 +112,7 @@ function Particles({ depth, reduced }: { depth: number; reduced: boolean }) {
     const frame = (now: number) => {
       if (!running) return;
       const dt = Math.min(50, now - last); last = now;
-      const t = Math.min(1, depthRef.current / 21); // 0 entrance -> 1 deepest
+      const t = Math.min(1, depthRef.current / MAX_DEPTH); // 0 entrance -> 1 deepest
       ctx.clearRect(0, 0, w, h);
       const visible = Math.round(motes.length * (1 - t * .55)); // sparser deep
       for (let i = 0; i < visible; i++) {
@@ -189,12 +200,13 @@ export default function Home() {
   const [premiumNotice, setPremiumNotice] = useState("");
   const [lowPower, setLowPower] = useState(false);
   const [systemReduced, setSystemReduced] = useState(false);
-  const [descending, setDescending] = useState(false);
+  const [travelling, setTravelling] = useState(false);
   // Where the world camera points. Held at the previous depth while a verdict
   // is reviewed, then released so the travel happens during the between-
-  // prompt beat; results travel back up (or stay with the queen).
+  // prompt beat. Depth only ever grows, so the camera only ever descends —
+  // or holds still after a wrong answer. Results stay at the final depth.
   const [cameraDepth, setCameraDepth] = useState(0);
-  const descendTimer = useRef<number | null>(null);
+  const travelTimer = useRef<number | null>(null);
   const reducedMotion = lowPower || systemReduced;
   const input = useRef<HTMLInputElement>(null);
   const summary = useRef<HTMLHeadingElement>(null);
@@ -315,21 +327,26 @@ export default function Home() {
 
   const results = review ? null : board?.results;
   const lastVerdict = board?.count ? verdict(board.tiers[board.count - 1]) : null;
-  const depth = board?.tiers.reduce((position, tier) => Math.max(0, position + verdict(tier).step), 0) ?? 0;
-  const location = depth >= 17 ? "Queen’s chamber" : depth >= 14 ? "Royal jelly" : depth >= 11 ? "Brood chambers" : depth >= 8 ? "Honey stores" : depth >= 5 ? "Outer comb" : depth >= 2 ? "Hive entrance" : "The meadow";
+  const depth = depthForTiers(board?.tiers ?? []);
+  const queenReached = reachedQueen(depth);
+  const location = locationForDepth(depth);
   const score = results?.reduce((total, row) => total + row.points, 0) ?? 0;
   const maximum = board?.maxPoints ?? 0;
   const ratio = maximum ? score / maximum : 0;
   const rank = ratio >= .82 ? "Queen Bee" : ratio >= .62 ? "Royal Advisor" : ratio >= .4 ? "Busy Bee" : "Lone Bee";
   const perfect = Boolean(results && maximum > 0 && score >= maximum);
-  const cameraTransitionMs = results ? 1900 : descending ? 900 : 1100;
+  const cameraTransitionMs = results ? 1900 : travelling ? 900 : 1100;
 
   useEffect(() => {
     if (!playing) setCameraDepth(0);
-    else if (results) setCameraDepth(depth >= 17 ? depth : Math.max(2, depth * .35));
+    // Results stay at the final depth — the camera never travels back up.
+    // If the queen wasn't reached, her glow waits below (QueenBelowHint).
+    else if (results) setCameraDepth(depth);
     else if (!review) setCameraDepth(depth);
     // review: hold the camera where the last question was asked; startNext
-    // releases it so the descent itself is the between-prompt beat.
+    // releases it so the descent itself is the between-prompt beat. After a
+    // wrong answer depth is unchanged, so releasing it holds the camera
+    // exactly still.
   }, [playing, results, review, depth]);
 
   const date = board && new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "America/Chicago" })
@@ -349,17 +366,19 @@ export default function Home() {
     }
   }
 
-  function finishDescending() {
-    if (descendTimer.current) { window.clearTimeout(descendTimer.current); descendTimer.current = null; }
-    setDescending(false);
+  function finishTravel() {
+    if (travelTimer.current) { window.clearTimeout(travelTimer.current); travelTimer.current = null; }
+    setTravelling(false);
     void send("start");
   }
 
   function startNext() {
+    // Matched answer: camera descends to the new depth during the beat.
+    // Wrong answer: depth is unchanged, so the camera holds still.
     setCameraDepth(depth);
     if (reducedMotion) { void send("start"); return; }
-    setDescending(true);
-    descendTimer.current = window.setTimeout(finishDescending, 900);
+    setTravelling(true);
+    travelTimer.current = window.setTimeout(finishTravel, 900);
   }
 
   async function enterMode(nextMode: "daily" | "archive" | "practice", date?: string, fresh = false) {
@@ -383,10 +402,10 @@ export default function Home() {
   }
 
   return (
-    <main className={`${playing && board && !results ? "shell arcade" : "shell"}${results ? " results-return" : ""}${playing && depth >= 17 ? " queen-chamber" : ""}${reducedMotion ? " reduced-motion" : ""}`} style={{ "--depth": cameraDepth } as CSSProperties}>
+    <main className={`${playing && board && !results ? "shell arcade" : "shell"}${playing && queenReached ? " queen-chamber" : ""}${reducedMotion ? " reduced-motion" : ""}`} style={{ "--depth": cameraDepth } as CSSProperties}>
       <HiveWorld cameraDepth={cameraDepth} depth={depth} perfect={perfect} reduced={reducedMotion} transitionMs={cameraTransitionMs} />
       <Particles depth={cameraDepth} reduced={reducedMotion} />
-      {results && depth < 17 && <QueenBelowHint />}
+      {results && !queenReached && <QueenBelowHint />}
       {playing && board && <BeeBuddy reduced={reducedMotion} />}
       <header className="masthead">
         <button className="brand" onClick={() => setPlaying(false)}><Hexagon size={22} aria-hidden /> The Hive Mind</button>
@@ -411,7 +430,7 @@ export default function Home() {
           </button>
           <details>
             <summary>How to play</summary>
-            <p>You have 20 seconds to type and confirm each guess. Take your time between chambers. Each locked guess gets a verdict. Better guesses move you toward the queen: Hive-Minded +3 depth, Common Thought +2, Same Field +1, Wrong Hive −2. Reach 17 depth to enter the Queen’s Chamber. The answer breakdowns open after the seventh guess. A new board opens at midnight Central.</p>
+            <p>You have 20 seconds to type and confirm each guess. Take your time between chambers. Each locked guess gets a verdict. Better guesses move you down toward the queen: Hive-Minded +3 depth, Common Thought +2, Same Field +1, Wrong Hive +0 — the hive holds still, and you never move backwards. Reach {QUEEN_DEPTH} depth to enter the Queen’s Chamber: three Hive-Minded answers and three Common Thoughts gets you there, even with one miss. The answer breakdowns open after the seventh guess. A new board opens at midnight Central.</p>
           </details>
           {premiumNotice && <p className="premium-notice" role="status">{premiumNotice}</p>}
           {board && (
@@ -445,7 +464,7 @@ export default function Home() {
         <section className="game">
           <div className="flight-hud">
             <p className="eyebrow">{location} / Chamber {Math.min(board.count + (review || results ? 0 : 1), 7)} of 7</p>
-            <p className="depth-readout"><span>Hive depth</span> <strong>{Math.round(depth / 21 * 100)}%</strong></p>
+            <p className="depth-readout"><span>Hive depth</span> <strong>{Math.round(depth / MAX_DEPTH * 100)}%</strong></p>
           </div>
           <ol className="comb" aria-label="Honeycomb progress">
             {Array.from({ length: 7 }, (_, index) => (
@@ -460,7 +479,7 @@ export default function Home() {
           <div className="verdict-area" role="status">
             {lastVerdict && !review && (
               <p key={board.count} className={`verdict ${lastVerdict.className}`}>
-                <span>Chamber {board.count}</span> {lastVerdict.label} <span className="depth-step">{lastVerdict.step > 0 ? `+${lastVerdict.step}` : lastVerdict.step} depth</span>
+                <span>Chamber {board.count}</span> {lastVerdict.label} <span className="depth-step">{depthStepLabel(lastVerdict.step)}</span>
               </p>
             )}
           </div>
@@ -470,15 +489,15 @@ export default function Home() {
               <p className="eyebrow">Chamber {board.count} of 7</p>
               <h2 ref={summary} tabIndex={-1} className={lastVerdict.className}>{board.last?.guess ? lastVerdict.label : "Time’s up"}</h2>
               {board.last?.guess && <p>Your guess <strong>{board.last.guess}</strong></p>}
-              <p><strong>+{board.last?.points ?? 0}</strong> honey points · <strong>{lastVerdict.step > 0 ? `+${lastVerdict.step}` : lastVerdict.step} depth</strong> toward the queen</p>
-              {depth >= 17 && <p className="queen-note">👑 You’ve reached the Queen’s Chamber — she’s waiting below.</p>}
+              <p><strong>+{board.last?.points ?? 0}</strong> honey points · <strong>{depthStepLabel(lastVerdict.step)}</strong>{lastVerdict.step > 0 ? " toward the queen" : ""}</p>
+              {queenReached && <p className="queen-note">👑 You’ve reached the Queen’s Chamber — she’s waiting below.</p>}
               {board.count === 4 && !board.premium && !adDismissed && (
                 <div className="interstitial">
                   <HouseAd slot="interstitial" />
                   <button onClick={() => setAdDismissed(true)}>Dismiss ad</button>
                 </div>
               )}
-              <button className="primary" disabled={busy || descending} onClick={() => board.results ? setReview(false) : startNext()}>
+              <button className="primary" disabled={busy || travelling} onClick={() => board.results ? setReview(false) : startNext()}>
                 {board.results ? "See full results" : "Start next question"}
               </button>
             </div>
@@ -503,20 +522,20 @@ export default function Home() {
             </div>
           ) : results ? (
             <>
-              <div className={`panel finale ${depth >= 17 ? "queen-reached" : ""}${perfect ? " queen-perfect" : ""}`}>
-                {depth >= 17 ? (
+              <div className={`panel finale ${queenReached ? "queen-reached" : ""}${perfect ? " queen-perfect" : ""}`}>
+                {queenReached ? (
                   <div className="queen-audience">
                     <QueenBee state={perfect ? "perfect" : "revealed"} />
                   </div>
                 ) : <Crown size={42} aria-hidden />}
-                <p className="eyebrow">{perfect ? "👑 A perfect audience" : depth >= 17 ? "👑 You reached the Queen’s Chamber" : `The queen remains ${17 - depth} depth away`}</p>
+                <p className="eyebrow">{perfect ? "👑 A perfect audience" : queenReached ? "👑 You reached the Queen’s Chamber" : `The queen remains ${QUEEN_DEPTH - depth} depth away`}</p>
                 <h2 ref={summary} tabIndex={-1}>{rank}</h2>
                 <p><strong>{score} / {maximum}</strong> honey points</p>
                 {perfect
                   ? <p className="queen-note">Every answer, the hive’s own. The queen receives you herself — crown, wings, attendants and all.</p>
-                  : depth >= 17
+                  : queenReached
                     ? <p className="queen-note">She’s here. You made it all the way down to her.</p>
-                    : <p className="queen-note">Her chamber still glows below you — {17 - depth} depth beyond this run.</p>}
+                    : <p className="queen-note">Her chamber still glows below you — {QUEEN_DEPTH - depth} depth beyond this run.</p>}
                 <p>Ranked by how common each answer is.</p>
                 <button className="primary" onClick={() => void copyScore()}>
                   <Share2 size={18} aria-hidden /> {copied ? "Copied!" : "Copy score"}
@@ -552,9 +571,10 @@ export default function Home() {
           ) : <button className="primary" disabled={busy} onClick={() => void send("start")}>Start question</button>}
         </section>
       )}
-      {descending && (
-        <button type="button" className="descending-overlay" onClick={finishDescending} aria-label="Travelling through the hive — tap to skip">
-          <span className="descending-text">{lastVerdict && lastVerdict.step < 0 ? "BACK TOWARD THE LIGHT…" : depth >= 17 ? "INTO THE QUEEN’S CHAMBER…" : "DEEPER INTO THE HIVE…"}</span>
+      {travelling && (
+        <button type="button" className="descending-overlay" onClick={finishTravel}
+          aria-label={lastVerdict && lastVerdict.step === 0 ? "The hive holds still — tap to continue" : "Travelling through the hive — tap to skip"}>
+          <span className={`descending-text${lastVerdict && lastVerdict.step === 0 ? " holding" : ""}`}>{lastVerdict && lastVerdict.step === 0 ? "THE HIVE HOLDS ITS BREATH…" : queenReached ? "INTO THE QUEEN’S CHAMBER…" : "DEEPER INTO THE HIVE…"}</span>
         </button>
       )}
       <footer>New board at midnight Central · <a href="https://github.com/iesl/protoqa-data">Survey data from ProtoQA</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>

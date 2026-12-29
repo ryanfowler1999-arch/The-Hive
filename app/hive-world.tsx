@@ -6,26 +6,27 @@
  * A Krillion-style vertical place you travel through, drawn entirely with
  * original inline SVG/CSS (no external assets). The world is a 700vh track
  * inside a fixed viewport; the camera is a single translateY driven by the
- * existing game depth (0–21, queen's chamber at >= 17).
+ * existing game depth (0–21, queen's chamber at >= 15; v4 no-backwards).
  *
- * Camera mapping: offset = min(depth, 18) * 33.33vh, so
+ * Camera mapping: offset = min(depth, 16) * 37.5vh, so
  *   depth 0  -> sky / meadow          (viewport centre ~50vh)
- *   depth 3  -> tree + hanging hive   (~150vh)
- *   depth 6  -> outer comb            (~250vh)
- *   depth 9  -> honey stores          (~350vh)
- *   depth 12 -> brood chambers        (~450vh)
- *   depth 15 -> royal jelly           (~550vh)
- *   depth 17 -> queen enters frame    (~617vh, queen centred ~638vh)
- *   depth 18+-> bottom of the world   (queen fully framed)
+ *   depth 3  -> tree + hanging hive   (~163vh)
+ *   depth 5  -> outer comb            (~238vh)
+ *   depth 8  -> honey stores          (~350vh)
+ *   depth 10 -> brood chambers        (~425vh)
+ *   depth 12 -> royal jelly           (~500vh)
+ *   depth 15 -> queen's chamber       (~613vh, queen centred ~638vh)
+ *   depth 16+-> bottom of the world   (queen fully framed)
  */
 
 import { useEffect, useId, useState, type CSSProperties } from "react";
+import { QUEEN_DEPTH } from "./api/hive/depth";
 
 export type QueenState = "glimpse" | "revealed" | "perfect";
 
 export const WORLD_HEIGHT_VH = 700;
-const CAMERA_MAX_DEPTH = 18;
-const VH_PER_DEPTH = (WORLD_HEIGHT_VH - 100) / CAMERA_MAX_DEPTH; // 33.33
+const CAMERA_MAX_DEPTH = 16;
+const VH_PER_DEPTH = (WORLD_HEIGHT_VH - 100) / CAMERA_MAX_DEPTH; // 37.5
 
 export function cameraOffsetVh(depth: number) {
   return Math.min(Math.max(depth, 0), CAMERA_MAX_DEPTH) * VH_PER_DEPTH;
@@ -40,11 +41,11 @@ function rand(i: number, salt: number) {
 const markers = [
   { depth: 0, text: "the meadow — mind the guards" },
   { depth: 3, text: "the hive entrance. no knocking." },
-  { depth: 6, text: "outer comb — wax, still warm" },
-  { depth: 9, text: "honey stores. a bee makes ~1/12 tsp in her life" },
-  { depth: 12, text: "brood chambers — shh, they're dreaming" },
-  { depth: 15, text: "royal jelly. only for the queen." },
-  { depth: 17, text: "the queen is here" },
+  { depth: 5, text: "outer comb — wax, still warm" },
+  { depth: 8, text: "honey stores. a bee makes ~1/12 tsp in her life" },
+  { depth: 10, text: "brood chambers — shh, they're dreaming" },
+  { depth: 12, text: "royal jelly. only for the queen." },
+  { depth: 15, text: "the queen is here" },
 ];
 
 /* ------------------------------------------------------------------ bees */
@@ -70,8 +71,8 @@ function BeeSilhouette({ style, flip = false, tone = "#2c1a0d" }: {
 /**
  * The queen herself: larger than any worker, long tapered abdomen, crown,
  * translucent veined wings, attendants at her sides. States:
- *  - glimpse:  dark silhouette in golden glow (approaching, depth 12–16)
- *  - revealed: fully lit (depth >= 17, and results when reached)
+ *  - glimpse:  dark silhouette in golden glow (approaching, depth 10–14)
+ *  - revealed: fully lit (depth >= QUEEN_DEPTH=15, and results when reached)
  *  - perfect:  audience — bigger, rotating golden rays, attendants bowing
  */
 export function QueenBee({ state, attendants = true, className = "" }: {
@@ -585,7 +586,7 @@ export function HiveWorld({ cameraDepth, depth, perfect, reduced, transitionMs }
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
 
-  const queenState: QueenState = perfect ? "perfect" : depth >= 17 ? "revealed" : "glimpse";
+  const queenState: QueenState = perfect ? "perfect" : depth >= QUEEN_DEPTH ? "revealed" : "glimpse";
   const darkness = Math.min(1, Math.max(0, cameraDepth / 21));
   const rays = Math.max(0, 1 - cameraDepth / 7);
 

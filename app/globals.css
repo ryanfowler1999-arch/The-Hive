@@ -234,17 +234,16 @@ footer a { color: inherit; }
   animation: verdict-arrival 500ms ease-out both;
 }
 .verdict span { color: var(--ink); font-weight: 400; }
-.verdict.wrong-hive { animation-name: verdict-recoil; }
+/* Wrong Hive: no recoil, no travel — the verdict settles in place, still. */
+.verdict.wrong-hive { animation-name: verdict-hold; }
 .depth-step { opacity: .85; font-size: .85em; }
 @keyframes verdict-arrival {
   from { opacity: .35; transform: translateY(.7rem) scale(.88); }
   to { opacity: 1; transform: none; }
 }
-@keyframes verdict-recoil {
-  0% { transform: translateX(-.5rem); }
-  25% { transform: translateX(.5rem); }
-  55% { transform: translateX(-.25rem); }
-  100% { transform: none; }
+@keyframes verdict-hold {
+  from { opacity: .35; transform: scale(.96); }
+  to { opacity: 1; transform: none; }
 }
 
 .playfield {
@@ -580,7 +579,9 @@ footer a { color: inherit; }
 
 /* ------------------------------------------------- between-prompt travel
    Transparent on purpose: the camera moving through the world is the show.
-   The pill just names the journey. Tap anywhere to skip. */
+   The pill just names the journey. Tap anywhere to skip. After a wrong
+   answer the camera holds exactly still (.holding): the pill fades in
+   without the downward push, and nothing in the world moves. */
 .descending-overlay {
   position: fixed;
   inset: 0;
@@ -608,10 +609,17 @@ footer a { color: inherit; }
   text-shadow: 0 0 24px rgba(255, 170, 50, .8);
   animation: descending-push 900ms cubic-bezier(.2,.75,.25,1) both;
 }
+/* Held breath: fade only — no push, no drift, matching the still camera. */
+.descending-text.holding { animation: holding-breath 900ms ease-in-out both; }
 @keyframes descending-push {
   from { transform: translateY(1rem) scale(.94); opacity: 0; }
   25% { opacity: 1; }
   to { transform: translateY(0) scale(1.04); opacity: 1; }
+}
+@keyframes holding-breath {
+  from { opacity: 0; }
+  30% { opacity: 1; }
+  to { opacity: .92; }
 }
 
 /* ------------------------------------------------------------ bee buddy */

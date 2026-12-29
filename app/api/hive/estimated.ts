@@ -1,4 +1,4 @@
-// LLM-estimated boards (v3 difficulty pass, Dec 28, 2026) — 27 boards / 189 prompts.
+// LLM-estimated boards (v4 pop-culture pass, Dec 28, 2026) — 27 boards / 189 prompts.
 //
 // Provenance: prompts and answer distributions are LLM-generated estimates
 // of what a US audience would most commonly say (Krillion-style
@@ -12,7 +12,17 @@
 // clusters per prompt, generous aliases, and a difficulty ramp inside every
 // board (Q1-2 medium, Q3-5 hard, Q6-7 hardest; top share non-increasing
 // across the seven questions). Enforced by scripts/validate-boards.mjs.
-// See docs-estimated-boards-qa.md for rationale, examples, and risks.
+//
+// v4 topic mix (Ryan: questions "a bit odd, not super easy" — more
+// celebrities, sports, current events): 81 of the 189 estimated prompts
+// (3 per board) were replaced with celebrity / sports / movies-TV / music /
+// games / current-life (streaming, phones, social media) prompts, taking
+// those categories from ~10/210 prompts overall to 91/210 (~43%). Each
+// replacement keeps its slot's exact top share, so every board's difficulty
+// ramp is unchanged; distributions reuse the board set's existing share
+// patterns for that top. Topics are evergreen (established stars/athletes,
+// no politics, nothing that expires in weeks) and celebrity clusters carry
+// first/last/full-name aliases. See docs-estimated-boards-qa.md.
 import type { BoardData } from "./boards";
 
 export const estimatedBoards: BoardData[] = [
@@ -77,59 +87,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a chore people put off the longest",
+   "prompt": "Name a sport that's way harder than it looks on TV",
    "responses": [
     {
-     "label": "cleaning the bathroom",
+     "label": "golf",
      "count": 33,
      "aliases": [
-      "scrubbing the toilet",
-      "cleaning toilet"
+      "playing golf",
+      "golfing"
      ]
     },
     {
-     "label": "laundry",
+     "label": "gymnastics",
      "count": 22,
      "aliases": [
-      "folding laundry",
-      "washing clothes"
+      "gymnast",
+      "gymnasts"
      ]
     },
     {
-     "label": "dishes",
+     "label": "figure skating",
      "count": 17,
      "aliases": [
-      "washing dishes"
+      "ice skating",
+      "skating"
      ]
     },
     {
-     "label": "vacuuming",
+     "label": "tennis",
      "count": 12,
      "aliases": [
-      "vacuuming floors"
+      "playing tennis",
+      "tennis match"
      ]
     },
     {
-     "label": "yard work",
+     "label": "ice hockey",
      "count": 8,
      "aliases": [
-      "mowing the lawn",
-      "mowing"
+      "hockey",
+      "nhl"
      ]
     },
     {
-     "label": "organizing closets",
+     "label": "baseball",
      "count": 5,
      "aliases": [
-      "cleaning out closet",
-      "decluttering"
+      "hitting a baseball",
+      "mlb"
      ]
     },
     {
-     "label": "dusting",
+     "label": "surfing",
      "count": 3,
      "aliases": [
-      "dusting shelves"
+      "surf",
+      "catching waves"
      ]
     }
    ]
@@ -313,113 +326,123 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name an animal you'd be surprised to find in your backyard",
+   "prompt": "Name a celebrity chef people actually cook from",
    "responses": [
     {
-     "label": "bear",
+     "label": "Gordon Ramsay",
      "count": 23,
      "aliases": [
-      "black bear"
+      "gordon",
+      "ramsay"
      ]
     },
     {
-     "label": "deer",
+     "label": "Martha Stewart",
      "count": 19,
      "aliases": [
-      "doe",
-      "buck"
+      "martha",
+      "stewart"
      ]
     },
     {
-     "label": "fox",
+     "label": "Ina Garten",
      "count": 17,
      "aliases": [
-      "red fox"
+      "ina",
+      "barefoot contessa"
      ]
     },
     {
-     "label": "raccoon",
-     "count": 15,
+     "label": "Ree Drummond",
+     "count": 14,
      "aliases": [
-      "trash panda"
+      "ree",
+      "pioneer woman"
      ]
     },
     {
-     "label": "snake",
+     "label": "Bobby Flay",
      "count": 11,
      "aliases": [
-      "python"
+      "bobby",
+      "flay"
      ]
     },
     {
-     "label": "coyote",
-     "count": 8,
+     "label": "Guy Fieri",
+     "count": 9,
      "aliases": [
-      "wolf"
+      "guy",
+      "fieri"
      ]
     },
     {
-     "label": "opossum",
+     "label": "Jamie Oliver",
      "count": 7,
      "aliases": [
-      "possum"
+      "jamie",
+      "oliver"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something that always seems to be missing from a hotel bathroom",
+   "prompt": "Name something every streaming service does that annoys people",
    "responses": [
     {
-     "label": "toothpaste",
+     "label": "raises prices",
      "count": 21,
      "aliases": [
-      "tooth brush",
-      "toothbrush"
+      "price hikes",
+      "keeps raising the price"
      ]
     },
     {
-     "label": "hair dryer",
+     "label": "removes favorite shows",
      "count": 18,
      "aliases": [
-      "blow dryer"
+      "takes shows away",
+      "shows disappear"
      ]
     },
     {
-     "label": "cotton swabs",
+     "label": "adds ads",
      "count": 16,
      "aliases": [
-      "q tips",
-      "cotton balls"
+      "commercials",
+      "ads on paid plans"
      ]
     },
     {
-     "label": "lotion",
+     "label": "cancels shows early",
      "count": 14,
      "aliases": [
-      "body lotion",
-      "moisturizer"
+      "cancels good shows",
+      "cancelled after one season"
      ]
     },
     {
-     "label": "extra towels",
+     "label": "cracks down on password sharing",
      "count": 12,
      "aliases": [
-      "more towels"
+      "password sharing crackdown",
+      "no sharing passwords"
      ]
     },
     {
-     "label": "conditioner",
+     "label": "autoplay previews",
      "count": 10,
      "aliases": [
-      "shampoo"
+      "autoplays trailers",
+      "loud previews"
      ]
     },
     {
-     "label": "razor",
+     "label": "makes it hard to cancel",
      "count": 9,
      "aliases": [
-      "shaving cream"
+      "hard to cancel",
+      "hidden cancel button"
      ]
     }
    ]
@@ -487,122 +510,123 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a thing that is always broken at work",
+   "prompt": "Name a TV show people rewatch over and over",
    "responses": [
     {
-     "label": "printer",
+     "label": "The Office",
      "count": 32,
      "aliases": [
-      "copier",
-      "office printer"
+      "office",
+      "dunder mifflin"
      ]
     },
     {
-     "label": "coffee machine",
+     "label": "Friends",
      "count": 24,
      "aliases": [
-      "coffee maker",
-      "espresso machine"
+      "friends tv show",
+      "central perk"
      ]
     },
     {
-     "label": "wifi",
+     "label": "Seinfeld",
      "count": 16,
      "aliases": [
-      "internet",
-      "network"
+      "seinfeld show",
+      "jerry seinfeld"
      ]
     },
     {
-     "label": "air conditioning",
+     "label": "Parks and Recreation",
      "count": 11,
      "aliases": [
-      "ac",
-      "heat",
-      "thermostat"
+      "parks and rec",
+      "parks recreation"
      ]
     },
     {
-     "label": "elevator",
+     "label": "Grey's Anatomy",
      "count": 8,
      "aliases": [
-      "lift"
+      "greys anatomy",
+      "grey anatomy"
      ]
     },
     {
-     "label": "vending machine",
+     "label": "Breaking Bad",
      "count": 5,
      "aliases": [
-      "snack machine"
+      "breaking bad show",
+      "walter white show"
      ]
     },
     {
-     "label": "chair",
+     "label": "Gilmore Girls",
      "count": 4,
      "aliases": [
-      "office chair",
-      "desk chair"
+      "gilmore",
+      "stars hollow"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something people splurge on after a raise",
+   "prompt": "Name an athlete even non-fans know",
    "responses": [
     {
-     "label": "vacation",
+     "label": "LeBron James",
      "count": 30,
      "aliases": [
-      "trip",
-      "travel"
+      "lebron",
+      "king james"
      ]
     },
     {
-     "label": "nice dinner",
+     "label": "Michael Jordan",
      "count": 22,
      "aliases": [
-      "fancy dinner",
-      "restaurant"
+      "jordan",
+      "mj"
      ]
     },
     {
-     "label": "new car",
+     "label": "Tom Brady",
      "count": 18,
      "aliases": [
-      "car",
-      "truck"
+      "brady",
+      "tb12"
      ]
     },
     {
-     "label": "clothes",
+     "label": "Serena Williams",
      "count": 12,
      "aliases": [
-      "shoes",
-      "new outfit"
+      "serena",
+      "serena williams tennis"
      ]
     },
     {
-     "label": "house upgrades",
+     "label": "Tiger Woods",
      "count": 8,
      "aliases": [
-      "furniture",
-      "renovation"
+      "tiger",
+      "woods"
      ]
     },
     {
-     "label": "gadgets",
+     "label": "Simone Biles",
      "count": 6,
      "aliases": [
-      "phone",
-      "tv"
+      "simone",
+      "biles"
      ]
     },
     {
-     "label": "savings",
+     "label": "Cristiano Ronaldo",
      "count": 4,
      "aliases": [
-      "investing",
-      "stocks"
+      "ronaldo",
+      "cr7"
      ]
     }
    ]
@@ -729,61 +753,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a place where shoes come off",
+   "prompt": "Name a song everyone at a wedding dances to",
    "responses": [
     {
-     "label": "home",
+     "label": "Cupid Shuffle",
      "count": 24,
      "aliases": [
-      "someones house",
-      "house"
+      "cupid shuffle song",
+      "to the right to the right"
      ]
     },
     {
-     "label": "airport security",
+     "label": "Cha Cha Slide",
      "count": 19,
      "aliases": [
-      "airport",
-      "security line"
+      "cha cha",
+      "cha cha slide song"
      ]
     },
     {
-     "label": "bowling alley",
+     "label": "YMCA",
      "count": 16,
      "aliases": [
-      "bowling"
+      "ymca song",
+      "y m c a"
      ]
     },
     {
-     "label": "beach",
+     "label": "September",
      "count": 14,
      "aliases": [
-      "sand",
-      "pool"
+      "september song",
+      "earth wind and fire september"
      ]
     },
     {
-     "label": "yoga studio",
+     "label": "Dancing Queen",
      "count": 11,
      "aliases": [
-      "yoga class",
-      "gym"
+      "dancing queen abba",
+      "abba dancing queen"
      ]
     },
     {
-     "label": "doctor office",
+     "label": "Uptown Funk",
      "count": 9,
      "aliases": [
-      "exam room",
-      "scale"
+      "uptown funk song",
+      "bruno mars uptown funk"
      ]
     },
     {
-     "label": "temple",
+     "label": "Mr. Brightside",
      "count": 7,
      "aliases": [
-      "mosque",
-      "place of worship"
+      "mr brightside",
+      "mister brightside"
      ]
     }
    ]
@@ -908,62 +933,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason a bike ride gets cut short",
+   "prompt": "Name a famous person people would want as a neighbor",
    "responses": [
     {
-     "label": "flat tire",
+     "label": "Tom Hanks",
      "count": 32,
      "aliases": [
-      "flat",
-      "chain fell off"
+      "hanks",
+      "tom"
      ]
     },
     {
-     "label": "rain",
+     "label": "Dolly Parton",
      "count": 24,
      "aliases": [
-      "storm",
-      "weather"
+      "dolly",
+      "parton"
      ]
     },
     {
-     "label": "sore legs",
+     "label": "Keanu Reeves",
      "count": 16,
      "aliases": [
-      "tired",
-      "hills"
+      "keanu",
+      "reeves"
      ]
     },
     {
-     "label": "getting lost",
+     "label": "Jennifer Aniston",
      "count": 11,
      "aliases": [
-      "lost",
-      "wrong turn"
+      "aniston",
+      "jennifer"
      ]
     },
     {
-     "label": "phone battery died",
+     "label": "Dwayne Johnson",
      "count": 8,
      "aliases": [
-      "dead phone",
-      "no gps"
+      "the rock",
+      "dwayne the rock johnson"
      ]
     },
     {
-     "label": "hungry",
+     "label": "Ryan Reynolds",
      "count": 5,
      "aliases": [
-      "no snacks",
-      "water"
+      "reynolds",
+      "ryan"
      ]
     },
     {
-     "label": "dark",
+     "label": "Mr. Rogers",
      "count": 4,
      "aliases": [
-      "sunset",
-      "no lights"
+      "fred rogers",
+      "mister rogers"
      ]
     }
    ]
@@ -1085,60 +1110,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something that gets harder to open",
+   "prompt": "Name a video game people have played for years without finishing",
    "responses": [
     {
-     "label": "jars",
+     "label": "Skyrim",
      "count": 25,
      "aliases": [
-      "pickle jar",
-      "jar lid"
+      "elder scrolls skyrim",
+      "the elder scrolls v"
      ]
     },
     {
-     "label": "plastic packaging",
+     "label": "Grand Theft Auto V",
      "count": 20,
      "aliases": [
-      "clamshell packaging",
-      "plastic wrap"
+      "gta v",
+      "gta 5"
      ]
     },
     {
-     "label": "childproof caps",
+     "label": "Minecraft",
      "count": 17,
      "aliases": [
-      "medicine bottles",
-      "pill bottles"
+      "minecraft game",
+      "crafting game"
      ]
     },
     {
-     "label": "paint cans",
+     "label": "Zelda: Breath of the Wild",
      "count": 15,
      "aliases": [
-      "paint can lid"
+      "breath of the wild",
+      "botw"
      ]
     },
     {
-     "label": "frozen zipper",
+     "label": "The Witcher 3",
      "count": 11,
      "aliases": [
-      "stuck zipper",
-      "zipper"
+      "witcher 3",
+      "witcher"
      ]
     },
     {
-     "label": "envelope",
+     "label": "Red Dead Redemption 2",
      "count": 7,
      "aliases": [
-      "sealed envelope"
+      "red dead 2",
+      "rdr2"
      ]
     },
     {
-     "label": "stuck window",
+     "label": "Elden Ring",
      "count": 5,
      "aliases": [
-      "window painted shut",
-      "door"
+      "elden ring game",
+      "elden"
      ]
     }
    ]
@@ -1204,62 +1231,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something people do at a rest stop",
+   "prompt": "Name a sport you'd only watch during the Olympics",
    "responses": [
     {
-     "label": "bathroom",
+     "label": "gymnastics",
      "count": 21,
      "aliases": [
-      "restroom",
-      "pee break"
+      "gymnast",
+      "gymnasts"
      ]
     },
     {
-     "label": "stretch legs",
+     "label": "figure skating",
      "count": 18,
      "aliases": [
-      "stretch",
-      "walk around"
+      "ice skating",
+      "skating"
      ]
     },
     {
-     "label": "buy snacks",
+     "label": "swimming",
      "count": 16,
      "aliases": [
-      "snacks",
-      "coffee"
+      "swim races",
+      "olympic swimming"
      ]
     },
     {
-     "label": "check map",
+     "label": "curling",
      "count": 14,
      "aliases": [
-      "gps",
-      "route check"
+      "curling stones",
+      "shuffleboard on ice"
      ]
     },
     {
-     "label": "let dog out",
+     "label": "track and field",
      "count": 12,
      "aliases": [
-      "dog break",
-      "pet relief"
+      "track",
+      "sprinting"
      ]
     },
     {
-     "label": "nap",
+     "label": "diving",
      "count": 10,
      "aliases": [
-      "power nap",
-      "sleep"
+      "platform diving",
+      "springboard diving"
      ]
     },
     {
-     "label": "vending machine",
+     "label": "volleyball",
      "count": 9,
      "aliases": [
-      "vending snacks",
-      "drinks"
+      "beach volleyball",
+      "indoor volleyball"
      ]
     }
    ]
@@ -1379,59 +1406,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a place where you always lose track of time",
+   "prompt": "Name an app people open first thing in the morning",
    "responses": [
     {
-     "label": "casino",
+     "label": "Instagram",
      "count": 30,
      "aliases": [
-      "slot machines"
+      "insta",
+      "ig"
      ]
     },
     {
-     "label": "bookstore",
+     "label": "TikTok",
      "count": 22,
      "aliases": [
-      "book shop",
-      "library"
+      "tik tok",
+      "tiktok app"
      ]
     },
     {
-     "label": "social media",
+     "label": "email",
      "count": 18,
      "aliases": [
-      "scrolling",
-      "phone"
+      "gmail",
+      "inbox"
      ]
     },
     {
-     "label": "shower",
+     "label": "weather app",
      "count": 12,
      "aliases": [
-      "hot shower"
+      "weather",
+      "forecast"
      ]
     },
     {
-     "label": "big box store",
+     "label": "Facebook",
      "count": 8,
      "aliases": [
-      "store",
-      "shopping",
-      "target run"
+      "facebook app",
+      "fb"
      ]
     },
     {
-     "label": "video games",
+     "label": "news app",
      "count": 6,
      "aliases": [
-      "gaming"
+      "news",
+      "headlines"
      ]
     },
     {
-     "label": "garden",
+     "label": "text messages",
      "count": 4,
      "aliases": [
-      "gardening"
+      "texts",
+      "messages"
      ]
     }
    ]
@@ -1551,116 +1581,123 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something people pretend to understand",
+   "prompt": "Name a movie villain people secretly root for",
    "responses": [
     {
-     "label": "wine",
+     "label": "Darth Vader",
      "count": 23,
      "aliases": [
-      "wine tasting"
+      "vader",
+      "anakin"
      ]
     },
     {
-     "label": "taxes",
+     "label": "the Joker",
      "count": 19,
      "aliases": [
-      "tax forms"
+      "joker",
+      "arthur fleck"
      ]
     },
     {
-     "label": "art",
+     "label": "Thanos",
      "count": 17,
      "aliases": [
-      "modern art",
-      "abstract art"
+      "thanos marvel",
+      "mad titan"
      ]
     },
     {
-     "label": "cryptocurrency",
-     "count": 15,
+     "label": "Loki",
+     "count": 14,
      "aliases": [
-      "crypto",
-      "bitcoin"
+      "loki marvel",
+      "god of mischief"
      ]
     },
     {
-     "label": "car repairs",
+     "label": "Magneto",
      "count": 11,
      "aliases": [
-      "mechanic talk"
+      "magneto x-men",
+      "erik lehnsherr"
      ]
     },
     {
-     "label": "opera",
-     "count": 8,
+     "label": "Hannibal Lecter",
+     "count": 9,
      "aliases": [
-      "classical music"
+      "hannibal",
+      "lecter"
      ]
     },
     {
-     "label": "stock market",
+     "label": "Cruella de Vil",
      "count": 7,
      "aliases": [
-      "stocks",
-      "investing"
+      "cruella",
+      "cruella deville"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a thing that gets harder as you get older",
+   "prompt": "Name a talk show host people grew up watching",
    "responses": [
     {
-     "label": "getting up off the floor",
+     "label": "Oprah Winfrey",
      "count": 21,
      "aliases": [
-      "standing up",
-      "knees"
+      "oprah",
+      "winfrey"
      ]
     },
     {
-     "label": "reading small print",
+     "label": "Johnny Carson",
      "count": 18,
      "aliases": [
-      "small text",
-      "menus"
+      "carson",
+      "johnny"
      ]
     },
     {
-     "label": "staying up late",
+     "label": "Jay Leno",
      "count": 16,
      "aliases": [
-      "all nighter"
+      "leno",
+      "jay"
      ]
     },
     {
-     "label": "remembering names",
+     "label": "David Letterman",
      "count": 14,
      "aliases": [
-      "names"
+      "letterman",
+      "dave letterman"
      ]
     },
     {
-     "label": "recovering from a workout",
+     "label": "Conan O'Brien",
      "count": 12,
      "aliases": [
-      "soreness",
-      "hangover"
+      "conan",
+      "obrien"
      ]
     },
     {
-     "label": "learning technology",
+     "label": "Ellen DeGeneres",
      "count": 10,
      "aliases": [
-      "new phone",
-      "computers"
+      "ellen",
+      "degeneres"
      ]
     },
     {
-     "label": "sleeping through the night",
+     "label": "Jimmy Fallon",
      "count": 9,
      "aliases": [
-      "sleep"
+      "fallon",
+      "jimmy"
      ]
     }
    ]
@@ -1788,119 +1825,123 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a job where a uniform matters most",
+   "prompt": "Name a team sport kids sign up for first",
    "responses": [
     {
-     "label": "pilot",
+     "label": "soccer",
      "count": 30,
      "aliases": [
-      "airline pilot"
+      "youth soccer",
+      "little kid soccer"
      ]
     },
     {
-     "label": "surgeon",
+     "label": "baseball",
      "count": 22,
      "aliases": [
-      "doctor",
-      "scrubs"
+      "t-ball",
+      "tee ball"
      ]
     },
     {
-     "label": "firefighter",
+     "label": "basketball",
      "count": 18,
      "aliases": [
-      "fireman",
-      "gear"
+      "youth basketball",
+      "hoops"
      ]
     },
     {
-     "label": "police officer",
+     "label": "football",
      "count": 12,
      "aliases": [
-      "cop",
-      "police"
+      "youth football",
+      "pee wee football"
      ]
     },
     {
-     "label": "chef",
+     "label": "swimming",
      "count": 8,
      "aliases": [
-      "cook",
-      "chef whites"
+      "swim team",
+      "swim lessons"
      ]
     },
     {
-     "label": "referee",
+     "label": "gymnastics",
      "count": 6,
      "aliases": [
-      "umpire"
+      "gymnastics class",
+      "tumbling"
      ]
     },
     {
-     "label": "flight attendant",
+     "label": "hockey",
      "count": 4,
      "aliases": [
-      "stewardess"
+      "youth hockey",
+      "ice hockey"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something people whisper about at work",
+   "prompt": "Name a show people binge in one weekend",
    "responses": [
     {
-     "label": "layoffs",
+     "label": "Stranger Things",
      "count": 27,
      "aliases": [
-      "job cuts",
-      "firings"
+      "stranger things show",
+      "eleven show"
      ]
     },
     {
-     "label": "salary",
+     "label": "Breaking Bad",
      "count": 22,
      "aliases": [
-      "pay",
-      "raises"
+      "walter white show",
+      "heisenberg"
      ]
     },
     {
-     "label": "boss",
+     "label": "Wednesday",
      "count": 18,
      "aliases": [
-      "manager",
-      "supervisor"
+      "wednesday addams show",
+      "wednesday netflix"
      ]
     },
     {
-     "label": "coworker drama",
+     "label": "The Office",
      "count": 13,
      "aliases": [
-      "drama",
-      "gossip"
+      "office",
+      "dunder mifflin"
      ]
     },
     {
-     "label": "promotions",
+     "label": "Game of Thrones",
      "count": 9,
      "aliases": [
-      "who got promoted"
+      "got",
+      "thrones"
      ]
     },
     {
-     "label": "secret project",
+     "label": "Bridgerton",
      "count": 6,
      "aliases": [
-      "reorg",
-      "restructuring"
+      "bridgerton show",
+      "bridgerton netflix"
      ]
     },
     {
-     "label": "quitting",
+     "label": "Squid Game",
      "count": 5,
      "aliases": [
-      "job hunt",
-      "new job"
+      "squid game show",
+      "squidgame"
      ]
     }
    ]
@@ -1968,60 +2009,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something that makes a small apartment feel bigger",
+   "prompt": "Name a musician who is also a decent actor",
    "responses": [
     {
-     "label": "mirrors",
+     "label": "Lady Gaga",
      "count": 23,
      "aliases": [
-      "mirror"
+      "gaga",
+      "stefani germanotta"
      ]
     },
     {
-     "label": "natural light",
+     "label": "Justin Timberlake",
      "count": 19,
      "aliases": [
-      "windows",
-      "sunlight"
+      "timberlake",
+      "jt"
      ]
     },
     {
-     "label": "light paint",
+     "label": "Jennifer Lopez",
      "count": 17,
      "aliases": [
-      "white walls",
-      "paint"
+      "jlo",
+      "jennifer"
      ]
     },
     {
-     "label": "decluttering",
+     "label": "Beyoncé",
      "count": 14,
      "aliases": [
-      "less stuff",
-      "minimal furniture"
+      "beyonce",
+      "queen bey"
      ]
     },
     {
-     "label": "tall shelves",
+     "label": "Harry Styles",
      "count": 11,
      "aliases": [
-      "vertical storage",
-      "shelving"
+      "harry",
+      "styles"
      ]
     },
     {
-     "label": "plants",
+     "label": "Ice Cube",
      "count": 9,
      "aliases": [
-      "houseplants"
+      "ice cube rapper",
+      "cube"
      ]
     },
     {
-     "label": "open layout",
+     "label": "Dolly Parton",
      "count": 7,
      "aliases": [
-      "no walls",
-      "open floor plan"
+      "dolly",
+      "parton"
      ]
     }
    ]
@@ -2272,121 +2315,123 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something people do with a broken umbrella",
+   "prompt": "Name something fans do when their team loses a big game",
    "responses": [
     {
-     "label": "throw it away",
+     "label": "turn off the TV",
      "count": 28,
      "aliases": [
-      "trash",
-      "toss it"
+      "shut off the tv",
+      "stop watching"
      ]
     },
     {
-     "label": "leave it by door",
+     "label": "complain online",
      "count": 22,
      "aliases": [
-      "forget it",
-      "entryway"
+      "rant online",
+      "post about it"
      ]
     },
     {
-     "label": "keep using anyway",
+     "label": "blame the refs",
      "count": 17,
      "aliases": [
-      "use broken",
-      "one side flaps"
+      "blame referees",
+      "refs rigged it"
      ]
     },
     {
-     "label": "fix with tape",
+     "label": "have a drink",
      "count": 13,
      "aliases": [
-      "tape repair",
-      "duct tape"
+      "drink",
+      "drown sorrows"
      ]
     },
     {
-     "label": "turn into costume",
+     "label": "go silent",
      "count": 9,
      "aliases": [
-      "craft project",
-      "costume prop"
+      "sit in silence",
+      "stare at the wall"
      ]
     },
     {
-     "label": "donate",
+     "label": "throw the remote",
      "count": 6,
      "aliases": [
-      "give away"
+      "throw things",
+      "break the remote"
      ]
     },
     {
-     "label": "use as cane",
+     "label": "say it was rigged",
      "count": 5,
      "aliases": [
-      "walking stick",
-      "sword fighting"
+      "call it rigged",
+      "rigged game"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a thing that is always out of stock",
+   "prompt": "Name a phone feature people pay for but never use",
    "responses": [
     {
-     "label": "toilet paper in a storm",
+     "label": "extra storage",
      "count": 25,
      "aliases": [
-      "toilet paper",
-      "panic buying"
+      "more storage",
+      "bigger storage"
      ]
     },
     {
-     "label": "eggs during shortage",
+     "label": "pro camera mode",
      "count": 20,
      "aliases": [
-      "eggs"
+      "camera pro mode",
+      "manual camera settings"
      ]
     },
     {
-     "label": "popular toy at Christmas",
+     "label": "wireless charging",
      "count": 17,
      "aliases": [
-      "hot toy",
-      "holiday toy"
+      "qi charging",
+      "charging pad"
      ]
     },
     {
-     "label": "hand sanitizer",
+     "label": "5G",
      "count": 15,
      "aliases": [
-      "sanitizer",
-      "wipes"
+      "five g",
+      "5g plan"
      ]
     },
     {
-     "label": "lumber",
+     "label": "AI assistant",
      "count": 11,
      "aliases": [
-      "plywood",
-      "building supplies"
+      "voice assistant",
+      "phone ai"
      ]
     },
     {
-     "label": "your size in shoes",
+     "label": "satellite SOS",
      "count": 7,
      "aliases": [
-      "shoe size",
-      "sizes"
+      "satellite messaging",
+      "emergency sos"
      ]
     },
     {
-     "label": "concert tickets",
+     "label": "stylus",
      "count": 5,
      "aliases": [
-      "tickets",
-      "sold out shows"
+      "phone pen",
+      "s pen"
      ]
     }
    ]
@@ -2453,63 +2498,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something people do with a parking ticket",
+   "prompt": "Name a movie ending people still argue about",
    "responses": [
     {
-     "label": "pay it",
+     "label": "Inception",
      "count": 20,
      "aliases": [
-      "pay online",
-      "pay the fine"
+      "inception ending",
+      "spinning top"
      ]
     },
     {
-     "label": "contest it",
+     "label": "Titanic",
      "count": 17,
      "aliases": [
-      "fight it",
-      "appeal",
-      "court"
+      "titanic door",
+      "room on the door"
      ]
     },
     {
-     "label": "forget it in glove box",
+     "label": "Shutter Island",
      "count": 15,
      "aliases": [
-      "forget it",
-      "lose it"
+      "shutter island ending",
+      "dicaprio island"
      ]
     },
     {
-     "label": "ignore it",
+     "label": "La La Land",
      "count": 14,
      "aliases": [
-      "ignore hoping it goes away",
-      "do nothing"
+      "la la land ending",
+      "lalaland"
      ]
     },
     {
-     "label": "pay late with fees",
+     "label": "Gone Girl",
      "count": 12,
      "aliases": [
-      "late fees",
-      "pay late"
+      "gone girl ending",
+      "amy dunne"
      ]
     },
     {
-     "label": "ask friends for advice",
+     "label": "Avengers: Endgame",
      "count": 11,
      "aliases": [
-      "ask around",
-      "advice"
+      "endgame",
+      "avengers endgame ending"
      ]
     },
     {
-     "label": "frame the first one",
+     "label": "No Country for Old Men",
      "count": 11,
      "aliases": [
-      "frame it",
-      "keep as souvenir"
+      "no country",
+      "no country ending"
      ]
     }
    ]
@@ -2517,59 +2561,62 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name something you'd find in a teacher's desk drawer",
+   "prompt": "Name a sport where the crowd gets loudest",
    "responses": [
     {
-     "label": "pens",
+     "label": "football",
      "count": 34,
      "aliases": [
-      "markers",
-      "red pen"
+      "nfl",
+      "american football"
      ]
     },
     {
-     "label": "candy",
-     "count": 22,
+     "label": "soccer",
+     "count": 24,
      "aliases": [
-      "mints",
-      "gum"
+      "world cup soccer",
+      "futbol"
      ]
     },
     {
-     "label": "sticky notes",
-     "count": 17,
+     "label": "basketball",
+     "count": 15,
      "aliases": [
-      "post its",
-      "sticky note"
+      "nba",
+      "college basketball"
      ]
     },
     {
-     "label": "paper clips",
-     "count": 12,
+     "label": "hockey",
+     "count": 11,
      "aliases": [
-      "rubber bands",
-      "tape"
+      "ice hockey",
+      "nhl"
      ]
     },
     {
-     "label": "hand sanitizer",
-     "count": 8,
+     "label": "baseball",
+     "count": 7,
      "aliases": [
-      "lotion"
+      "mlb",
+      "world series"
      ]
     },
     {
-     "label": "spare change",
+     "label": "auto racing",
+     "count": 5,
+     "aliases": [
+      "nascar",
+      "racing"
+     ]
+    },
+    {
+     "label": "tennis",
      "count": 4,
      "aliases": [
-      "coins"
-     ]
-    },
-    {
-     "label": "confiscated toys",
-     "count": 3,
-     "aliases": [
-      "confiscated phone"
+      "tennis match",
+      "wimbledon"
      ]
     }
    ]
@@ -2751,56 +2798,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something people collect but never use",
+   "prompt": "Name a celebrity who is famous for being kind to fans",
    "responses": [
     {
-     "label": "candles",
+     "label": "Keanu Reeves",
      "count": 26,
      "aliases": [
-      "fancy candles"
+      "keanu",
+      "reeves"
      ]
     },
     {
-     "label": "notebooks",
+     "label": "Tom Hanks",
      "count": 20,
      "aliases": [
-      "journals",
-      "blank notebooks"
+      "hanks",
+      "tom"
      ]
     },
     {
-     "label": "mugs",
+     "label": "Dolly Parton",
      "count": 17,
      "aliases": [
-      "coffee mugs"
+      "dolly",
+      "parton"
      ]
     },
     {
-     "label": "stickers",
+     "label": "Taylor Swift",
      "count": 15,
      "aliases": [
-      "sticker collection"
+      "taylor",
+      "swift"
      ]
     },
     {
-     "label": "tote bags",
+     "label": "Dwayne Johnson",
      "count": 11,
      "aliases": [
-      "reusable bags"
+      "the rock",
+      "dwayne the rock johnson"
      ]
     },
     {
-     "label": "hot sauce",
+     "label": "Hugh Jackman",
      "count": 7,
      "aliases": [
-      "sauces"
+      "hugh",
+      "jackman"
      ]
     },
     {
-     "label": "wine",
+     "label": "Jennifer Lawrence",
      "count": 4,
      "aliases": [
-      "bottles of wine"
+      "jlaw",
+      "lawrence"
      ]
     }
    ]
@@ -2864,58 +2917,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something that expires before you finish it",
+   "prompt": "Name a party game that gets people yelling",
    "responses": [
     {
-     "label": "milk",
+     "label": "Uno",
      "count": 20,
      "aliases": [
-      "gallon of milk"
+      "uno cards",
+      "draw four"
      ]
     },
     {
-     "label": "bread",
+     "label": "charades",
      "count": 17,
      "aliases": [
-      "loaf of bread"
+      "charade",
+      "acting game"
      ]
     },
     {
-     "label": "salad greens",
+     "label": "Pictionary",
      "count": 15,
      "aliases": [
-      "lettuce",
-      "spinach",
-      "bagged salad"
+      "pictionary game",
+      "drawing game"
      ]
     },
     {
-     "label": "berries",
+     "label": "Cards Against Humanity",
      "count": 14,
      "aliases": [
-      "strawberries",
-      "blueberries"
+      "cards against humanity game",
+      "cah"
      ]
     },
     {
-     "label": "leftovers",
+     "label": "Mario Kart",
      "count": 12,
      "aliases": [
-      "takeout leftovers"
+      "mario kart game",
+      "kart racing"
      ]
     },
     {
-     "label": "yogurt",
+     "label": "Jackbox games",
      "count": 11,
      "aliases": [
-      "greek yogurt"
+      "jackbox",
+      "quiplash"
      ]
     },
     {
-     "label": "juice",
+     "label": "Werewolf",
      "count": 11,
      "aliases": [
-      "orange juice"
+      "mafia game",
+      "werewolf game"
      ]
     }
    ]
@@ -2923,61 +2980,62 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name something you'd find under a car seat",
+   "prompt": "Name a singer everyone knows at least one song by",
    "responses": [
     {
-     "label": "french fries",
+     "label": "Taylor Swift",
      "count": 35,
      "aliases": [
-      "fries",
-      "old fries"
+      "taylor",
+      "swift"
      ]
     },
     {
-     "label": "coins",
+     "label": "Michael Jackson",
      "count": 23,
      "aliases": [
-      "change",
-      "quarters"
+      "michael",
+      "king of pop"
      ]
     },
     {
-     "label": "water bottle",
+     "label": "Beyoncé",
      "count": 16,
      "aliases": [
-      "empty bottle",
-      "bottle"
+      "beyonce",
+      "queen bey"
      ]
     },
     {
-     "label": "sunglasses",
+     "label": "Elvis Presley",
      "count": 11,
      "aliases": [
-      "shades"
+      "elvis",
+      "presley"
      ]
     },
     {
-     "label": "receipts",
+     "label": "Madonna",
      "count": 7,
      "aliases": [
-      "old receipts",
-      "paper"
+      "madonna singer",
+      "material girl"
      ]
     },
     {
-     "label": "toys",
+     "label": "Whitney Houston",
      "count": 5,
      "aliases": [
-      "kid toys",
-      "crayons"
+      "whitney",
+      "houston"
      ]
     },
     {
-     "label": "phone charger",
+     "label": "Adele",
      "count": 3,
      "aliases": [
-      "cable",
-      "cord"
+      "adele singer",
+      "adele adkins"
      ]
     }
    ]
@@ -3105,59 +3163,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a thing people do to look busy at work",
+   "prompt": "Name something people do when the wifi goes down",
    "responses": [
     {
-     "label": "type fast",
+     "label": "restart the router",
      "count": 28,
      "aliases": [
-      "typing",
-      "keyboard"
+      "unplug the router",
+      "reboot router"
      ]
     },
     {
-     "label": "walk with papers",
+     "label": "complain",
      "count": 22,
      "aliases": [
-      "carry folder",
-      "walk fast"
+      "whine about it",
+      "freak out"
      ]
     },
     {
-     "label": "stare at spreadsheet",
+     "label": "switch to phone data",
      "count": 17,
      "aliases": [
-      "spreadsheet",
-      "screen"
+      "use mobile data",
+      "turn off wifi on phone"
      ]
     },
     {
-     "label": "wear headphones",
+     "label": "unplug everything",
      "count": 13,
      "aliases": [
-      "headphones on"
+      "unplug the modem",
+      "reset everything"
      ]
     },
     {
-     "label": "sigh loudly",
+     "label": "call the internet provider",
      "count": 9,
      "aliases": [
-      "sighing",
-      "complain about workload"
+      "call isp",
+      "call support"
      ]
     },
     {
-     "label": "schedule fake meeting",
+     "label": "go outside",
      "count": 6,
      "aliases": [
-      "calendar block"
+      "touch grass",
+      "take a walk"
      ]
     },
     {
-     "label": "carry coffee",
+     "label": "stare at the router lights",
      "count": 5,
      "aliases": [
-      "coffee run"
+      "watch the lights blink",
+      "check the lights"
      ]
     }
    ]
@@ -3221,60 +3282,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a place where you hear your name called",
+   "prompt": "Name an Olympic event people don't understand the scoring of",
    "responses": [
     {
-     "label": "doctor waiting room",
+     "label": "figure skating",
      "count": 23,
      "aliases": [
-      "waiting room",
-      "clinic"
+      "ice skating",
+      "skating"
      ]
     },
     {
-     "label": "coffee shop",
+     "label": "gymnastics",
      "count": 19,
      "aliases": [
-      "coffee counter",
-      "order pickup"
+      "gymnast",
+      "gymnasts"
      ]
     },
     {
-     "label": "airport gate",
+     "label": "diving",
      "count": 17,
      "aliases": [
-      "gate",
-      "boarding"
+      "platform diving",
+      "springboard diving"
      ]
     },
     {
-     "label": "classroom",
+     "label": "dressage",
      "count": 14,
      "aliases": [
-      "roll call",
-      "school"
+      "equestrian",
+      "horse dancing"
      ]
     },
     {
-     "label": "dmv",
+     "label": "synchronized swimming",
      "count": 11,
      "aliases": [
-      "license office"
+      "artistic swimming",
+      "synchro"
      ]
     },
     {
-     "label": "restaurant host stand",
+     "label": "skateboarding",
      "count": 9,
      "aliases": [
-      "host stand",
-      "table ready"
+      "skateboard",
+      "olympic skateboarding"
      ]
     },
     {
-     "label": "pharmacy",
+     "label": "fencing",
      "count": 7,
      "aliases": [
-      "prescription pickup"
+      "fencing matches",
+      "epee"
      ]
     }
    ]
@@ -3343,122 +3406,123 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name something you'd hear in a hardware store",
+   "prompt": "Name a movie people watch every Christmas",
    "responses": [
     {
-     "label": "asking where things are",
+     "label": "Home Alone",
      "count": 34,
      "aliases": [
-      "directions",
-      "aisle help",
-      "where is it",
-      "asking for help"
+      "home alone movie",
+      "kevin mccallister"
      ]
     },
     {
-     "label": "project advice",
+     "label": "Elf",
      "count": 24,
      "aliases": [
-      "how to fix it",
-      "advice"
+      "elf movie",
+      "buddy the elf"
      ]
     },
     {
-     "label": "key cutting machine",
+     "label": "National Lampoon's Christmas Vacation",
      "count": 15,
      "aliases": [
-      "key machine",
-      "keys"
+      "christmas vacation",
+      "griswold christmas"
      ]
     },
     {
-     "label": "paint mixing",
+     "label": "A Christmas Story",
      "count": 11,
      "aliases": [
-      "paint counter",
-      "color matching"
+      "christmas story",
+      "ralphie"
      ]
     },
     {
-     "label": "lumber cutting",
+     "label": "It's a Wonderful Life",
      "count": 7,
      "aliases": [
-      "saw",
-      "cutting wood"
+      "wonderful life",
+      "george bailey"
      ]
     },
     {
-     "label": "beeping forklift",
+     "label": "Die Hard",
      "count": 5,
      "aliases": [
-      "forklift"
+      "die hard movie",
+      "john mcclane"
      ]
     },
     {
-     "label": "dog on leash",
+     "label": "The Grinch",
      "count": 4,
      "aliases": [
-      "store dog"
+      "grinch",
+      "how the grinch stole christmas"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a reason a campfire story gets interrupted",
+   "prompt": "Name an actor people will watch in anything",
    "responses": [
     {
-     "label": "bathroom break",
+     "label": "Tom Hanks",
      "count": 32,
      "aliases": [
-      "pee break",
-      "restroom"
+      "hanks",
+      "tom"
      ]
     },
     {
-     "label": "marshmallow fell in fire",
+     "label": "Meryl Streep",
      "count": 24,
      "aliases": [
-      "burnt marshmallow",
-      "smore disaster"
+      "meryl",
+      "streep"
      ]
     },
     {
-     "label": "scary noise",
+     "label": "Denzel Washington",
      "count": 16,
      "aliases": [
-      "noise in woods",
-      "animal sound"
+      "denzel",
+      "washington"
      ]
     },
     {
-     "label": "phone ringing",
+     "label": "Leonardo DiCaprio",
      "count": 11,
      "aliases": [
-      "phone call",
-      "text"
+      "dicaprio",
+      "leo"
      ]
     },
     {
-     "label": "rain starting",
+     "label": "Julia Roberts",
      "count": 8,
      "aliases": [
-      "drizzle",
-      "weather"
+      "julia",
+      "roberts"
      ]
     },
     {
-     "label": "kid falling asleep",
+     "label": "Morgan Freeman",
      "count": 5,
      "aliases": [
-      "sleepy kid"
+      "morgan",
+      "freeman"
      ]
     },
     {
-     "label": "argument about details",
+     "label": "Keanu Reeves",
      "count": 4,
      "aliases": [
-      "fact checking",
-      "corrections"
+      "keanu",
+      "reeves"
      ]
     }
    ]
@@ -3708,61 +3772,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something people keep in a nightstand",
+   "prompt": "Name something people post online that nobody asked for",
    "responses": [
     {
-     "label": "book",
+     "label": "food photos",
      "count": 20,
      "aliases": [
-      "novel",
-      "reading book"
+      "pictures of food",
+      "meal pics"
      ]
     },
     {
-     "label": "glasses",
+     "label": "gym selfies",
      "count": 17,
      "aliases": [
-      "reading glasses",
-      "eyeglasses"
+      "workout selfies",
+      "mirror selfies"
      ]
     },
     {
-     "label": "phone charger",
+     "label": "vacation photos",
      "count": 15,
      "aliases": [
-      "cable",
-      "charger"
+      "travel pics",
+      "beach photos"
      ]
     },
     {
-     "label": "water glass",
+     "label": "baby photos",
      "count": 14,
      "aliases": [
-      "water bottle",
-      "glass of water"
+      "kid photos",
+      "baby pics"
      ]
     },
     {
-     "label": "tissues",
+     "label": "hot takes",
      "count": 12,
      "aliases": [
-      "tissue box"
+      "opinions",
+      "rants"
      ]
     },
     {
-     "label": "lotion",
+     "label": "pet photos",
      "count": 11,
      "aliases": [
-      "hand cream",
-      "lip balm"
+      "dog photos",
+      "cat pics"
      ]
     },
     {
-     "label": "flashlight",
+     "label": "motivational quotes",
      "count": 11,
      "aliases": [
-      "torch",
-      "candles"
+      "inspirational quotes",
+      "quote posts"
      ]
     }
    ]
@@ -3828,116 +3893,123 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a thing that always breaks right after the warranty ends",
+   "prompt": "Name a position in sports that gets blamed most when things go wrong",
    "responses": [
     {
-     "label": "car",
+     "label": "quarterback",
      "count": 33,
      "aliases": [
-      "vehicle",
-      "transmission"
+      "qb",
+      "the quarterback"
      ]
     },
     {
-     "label": "washing machine",
-     "count": 23,
+     "label": "goalie",
+     "count": 22,
      "aliases": [
-      "washer",
-      "laundry machine"
+      "goaltender",
+      "goalkeeper"
      ]
     },
     {
-     "label": "refrigerator",
-     "count": 16,
+     "label": "pitcher",
+     "count": 17,
      "aliases": [
-      "fridge"
+      "starting pitcher",
+      "the pitcher"
      ]
     },
     {
-     "label": "phone",
+     "label": "kicker",
      "count": 12,
      "aliases": [
-      "cell phone"
+      "field goal kicker",
+      "placekicker"
      ]
     },
     {
-     "label": "dishwasher",
+     "label": "coach",
      "count": 8,
      "aliases": [
-      "dish washer"
+      "head coach",
+      "manager"
      ]
     },
     {
-     "label": "water heater",
+     "label": "point guard",
      "count": 5,
      "aliases": [
-      "hot water heater"
+      "pg",
+      "guard"
      ]
     },
     {
-     "label": "printer",
+     "label": "referee",
      "count": 3,
      "aliases": [
-      "copier"
+      "ref",
+      "umpire"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something people do at a red light",
+   "prompt": "Name a TV show with a theme song everyone can hum",
    "responses": [
     {
-     "label": "check phone",
+     "label": "Friends",
      "count": 31,
      "aliases": [
-      "text",
-      "look at phone"
+      "friends theme",
+      "ill be there for you"
      ]
     },
     {
-     "label": "sing along",
-     "count": 22,
+     "label": "The Office",
+     "count": 24,
      "aliases": [
-      "sing to music",
-      "dance"
+      "office theme",
+      "dunder mifflin"
      ]
     },
     {
-     "label": "fix makeup",
-     "count": 17,
+     "label": "The Fresh Prince of Bel-Air",
+     "count": 16,
      "aliases": [
-      "lipstick",
-      "mirror"
+      "fresh prince",
+      "fresh prince theme"
      ]
     },
     {
-     "label": "eat",
-     "count": 12,
+     "label": "SpongeBob SquarePants",
+     "count": 11,
      "aliases": [
-      "snack",
-      "eat fries"
+      "spongebob",
+      "spongebob theme"
      ]
     },
     {
-     "label": "daydream",
+     "label": "Cheers",
      "count": 8,
      "aliases": [
-      "zone out",
-      "think"
+      "cheers theme",
+      "where everybody knows your name"
      ]
     },
     {
-     "label": "pick nose",
+     "label": "The Simpsons",
      "count": 6,
      "aliases": [
-      "nose picking"
+      "simpsons theme",
+      "simpsons"
      ]
     },
     {
-     "label": "wave at other drivers",
+     "label": "Game of Thrones",
      "count": 4,
      "aliases": [
-      "people watch"
+      "got theme",
+      "thrones theme"
      ]
     }
    ]
@@ -4061,62 +4133,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason to get up in the middle of the night",
+   "prompt": "Name a celebrity who aged really well",
    "responses": [
     {
-     "label": "bathroom",
+     "label": "Paul Rudd",
      "count": 24,
      "aliases": [
-      "pee",
-      "need to pee"
+      "rudd",
+      "paul"
      ]
     },
     {
-     "label": "thirsty",
+     "label": "Jennifer Aniston",
      "count": 19,
      "aliases": [
-      "glass of water",
-      "water"
+      "aniston",
+      "jennifer"
      ]
     },
     {
-     "label": "noise",
+     "label": "Keanu Reeves",
      "count": 16,
      "aliases": [
-      "strange noise",
-      "heard something"
+      "keanu",
+      "reeves"
      ]
     },
     {
-     "label": "kid woke up",
+     "label": "Halle Berry",
      "count": 14,
      "aliases": [
-      "child crying",
-      "baby"
+      "halle",
+      "berry"
      ]
     },
     {
-     "label": "too hot",
+     "label": "Tom Cruise",
      "count": 11,
      "aliases": [
-      "sweating",
-      "hot"
+      "cruise",
+      "tom"
      ]
     },
     {
-     "label": "pet wants out",
+     "label": "Angela Bassett",
      "count": 9,
      "aliases": [
-      "dog needs out",
-      "cat"
+      "angela",
+      "bassett"
      ]
     },
     {
-     "label": "forgot to lock door",
+     "label": "Pharrell Williams",
      "count": 7,
      "aliases": [
-      "check locks",
-      "alarm"
+      "pharrell",
+      "williams"
      ]
     }
    ]
@@ -4357,120 +4429,123 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something that makes a library different from a bookstore",
+   "prompt": "Name a game people play on their phone in waiting rooms",
    "responses": [
     {
-     "label": "borrowing",
+     "label": "Candy Crush",
      "count": 27,
      "aliases": [
-      "free books",
-      "checkout"
+      "candy crush saga",
+      "candy crush game"
      ]
     },
     {
-     "label": "quiet",
+     "label": "Wordle",
      "count": 22,
      "aliases": [
-      "silence",
-      "shushing"
+      "wordle game",
+      "daily wordle"
      ]
     },
     {
-     "label": "librarians",
-     "count": 17,
+     "label": "solitaire",
+     "count": 18,
      "aliases": [
-      "librarian",
-      "help desk"
+      "phone solitaire",
+      "card game"
      ]
     },
     {
-     "label": "due dates",
+     "label": "Angry Birds",
      "count": 13,
      "aliases": [
-      "late fees",
-      "returns"
+      "angry birds game",
+      "birds game"
      ]
     },
     {
-     "label": "study rooms",
+     "label": "Sudoku",
      "count": 9,
      "aliases": [
-      "tables",
-      "computers"
+      "sudoku app",
+      "number puzzle"
      ]
     },
     {
-     "label": "story time",
-     "count": 7,
+     "label": "Tetris",
+     "count": 6,
      "aliases": [
-      "kids programs",
-      "events"
+      "tetris game",
+      "blocks game"
      ]
     },
     {
-     "label": "smell of old books",
+     "label": "Pokémon Go",
      "count": 5,
      "aliases": [
-      "old books"
+      "pokemon go",
+      "pokemongo"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a thing that is always sticky in a kitchen",
+   "prompt": "Name a sport that is mostly standing around waiting",
    "responses": [
     {
-     "label": "honey bottle",
+     "label": "baseball",
      "count": 25,
      "aliases": [
-      "honey jar",
-      "honey"
+      "mlb",
+      "watching baseball"
      ]
     },
     {
-     "label": "syrup bottle",
+     "label": "golf",
      "count": 20,
      "aliases": [
-      "maple syrup",
-      "syrup"
+      "golfing",
+      "watching golf"
      ]
     },
     {
-     "label": "counter by stove",
+     "label": "fishing",
      "count": 17,
      "aliases": [
-      "stovetop",
-      "grease"
+      "fishing trip",
+      "waiting for fish"
      ]
     },
     {
-     "label": "fridge handle",
+     "label": "cricket",
      "count": 15,
      "aliases": [
-      "refrigerator handle"
+      "cricket match",
+      "test cricket"
      ]
     },
     {
-     "label": "jam jar lid",
+     "label": "bowling",
      "count": 11,
      "aliases": [
-      "jelly jar",
-      "peanut butter jar"
+      "bowling league",
+      "bowling alley"
      ]
     },
     {
-     "label": "floor by trash",
+     "label": "curling",
      "count": 7,
      "aliases": [
-      "kitchen floor"
+      "curling match",
+      "shuffleboard on ice"
      ]
     },
     {
-     "label": "ketchup bottle",
+     "label": "hunting",
      "count": 5,
      "aliases": [
-      "hot sauce bottle",
-      "sauce bottle"
+      "deer hunting",
+      "sitting in a blind"
      ]
     }
    ]
@@ -4537,62 +4612,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a sound a house makes at night",
+   "prompt": "Name a movie people pretend they've seen",
    "responses": [
     {
-     "label": "creaking floor",
+     "label": "The Godfather",
      "count": 20,
      "aliases": [
-      "floor creaks",
-      "creaks"
+      "godfather",
+      "godfather movie"
      ]
     },
     {
-     "label": "fridge humming",
-     "count": 18,
+     "label": "Casablanca",
+     "count": 17,
      "aliases": [
-      "refrigerator hum",
-      "humming"
+      "casablanca movie",
+      "bogart casablanca"
      ]
     },
     {
-     "label": "pipes",
-     "count": 16,
+     "label": "Citizen Kane",
+     "count": 15,
      "aliases": [
-      "water pipes",
-      "clanking"
+      "citizen kane movie",
+      "rosebud"
      ]
     },
     {
-     "label": "wind",
+     "label": "Star Wars",
      "count": 14,
      "aliases": [
-      "wind outside",
-      "branches"
+      "star wars movie",
+      "a new hope"
      ]
     },
     {
-     "label": "furnace kicking on",
+     "label": "Titanic",
      "count": 12,
      "aliases": [
-      "heat",
-      "ac unit"
+      "titanic movie",
+      "jack and rose"
      ]
     },
     {
-     "label": "settling",
+     "label": "The Shawshank Redemption",
      "count": 11,
      "aliases": [
-      "house settling",
-      "pops"
+      "shawshank",
+      "shawshank redemption"
      ]
     },
     {
-     "label": "cat running",
-     "count": 9,
+     "label": "Pulp Fiction",
+     "count": 11,
      "aliases": [
-      "pet zoomies",
-      "dog snoring"
+      "pulp fiction movie",
+      "tarantino pulp fiction"
      ]
     }
    ]
@@ -4658,61 +4733,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something that makes a bus ride awkward",
+   "prompt": "Name something people do with their phone at the dinner table",
    "responses": [
     {
-     "label": "stranger falls asleep on you",
+     "label": "check texts",
      "count": 32,
      "aliases": [
-      "sleeping stranger",
-      "shoulder sleeper"
+      "texting",
+      "read messages"
      ]
     },
     {
-     "label": "loud phone call",
+     "label": "scroll social media",
      "count": 24,
      "aliases": [
-      "speakerphone",
-      "loud talker"
+      "scrolling",
+      "check instagram"
      ]
     },
     {
-     "label": "crowded standing",
+     "label": "take food photos",
      "count": 16,
      "aliases": [
-      "packed bus",
-      "no seats"
+      "photograph food",
+      "food pics"
      ]
     },
     {
-     "label": "weird smells",
+     "label": "check email",
      "count": 11,
      "aliases": [
-      "smells",
-      "body odor"
+      "read email",
+      "work email"
      ]
     },
     {
-     "label": "missed stop",
+     "label": "show videos",
      "count": 8,
      "aliases": [
-      "wrong stop"
+      "show memes",
+      "pass phone around"
      ]
     },
     {
-     "label": "fare card empty",
+     "label": "play games",
      "count": 5,
      "aliases": [
-      "no fare",
-      "card declined"
+      "phone games",
+      "mobile games"
      ]
     },
     {
-     "label": "driver braking hard",
+     "label": "put it face down",
      "count": 4,
      "aliases": [
-      "jerky stops",
-      "lurching"
+      "face down on table",
+      "leave it alone"
      ]
     }
    ]
@@ -4838,124 +4914,123 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a thing that is always in a teacher's bag",
+   "prompt": "Name a singer whose voice you recognize instantly",
    "responses": [
     {
-     "label": "grading",
+     "label": "Adele",
      "count": 25,
      "aliases": [
-      "papers to grade",
-      "homework"
+      "adele singer",
+      "adele adkins"
      ]
     },
     {
-     "label": "water bottle",
+     "label": "Whitney Houston",
      "count": 20,
      "aliases": [
-      "coffee tumbler",
-      "travel mug"
+      "whitney",
+      "houston"
      ]
     },
     {
-     "label": "snacks",
+     "label": "Freddie Mercury",
      "count": 17,
      "aliases": [
-      "granola bars",
-      "mints"
+      "freddie",
+      "mercury"
      ]
     },
     {
-     "label": "pens",
+     "label": "Beyoncé",
      "count": 15,
      "aliases": [
-      "red pens",
-      "markers"
+      "beyonce",
+      "queen bey"
      ]
     },
     {
-     "label": "tissues",
+     "label": "Johnny Cash",
      "count": 11,
      "aliases": [
-      "hand sanitizer",
-      "wipes"
+      "cash",
+      "man in black"
      ]
     },
     {
-     "label": "laptop",
+     "label": "Mariah Carey",
      "count": 7,
      "aliases": [
-      "charger",
-      "cords"
+      "mariah",
+      "carey"
      ]
     },
     {
-     "label": "stickers",
+     "label": "Elvis Presley",
      "count": 5,
      "aliases": [
-      "reward stickers",
-      "stamps"
+      "elvis",
+      "presley"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something that makes a hike memorable",
+   "prompt": "Name something athletes do before a big game for luck",
    "responses": [
     {
-     "label": "summit view",
+     "label": "wear lucky socks",
      "count": 23,
      "aliases": [
-      "view",
-      "overlook"
+      "lucky socks",
+      "lucky clothing"
      ]
     },
     {
-     "label": "waterfall",
+     "label": "listen to music",
      "count": 19,
      "aliases": [
-      "falls",
-      "swimming hole"
+      "hype music",
+      "same playlist"
      ]
     },
     {
-     "label": "wildlife sighting",
-     "count": 16,
+     "label": "pray",
+     "count": 17,
      "aliases": [
-      "deer",
-      "bear sighting",
-      "animals"
+      "say a prayer",
+      "prayer"
      ]
     },
     {
-     "label": "getting lost a little",
+     "label": "eat the same meal",
      "count": 14,
      "aliases": [
-      "wrong trail",
-      "detour"
+      "same pregame meal",
+      "lucky meal"
      ]
     },
     {
-     "label": "picnic at top",
+     "label": "visualize winning",
      "count": 11,
      "aliases": [
-      "trail lunch",
-      "snacks"
+      "visualize",
+      "meditate"
      ]
     },
     {
-     "label": "photos",
+     "label": "same routine",
      "count": 9,
      "aliases": [
-      "pictures",
-      "summit photo"
+      "pregame routine",
+      "ritual"
      ]
     },
     {
-     "label": "sore legs next day",
-     "count": 8,
+     "label": "take a nap",
+     "count": 7,
      "aliases": [
-      "soreness",
-      "blisters"
+      "nap",
+      "sleep"
      ]
     }
    ]
@@ -5078,120 +5153,123 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something you'd hear at a flea market",
+   "prompt": "Name a movie genre people watch when they can't sleep",
    "responses": [
     {
-     "label": "haggling",
+     "label": "comedy",
      "count": 33,
      "aliases": [
-      "bargaining",
-      "price haggling",
-      "negotiating"
+      "comedies",
+      "funny movies"
      ]
     },
     {
-     "label": "live music",
-     "count": 24,
+     "label": "drama",
+     "count": 22,
      "aliases": [
-      "busker",
-      "musician"
+      "dramas",
+      "dramatic movies"
      ]
     },
     {
-     "label": "dogs barking",
-     "count": 15,
+     "label": "documentary",
+     "count": 17,
      "aliases": [
-      "dogs",
-      "dog"
+      "documentaries",
+      "nature documentary"
      ]
     },
     {
-     "label": "vendor pitches",
-     "count": 11,
+     "label": "action",
+     "count": 12,
      "aliases": [
-      "vendors shouting",
-      "sales pitch"
+      "action movies",
+      "action films"
      ]
     },
     {
-     "label": "kids asking for toys",
+     "label": "horror",
      "count": 8,
      "aliases": [
-      "kids begging",
-      "children"
+      "horror movies",
+      "scary movies"
      ]
     },
     {
-     "label": "food truck sizzle",
+     "label": "romance",
      "count": 5,
      "aliases": [
-      "food trucks",
-      "grilling"
+      "romance movies",
+      "rom coms"
      ]
     },
     {
-     "label": "parking complaints",
-     "count": 4,
+     "label": "animated movies",
+     "count": 3,
      "aliases": [
-      "parking gripes",
-      "no parking"
+      "animation",
+      "cartoons"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a chore kids fight over doing",
+   "prompt": "Name a sport parents get way too competitive about",
    "responses": [
     {
-     "label": "taking out trash",
+     "label": "youth soccer",
      "count": 30,
      "aliases": [
-      "trash",
-      "garbage"
+      "soccer",
+      "travel soccer"
      ]
     },
     {
-     "label": "dishes",
-     "count": 23,
+     "label": "youth baseball",
+     "count": 22,
      "aliases": [
-      "washing dishes"
+      "baseball",
+      "little league"
      ]
     },
     {
-     "label": "mowing lawn",
-     "count": 17,
+     "label": "youth football",
+     "count": 18,
      "aliases": [
-      "mowing",
-      "yard work"
+      "football",
+      "pee wee football"
      ]
     },
     {
-     "label": "cleaning bathroom",
+     "label": "youth basketball",
      "count": 12,
      "aliases": [
-      "toilet cleaning"
+      "basketball",
+      "aau basketball"
      ]
     },
     {
-     "label": "vacuuming",
+     "label": "youth hockey",
      "count": 8,
      "aliases": [
-      "vacuuming floors"
+      "hockey",
+      "travel hockey"
      ]
     },
     {
-     "label": "feeding pet",
+     "label": "gymnastics",
      "count": 6,
      "aliases": [
-      "walking dog",
-      "dog walking"
+      "competitive gymnastics",
+      "gymnast"
      ]
     },
     {
-     "label": "dusting",
+     "label": "cheerleading",
      "count": 4,
      "aliases": [
-      "sweeping"
+      "competitive cheer",
+      "cheer"
      ]
     }
    ]
@@ -5256,57 +5334,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a place where whispering feels required",
+   "prompt": "Name a famous person with a signature hairstyle",
    "responses": [
     {
-     "label": "library",
+     "label": "Dolly Parton",
      "count": 26,
      "aliases": [
-      "public library"
+      "dolly",
+      "parton"
      ]
     },
     {
-     "label": "church",
+     "label": "Albert Einstein",
      "count": 20,
      "aliases": [
-      "chapel",
-      "service"
+      "einstein",
+      "albert"
      ]
     },
     {
-     "label": "movie theater",
+     "label": "Elvis Presley",
      "count": 17,
      "aliases": [
-      "cinema",
-      "theater"
+      "elvis",
+      "presley"
      ]
     },
     {
-     "label": "hospital",
+     "label": "Bob Ross",
      "count": 15,
      "aliases": [
-      "waiting room"
+      "bob ross painter",
+      "ross"
      ]
     },
     {
-     "label": "funeral",
+     "label": "Ariana Grande",
      "count": 11,
      "aliases": [
-      "memorial"
+      "ariana",
+      "grande"
      ]
     },
     {
-     "label": "sleeping baby room",
+     "label": "Marge Simpson",
      "count": 7,
      "aliases": [
-      "nursery"
+      "marge",
+      "marge simpson hair"
      ]
     },
     {
-     "label": "museum",
+     "label": "The Weeknd",
      "count": 4,
      "aliases": [
-      "art museum"
+      "weeknd",
+      "abel tesfaye"
      ]
     }
    ]
@@ -5424,62 +5507,62 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name something you'd pack for a cabin weekend",
+   "prompt": "Name something people check on their phone before getting out of bed",
    "responses": [
     {
-     "label": "flannel shirt",
+     "label": "text messages",
      "count": 34,
      "aliases": [
-      "flannel",
-      "hoodie"
+      "texts",
+      "messages"
      ]
     },
     {
-     "label": "board games",
+     "label": "social media",
      "count": 24,
      "aliases": [
-      "cards",
-      "board game"
+      "instagram",
+      "scrolling"
      ]
     },
     {
-     "label": "coffee",
+     "label": "email",
      "count": 15,
      "aliases": [
-      "coffee maker",
-      "grounds"
+      "inbox",
+      "work email"
      ]
     },
     {
-     "label": "hiking boots",
+     "label": "weather",
      "count": 11,
      "aliases": [
-      "boots",
-      "trail shoes"
+      "forecast",
+      "weather app"
      ]
     },
     {
-     "label": "marshmallows",
+     "label": "news",
      "count": 7,
      "aliases": [
-      "smores stuff",
-      "hot dogs"
+      "headlines",
+      "news app"
      ]
     },
     {
-     "label": "book",
+     "label": "the time",
      "count": 5,
      "aliases": [
-      "novel",
-      "reading"
+      "alarm",
+      "clock"
      ]
     },
     {
-     "label": "bug spray",
+     "label": "calendar",
      "count": 4,
      "aliases": [
-      "insect repellent",
-      "sunscreen"
+      "schedule",
+      "todays calendar"
      ]
     }
    ]
@@ -5668,122 +5751,123 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something that gets signed",
+   "prompt": "Name a TV show that went on way too long",
    "responses": [
     {
-     "label": "contracts",
+     "label": "Grey's Anatomy",
      "count": 25,
      "aliases": [
-      "contract",
-      "lease",
-      "agreement"
+      "greys anatomy",
+      "grey anatomy"
      ]
     },
     {
-     "label": "checks",
+     "label": "The Simpsons",
      "count": 20,
      "aliases": [
-      "paycheck",
-      "check"
+      "simpsons",
+      "simpsons show"
      ]
     },
     {
-     "label": "yearbooks",
+     "label": "NCIS",
      "count": 17,
      "aliases": [
-      "yearbook"
+      "ncis show",
+      "ncis tv"
      ]
     },
     {
-     "label": "casts",
+     "label": "Law & Order: SVU",
      "count": 15,
      "aliases": [
-      "broken arm cast",
-      "cast"
+      "svu",
+      "law and order svu"
      ]
     },
     {
-     "label": "autographs",
+     "label": "Supernatural",
      "count": 11,
      "aliases": [
-      "baseballs",
-      "programs"
+      "supernatural show",
+      "winchester brothers"
      ]
     },
     {
-     "label": "permission slips",
+     "label": "The Walking Dead",
      "count": 7,
      "aliases": [
-      "forms",
-      "documents"
+      "walking dead",
+      "twd"
      ]
     },
     {
-     "label": "walls at restaurants",
+     "label": "Family Guy",
      "count": 5,
      "aliases": [
-      "graffiti wall",
-      "dollar bills"
+      "family guy show",
+      "peter griffin show"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a place where time moves slowly",
+   "prompt": "Name a trophy athletes dream of winning",
    "responses": [
     {
-     "label": "waiting room",
+     "label": "Olympic gold medal",
      "count": 23,
      "aliases": [
-      "doctors office",
-      "dmv"
+      "gold medal",
+      "olympic gold"
      ]
     },
     {
-     "label": "work on friday",
+     "label": "Super Bowl",
      "count": 19,
      "aliases": [
-      "friday afternoon",
-      "office"
+      "super bowl ring",
+      "lombardi trophy"
      ]
     },
     {
-     "label": "traffic jam",
+     "label": "World Cup",
      "count": 17,
      "aliases": [
-      "traffic",
-      "rush hour"
+      "fifa world cup",
+      "world cup trophy"
      ]
     },
     {
-     "label": "dentist chair",
+     "label": "World Series",
      "count": 14,
      "aliases": [
-      "dentist"
+      "world series ring",
+      "commissioners trophy"
      ]
     },
     {
-     "label": "line at store",
+     "label": "Stanley Cup",
      "count": 11,
      "aliases": [
-      "checkout line",
-      "queue"
+      "stanley cup trophy",
+      "the cup"
      ]
     },
     {
-     "label": "airport layover",
+     "label": "NBA championship",
      "count": 9,
      "aliases": [
-      "layover",
-      "delay"
+      "nba title",
+      "larry obrien trophy"
      ]
     },
     {
-     "label": "treadmill",
+     "label": "Masters green jacket",
      "count": 7,
      "aliases": [
-      "exercise bike",
-      "plank"
+      "green jacket",
+      "masters title"
      ]
     }
    ]
@@ -5911,61 +5995,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason a garden hose kinks",
+   "prompt": "Name a famous athlete turned actor",
    "responses": [
     {
-     "label": "cheap hose",
+     "label": "Dwayne Johnson",
      "count": 32,
      "aliases": [
-      "thin hose",
-      "flimsy"
+      "the rock",
+      "dwayne the rock johnson"
      ]
     },
     {
-     "label": "stored coiled wrong",
+     "label": "Arnold Schwarzenegger",
      "count": 24,
      "aliases": [
-      "bad coiling",
-      "tangled storage"
+      "arnold",
+      "schwarzenegger"
      ]
     },
     {
-     "label": "pulling around corner",
+     "label": "John Cena",
      "count": 16,
      "aliases": [
-      "corner snag",
-      "fence corner"
+      "cena",
+      "john"
      ]
     },
     {
-     "label": "heat softened it",
+     "label": "Shaquille O'Neal",
      "count": 11,
      "aliases": [
-      "sun baked",
-      "hot hose"
+      "shaq",
+      "oneal"
      ]
     },
     {
-     "label": "stepped on",
+     "label": "Dave Bautista",
      "count": 8,
      "aliases": [
-      "driven over",
-      "crushed"
+      "bautista",
+      "dave"
      ]
     },
     {
-     "label": "old and stiff",
+     "label": "Terry Crews",
      "count": 5,
      "aliases": [
-      "aged rubber",
-      "cracked"
+      "terry",
+      "crews"
      ]
     },
     {
-     "label": "too long",
+     "label": "Jason Statham",
      "count": 4,
      "aliases": [
-      "excess length"
+      "statham",
+      "jason"
      ]
     }
    ]
@@ -6032,62 +6117,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a thing people do with a broken mug",
+   "prompt": "Name a karaoke song everyone picks",
    "responses": [
     {
-     "label": "throw away",
+     "label": "Don't Stop Believin'",
      "count": 27,
      "aliases": [
-      "trash",
-      "toss"
+      "dont stop believin",
+      "journey dont stop believing"
      ]
     },
     {
-     "label": "plant succulent",
+     "label": "Mr. Brightside",
      "count": 22,
      "aliases": [
-      "planter",
-      "small plant"
+      "mr brightside",
+      "mister brightside"
      ]
     },
     {
-     "label": "pen holder",
+     "label": "Sweet Caroline",
      "count": 18,
      "aliases": [
-      "pencil cup",
-      "desk organizer"
+      "sweet caroline song",
+      "neil diamond sweet caroline"
      ]
     },
     {
-     "label": "glue it",
+     "label": "Bohemian Rhapsody",
      "count": 13,
      "aliases": [
-      "repair",
-      "glue handle"
+      "bohemian rhapsody queen",
+      "queen bohemian rhapsody"
      ]
     },
     {
-     "label": "pet water dish",
+     "label": "I Will Survive",
      "count": 9,
      "aliases": [
-      "cat bowl",
-      "dog dish"
+      "i will survive song",
+      "gloria gaynor"
      ]
     },
     {
-     "label": "mosaic craft",
+     "label": "Friends in Low Places",
      "count": 6,
      "aliases": [
-      "craft pieces",
-      "mosaic"
+      "friends in low places garth",
+      "garth brooks friends"
      ]
     },
     {
-     "label": "keep for memories",
+     "label": "Livin' on a Prayer",
      "count": 5,
      "aliases": [
-      "sentimental",
-      "display"
+      "livin on a prayer",
+      "bon jovi prayer"
      ]
     }
    ]
@@ -6150,62 +6235,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason a library book is overdue",
+   "prompt": "Name something people do when a group photo gets posted",
    "responses": [
     {
-     "label": "forgot due date",
+     "label": "zoom in on themselves",
      "count": 24,
      "aliases": [
-      "forgot",
-      "misplaced book"
+      "zoom in",
+      "check how they look"
      ]
     },
     {
-     "label": "still reading",
+     "label": "untag themselves",
      "count": 19,
      "aliases": [
-      "not finished",
-      "slow reader"
+      "untag",
+      "remove tag"
      ]
     },
     {
-     "label": "lost under car seat",
+     "label": "like it",
      "count": 16,
      "aliases": [
-      "lost book",
-      "under seat"
+      "hit like",
+      "heart it"
      ]
     },
     {
-     "label": "kids hid it",
+     "label": "comment on it",
      "count": 14,
      "aliases": [
-      "kids room",
-      "under bed"
+      "leave a comment",
+      "comment"
      ]
     },
     {
-     "label": "vacation",
+     "label": "screenshot it",
      "count": 11,
      "aliases": [
-      "travel",
-      "away"
+      "take a screenshot",
+      "save it"
      ]
     },
     {
-     "label": "renewals ran out",
+     "label": "ask for it to be deleted",
      "count": 9,
      "aliases": [
-      "max renewals",
-      "holds"
+      "ask to retake",
+      "delete that photo"
      ]
     },
     {
-     "label": "thought returned",
+     "label": "share it",
      "count": 7,
      "aliases": [
-      "returned wrong branch",
-      "mix up"
+      "repost it",
+      "post it themselves"
      ]
     }
    ]
@@ -6389,59 +6474,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something people save for a special occasion",
+   "prompt": "Name a sport you can play well into old age",
    "responses": [
     {
-     "label": "good wine",
+     "label": "golf",
      "count": 30,
      "aliases": [
-      "expensive wine",
-      "champagne"
+      "golfing",
+      "playing golf"
      ]
     },
     {
-     "label": "fancy candles",
+     "label": "bowling",
      "count": 22,
      "aliases": [
-      "candles"
+      "bowling league",
+      "bowling alley"
      ]
     },
     {
-     "label": "good china",
+     "label": "pickleball",
      "count": 18,
      "aliases": [
-      "fine china",
-      "dishes"
+      "pickle ball",
+      "playing pickleball"
      ]
     },
     {
-     "label": "nice clothes",
+     "label": "tennis",
      "count": 12,
      "aliases": [
-      "dress",
-      "suit"
+      "playing tennis",
+      "doubles tennis"
      ]
     },
     {
-     "label": "perfume",
+     "label": "swimming",
      "count": 8,
      "aliases": [
-      "cologne"
+      "swim laps",
+      "lap swimming"
      ]
     },
     {
-     "label": "gift cards",
+     "label": "fishing",
      "count": 6,
      "aliases": [
-      "gift card"
+      "fishing trip",
+      "go fishing"
      ]
     },
     {
-     "label": "vacation days",
+     "label": "running",
      "count": 4,
      "aliases": [
-      "pto",
-      "days off"
+      "jogging",
+      "marathons"
      ]
     }
    ]
@@ -6505,58 +6593,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something that gets tangled",
+   "prompt": "Name a movie monster everyone recognizes",
    "responses": [
     {
-     "label": "Christmas lights",
+     "label": "Godzilla",
      "count": 26,
      "aliases": [
-      "holiday lights",
-      "string lights"
+      "godzilla monster",
+      "king of monsters"
      ]
     },
     {
-     "label": "necklaces",
+     "label": "King Kong",
      "count": 20,
      "aliases": [
-      "jewelry",
-      "chains"
+      "kong",
+      "king kong ape"
      ]
     },
     {
-     "label": "earbuds",
+     "label": "Dracula",
      "count": 17,
      "aliases": [
-      "headphones",
-      "cords"
+      "count dracula",
+      "dracula vampire"
      ]
     },
     {
-     "label": "garden hose",
+     "label": "Frankenstein's monster",
      "count": 15,
      "aliases": [
-      "hose"
+      "frankenstein",
+      "frankenstein monster"
      ]
     },
     {
-     "label": "fishing line",
+     "label": "Jaws",
      "count": 11,
      "aliases": [
-      "fishing string"
+      "jaws shark",
+      "the shark from jaws"
      ]
     },
     {
-     "label": "yarn",
+     "label": "Alien",
      "count": 7,
      "aliases": [
-      "string"
+      "xenomorph",
+      "alien creature"
      ]
     },
     {
-     "label": "hair",
+     "label": "werewolf",
      "count": 4,
      "aliases": [
-      "long hair"
+      "wolfman",
+      "werewolves"
      ]
     }
    ]
@@ -6619,60 +6711,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something people name besides pets",
+   "prompt": "Name a celebrity known for one iconic outfit",
    "responses": [
     {
-     "label": "cars",
+     "label": "Lady Gaga",
      "count": 21,
      "aliases": [
-      "car",
-      "truck"
+      "gaga",
+      "meat dress"
      ]
     },
     {
-     "label": "plants",
+     "label": "Michael Jackson",
      "count": 18,
      "aliases": [
-      "houseplants",
-      "plant"
+      "michael",
+      "single glove"
      ]
     },
     {
-     "label": "boats",
+     "label": "Elvis Presley",
      "count": 16,
      "aliases": [
-      "boat",
-      "sailboat"
+      "elvis",
+      "jumpsuit"
      ]
     },
     {
-     "label": "guitars",
-     "count": 13,
+     "label": "Audrey Hepburn",
+     "count": 14,
      "aliases": [
-      "instrument"
+      "audrey",
+      "little black dress"
      ]
     },
     {
-     "label": "wifi networks",
+     "label": "Marilyn Monroe",
      "count": 12,
      "aliases": [
-      "wifi name",
-      "router"
+      "marilyn",
+      "white dress"
      ]
     },
     {
-     "label": "stuffed animals",
+     "label": "Madonna",
      "count": 10,
      "aliases": [
-      "teddy bear",
-      "plush"
+      "madonna singer",
+      "cone bra"
      ]
     },
     {
-     "label": "houses",
-     "count": 10,
+     "label": "Prince",
+     "count": 9,
      "aliases": [
-      "home"
+      "prince singer",
+      "purple suit"
      ]
     }
    ]
@@ -6738,121 +6832,123 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something that makes a neighborhood feel friendly",
+   "prompt": "Name a show people fall asleep watching",
    "responses": [
     {
-     "label": "block parties",
+     "label": "The Office",
      "count": 32,
      "aliases": [
-      "cookouts",
-      "barbecues"
+      "office",
+      "dunder mifflin"
      ]
     },
     {
-     "label": "people waving",
+     "label": "Friends",
      "count": 24,
      "aliases": [
-      "waving",
-      "neighbors wave"
+      "friends show",
+      "central perk"
      ]
     },
     {
-     "label": "kids playing outside",
+     "label": "Seinfeld",
      "count": 16,
      "aliases": [
-      "kids outside",
-      "bikes"
+      "seinfeld show",
+      "jerry seinfeld"
      ]
     },
     {
-     "label": "porches",
+     "label": "nature documentaries",
      "count": 11,
      "aliases": [
-      "front porches",
-      "people outside"
+      "planet earth",
+      "nature shows"
      ]
     },
     {
-     "label": "dogs",
+     "label": "Bob's Burgers",
      "count": 8,
      "aliases": [
-      "dog walkers",
-      "people walking dogs"
+      "bobs burgers",
+      "bob burgers"
      ]
     },
     {
-     "label": "little libraries",
+     "label": "Frasier",
      "count": 5,
      "aliases": [
-      "book box",
-      "garden"
+      "frasier show",
+      "frasier crane"
      ]
     },
     {
-     "label": "holiday lights",
+     "label": "The Golden Girls",
      "count": 4,
      "aliases": [
-      "decorations"
+      "golden girls",
+      "golden girls show"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a reason a plant gets moved to a bigger pot",
+   "prompt": "Name a sport where weather changes everything",
    "responses": [
     {
-     "label": "roots outgrew",
+     "label": "golf",
      "count": 30,
      "aliases": [
-      "root bound",
-      "roots showing"
+      "golfing",
+      "playing golf"
      ]
     },
     {
-     "label": "growing too tall",
+     "label": "football",
      "count": 22,
      "aliases": [
-      "too big",
-      "outgrew pot"
+      "nfl",
+      "american football"
      ]
     },
     {
-     "label": "soil exhausted",
+     "label": "baseball",
      "count": 18,
      "aliases": [
-      "old soil",
-      "needs fresh soil"
+      "mlb",
+      "rain delay baseball"
      ]
     },
     {
-     "label": "tipping over",
+     "label": "tennis",
      "count": 12,
      "aliases": [
-      "top heavy",
-      "falling over"
+      "tennis match",
+      "wimbledon rain"
      ]
     },
     {
-     "label": "new growth",
+     "label": "skiing",
      "count": 8,
      "aliases": [
-      "spring growth",
-      "pups"
+      "ski slopes",
+      "downhill skiing"
      ]
     },
     {
-     "label": "looks cramped",
+     "label": "surfing",
      "count": 6,
      "aliases": [
-      "cramped"
+      "surf",
+      "catching waves"
      ]
     },
     {
-     "label": "gift upgrade",
+     "label": "auto racing",
      "count": 4,
      "aliases": [
-      "nice pot",
-      "decorative pot"
+      "nascar",
+      "racing"
      ]
     }
    ]
@@ -7034,60 +7130,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason to keep a receipt",
+   "prompt": "Name a toy from childhood people still collect",
    "responses": [
     {
-     "label": "returns",
+     "label": "Pokémon cards",
      "count": 21,
      "aliases": [
-      "return item",
-      "exchange"
+      "pokemon cards",
+      "trading cards"
      ]
     },
     {
-     "label": "warranty",
+     "label": "Hot Wheels",
      "count": 18,
      "aliases": [
-      "warranty claim",
-      "proof of purchase"
+      "hot wheels cars",
+      "toy cars"
      ]
     },
     {
-     "label": "taxes",
+     "label": "Barbie",
      "count": 16,
      "aliases": [
-      "tax deduction",
-      "business expense"
+      "barbie dolls",
+      "barbies"
      ]
     },
     {
-     "label": "reimbursement",
+     "label": "LEGO",
      "count": 14,
      "aliases": [
-      "work expense",
-      "expense report"
+      "lego sets",
+      "legos"
      ]
     },
     {
-     "label": "budgeting",
+     "label": "baseball cards",
      "count": 12,
      "aliases": [
-      "track spending",
-      "records"
+      "sports cards",
+      "trading card packs"
      ]
     },
     {
-     "label": "gift receipt",
+     "label": "Beanie Babies",
      "count": 10,
      "aliases": [
-      "gift return"
+      "beanie baby",
+      "beanies"
      ]
     },
     {
-     "label": "serial number",
+     "label": "action figures",
      "count": 9,
      "aliases": [
-      "model number"
+      "action figure",
+      "figurines"
      ]
     }
    ]
@@ -7095,61 +7193,62 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name a smell that means a storm is coming",
+   "prompt": "Name a celebrity everyone recognizes by just their first name",
    "responses": [
     {
-     "label": "rain on dirt",
+     "label": "Beyoncé",
      "count": 35,
      "aliases": [
-      "petrichor",
-      "wet earth"
+      "beyonce",
+      "queen bey"
      ]
     },
     {
-     "label": "ozone",
+     "label": "Madonna",
      "count": 23,
      "aliases": [
-      "electric smell",
-      "metallic air"
+      "madonna singer",
+      "material girl"
      ]
     },
     {
-     "label": "cut grass before rain",
+     "label": "Elvis Presley",
      "count": 16,
      "aliases": [
-      "grass",
-      "humidity smell"
+      "elvis",
+      "presley"
      ]
     },
     {
-     "label": "damp basement",
+     "label": "Oprah Winfrey",
      "count": 11,
      "aliases": [
-      "musty air",
-      "wet wood"
+      "oprah",
+      "winfrey"
      ]
     },
     {
-     "label": "sea air",
+     "label": "Cher",
      "count": 7,
      "aliases": [
-      "salt air",
-      "ocean breeze"
+      "cher singer",
+      "cherilyn"
      ]
     },
     {
-     "label": "worms on sidewalk",
+     "label": "Drake",
      "count": 5,
      "aliases": [
-      "earthworms"
+      "drake rapper",
+      "aubrey graham"
      ]
     },
     {
-     "label": "nothing specific",
+     "label": "Adele",
      "count": 3,
      "aliases": [
-      "humidity",
-      "heavy air"
+      "adele singer",
+      "adele adkins"
      ]
     }
    ]
@@ -7215,62 +7314,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason a neighborhood cat visits your porch",
+   "prompt": "Name something people do when they get a new phone",
    "responses": [
     {
-     "label": "food bowl",
+     "label": "transfer photos and data",
      "count": 30,
      "aliases": [
-      "feeding",
-      "cat food"
+      "transfer data",
+      "move everything over"
      ]
     },
     {
-     "label": "sunny spot",
+     "label": "buy a case",
      "count": 22,
      "aliases": [
-      "sun patch",
-      "warm concrete"
+      "get a phone case",
+      "case and screen protector"
      ]
     },
     {
-     "label": "bird feeder to watch",
+     "label": "set a new wallpaper",
      "count": 18,
      "aliases": [
-      "birds",
-      "bird watching"
+      "change wallpaper",
+      "wallpaper"
      ]
     },
     {
-     "label": "friendly human",
+     "label": "download apps",
      "count": 12,
      "aliases": [
-      "petting",
-      "attention"
+      "reinstall apps",
+      "set up apps"
      ]
     },
     {
-     "label": "catnip plant",
+     "label": "take a test selfie",
      "count": 8,
      "aliases": [
-      "catnip",
-      "herbs"
+      "test the camera",
+      "selfie test"
      ]
     },
     {
-     "label": "hiding from dogs",
+     "label": "charge it fully",
      "count": 6,
      "aliases": [
-      "safety",
-      "shelter"
+      "charge it",
+      "plug it in"
      ]
     },
     {
-     "label": "routine patrol",
+     "label": "sell the old one",
      "count": 4,
      "aliases": [
-      "territory",
-      "habit"
+      "trade in old phone",
+      "sell old phone"
      ]
     }
    ]
@@ -7456,62 +7555,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason a plant sale table empties fast",
+   "prompt": "Name a sport with the most confusing rules for beginners",
    "responses": [
     {
-     "label": "low prices",
+     "label": "cricket",
      "count": 20,
      "aliases": [
-      "cheap plants",
-      "bargains"
+      "cricket match",
+      "test cricket"
      ]
     },
     {
-     "label": "rare varieties",
+     "label": "football",
      "count": 17,
      "aliases": [
-      "rare plants",
-      "heirloom"
+      "nfl",
+      "american football"
      ]
     },
     {
-     "label": "healthy seedlings",
+     "label": "rugby",
      "count": 15,
      "aliases": [
-      "strong starts",
-      "seedlings"
+      "rugby match",
+      "rugby union"
      ]
     },
     {
-     "label": "free advice",
+     "label": "golf",
      "count": 14,
      "aliases": [
-      "gardening tips",
-      "advice"
+      "golf scoring",
+      "golfing"
      ]
     },
     {
-     "label": "local grown",
+     "label": "hockey",
      "count": 12,
      "aliases": [
-      "local",
-      "adapted plants"
+      "ice hockey",
+      "offsides hockey"
      ]
     },
     {
-     "label": "pretty pots",
+     "label": "tennis",
      "count": 11,
      "aliases": [
-      "decorative pots",
-      "presentation"
+      "tennis scoring",
+      "tennis match"
      ]
     },
     {
-     "label": "early birds",
+     "label": "baseball",
      "count": 11,
      "aliases": [
-      "first come",
-      "opening rush"
+      "mlb",
+      "baseball rules"
      ]
     }
    ]
@@ -7634,60 +7733,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a thing that is always in a junk drawer",
+   "prompt": "Name a movie people can quote start to finish",
    "responses": [
     {
-     "label": "batteries",
+     "label": "Mean Girls",
      "count": 30,
      "aliases": [
-      "aa batteries",
-      "dead batteries"
+      "mean girls movie",
+      "so fetch"
      ]
     },
     {
-     "label": "tape",
+     "label": "The Princess Bride",
      "count": 22,
      "aliases": [
-      "scotch tape",
-      "masking tape"
+      "princess bride",
+      "inconceivable"
      ]
     },
     {
-     "label": "scissors",
+     "label": "Anchorman",
      "count": 18,
      "aliases": [
-      "kitchen scissors"
+      "anchorman movie",
+      "ron burgundy"
      ]
     },
     {
-     "label": "rubber bands",
+     "label": "Dumb and Dumber",
      "count": 12,
      "aliases": [
-      "twist ties"
+      "dumb and dumber movie",
+      "lloyd christmas"
      ]
     },
     {
-     "label": "pens that don't work",
-     "count": 9,
+     "label": "Monty Python and the Holy Grail",
+     "count": 8,
      "aliases": [
-      "dead pens",
-      "pens"
+      "holy grail",
+      "monty python"
      ]
     },
     {
-     "label": "keys to nothing",
-     "count": 5,
+     "label": "Elf",
+     "count": 6,
      "aliases": [
-      "mystery keys",
-      "old keys"
+      "elf movie",
+      "buddy the elf"
      ]
     },
     {
-     "label": "takeout menus",
+     "label": "Step Brothers",
      "count": 4,
      "aliases": [
-      "menus",
-      "coupons"
+      "step brothers movie",
+      "prestige worldwide"
      ]
     }
    ]
@@ -7749,115 +7850,123 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason someone wears sunglasses indoors",
+   "prompt": "Name a celebrity twin people can't tell apart",
    "responses": [
     {
-     "label": "hangover",
+     "label": "Mary-Kate and Ashley Olsen",
      "count": 25,
      "aliases": [
-      "headache",
-      "bright lights"
+      "olsen twins",
+      "mary kate and ashley"
      ]
     },
     {
-     "label": "trying to look cool",
+     "label": "the Property Brothers",
      "count": 20,
      "aliases": [
-      "look cool",
-      "fashion"
+      "property brothers",
+      "drew and jonathan scott"
      ]
     },
     {
-     "label": "eye surgery",
+     "label": "Tia and Tamera Mowry",
      "count": 17,
      "aliases": [
-      "dilated pupils",
-      "eye doctor"
+      "mowry twins",
+      "tia and tamera"
      ]
     },
     {
-     "label": "hiding tears",
+     "label": "Dylan and Cole Sprouse",
      "count": 15,
      "aliases": [
-      "crying"
+      "sprouse twins",
+      "cole and dylan"
      ]
     },
     {
-     "label": "celebrity disguise",
+     "label": "the Winklevoss twins",
      "count": 11,
      "aliases": [
-      "avoid recognition"
+      "winklevoss",
+      "winklevii"
      ]
     },
     {
-     "label": "forgot regular glasses",
+     "label": "James and Oliver Phelps",
      "count": 7,
      "aliases": [
-      "prescription sunglasses"
+      "phelps twins",
+      "weasley twins"
      ]
     },
     {
-     "label": "movie star vibe",
+     "label": "Joel and Benji Madden",
      "count": 5,
      "aliases": [
-      "style"
+      "madden twins",
+      "good charlotte twins"
      ]
     }
    ]
   },
   {
-   "prompt": "Name something that beeps in a house",
+   "prompt": "Name something people do while a video buffers",
    "responses": [
     {
-     "label": "smoke detector",
+     "label": "check the wifi",
      "count": 23,
      "aliases": [
-      "smoke alarm",
-      "low battery beep"
+      "check wifi connection",
+      "test internet"
      ]
     },
     {
-     "label": "microwave",
+     "label": "refresh the page",
      "count": 19,
      "aliases": [
-      "microwave timer"
+      "reload",
+      "refresh"
      ]
     },
     {
-     "label": "dryer",
+     "label": "scroll their phone",
      "count": 17,
      "aliases": [
-      "washer",
-      "laundry done"
+      "look at phone",
+      "check phone"
      ]
     },
     {
-     "label": "oven timer",
+     "label": "complain",
      "count": 14,
      "aliases": [
-      "timer",
-      "kitchen timer"
+      "yell at the tv",
+      "get annoyed"
      ]
     },
     {
-     "label": "fridge door",
+     "label": "lower the quality",
      "count": 11,
      "aliases": [
-      "refrigerator alarm"
+      "drop resolution",
+      "change quality settings"
      ]
     },
     {
-     "label": "alarm clock",
+     "label": "restart the app",
      "count": 9,
      "aliases": [
-      "alarm"
+      "close and reopen app",
+      "reopen app"
      ]
     },
     {
-     "label": "dishwasher",
+     "label": "get a snack",
      "count": 7,
      "aliases": [
-      "dishwasher done"
+      "grab food",
+      "go to kitchen"
      ]
     }
    ]
@@ -7923,59 +8032,62 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name something that squeaks",
+   "prompt": "Name a sport people watch mainly for the final minutes",
    "responses": [
     {
-     "label": "shoes on gym floor",
+     "label": "basketball",
      "count": 34,
      "aliases": [
-      "sneakers",
-      "squeaky shoes"
+      "nba",
+      "college basketball"
      ]
     },
     {
-     "label": "door hinge",
+     "label": "football",
      "count": 24,
      "aliases": [
-      "door",
-      "hinge"
+      "nfl",
+      "american football"
      ]
     },
     {
-     "label": "dog toy",
+     "label": "hockey",
      "count": 15,
      "aliases": [
-      "squeaky toy",
-      "toy"
+      "ice hockey",
+      "nhl"
      ]
     },
     {
-     "label": "chair",
+     "label": "soccer",
      "count": 11,
      "aliases": [
-      "office chair",
-      "floorboards"
+      "world cup soccer",
+      "futbol"
      ]
     },
     {
-     "label": "brakes",
+     "label": "baseball",
      "count": 7,
      "aliases": [
-      "car brakes"
+      "mlb",
+      "ninth inning"
      ]
     },
     {
-     "label": "balloon",
+     "label": "golf",
      "count": 5,
      "aliases": [
-      "balloon animal"
+      "golfing",
+      "final holes"
      ]
     },
     {
-     "label": "mouse",
+     "label": "auto racing",
      "count": 4,
      "aliases": [
-      "rubber duck"
+      "nascar",
+      "final laps"
      ]
     }
    ]
@@ -8097,62 +8209,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a thing that is hard to throw away",
+   "prompt": "Name a TV show everyone watched but nobody talks about now",
    "responses": [
     {
-     "label": "old photos",
+     "label": "Lost",
      "count": 27,
      "aliases": [
-      "photos",
-      "pictures"
+      "lost show",
+      "lost island"
      ]
     },
     {
-     "label": "kids artwork",
+     "label": "The Walking Dead",
      "count": 22,
      "aliases": [
-      "artwork",
-      "drawings"
+      "walking dead",
+      "twd"
      ]
     },
     {
-     "label": "cords and cables",
+     "label": "Glee",
      "count": 18,
      "aliases": [
-      "cables",
-      "chargers"
+      "glee show",
+      "glee club"
      ]
     },
     {
-     "label": "boxes",
+     "label": "Heroes",
      "count": 13,
      "aliases": [
-      "cardboard boxes",
-      "good box"
+      "heroes show",
+      "save the cheerleader"
      ]
     },
     {
-     "label": "old clothes",
+     "label": "Desperate Housewives",
      "count": 9,
      "aliases": [
-      "jeans",
-      "shirts"
+      "desperate housewives show",
+      "wisteria lane"
      ]
     },
     {
-     "label": "broken electronics",
+     "label": "True Blood",
      "count": 6,
      "aliases": [
-      "old phone",
-      "laptop"
+      "true blood show",
+      "sookie stackhouse"
      ]
     },
     {
-     "label": "greeting cards",
+     "label": "Game of Thrones",
      "count": 5,
      "aliases": [
-      "cards",
-      "letters"
+      "got",
+      "thrones"
      ]
     }
    ]
@@ -8218,59 +8330,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a place where you always run into someone you know",
+   "prompt": "Name an instrument that makes any song sound fancy",
    "responses": [
     {
-     "label": "grocery store",
+     "label": "violin",
      "count": 23,
      "aliases": [
-      "supermarket",
-      "store"
+      "violins",
+      "fiddle"
      ]
     },
     {
-     "label": "gym",
+     "label": "piano",
      "count": 19,
      "aliases": [
-      "fitness center"
+      "grand piano",
+      "pianos"
      ]
     },
     {
-     "label": "coffee shop",
+     "label": "cello",
      "count": 17,
      "aliases": [
-      "cafe"
+      "cellos",
+      "violoncello"
      ]
     },
     {
-     "label": "church",
+     "label": "saxophone",
      "count": 14,
      "aliases": [
-      "service",
-      "congregation"
+      "sax",
+      "saxophones"
      ]
     },
     {
-     "label": "school pickup",
+     "label": "harp",
      "count": 11,
      "aliases": [
-      "school",
-      "drop off"
+      "harps",
+      "harpist"
      ]
     },
     {
-     "label": "hometown bar",
+     "label": "trumpet",
      "count": 9,
      "aliases": [
-      "local bar",
-      "restaurant"
+      "trumpets",
+      "horn"
      ]
     },
     {
-     "label": "airport",
+     "label": "flute",
      "count": 7,
      "aliases": [
-      "flight home"
+      "flutes",
+      "flutist"
      ]
     }
    ]
@@ -8337,126 +8452,123 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name something you'd hear at a spelling bee",
+   "prompt": "Name a famous person known for giving away lots of money",
    "responses": [
     {
-     "label": "can you use it in a sentence",
+     "label": "MrBeast",
      "count": 34,
      "aliases": [
-      "sentence please",
-      "definition",
-      "use it in a sentence"
+      "mr beast",
+      "jimmy donaldson"
      ]
     },
     {
-     "label": "nervous breathing",
+     "label": "Oprah Winfrey",
      "count": 24,
      "aliases": [
-      "silence",
-      "shuffling"
+      "oprah",
+      "winfrey"
      ]
     },
     {
-     "label": "buzzer",
+     "label": "Bill Gates",
      "count": 15,
      "aliases": [
-      "bell",
-      "ding"
+      "gates",
+      "bill"
      ]
     },
     {
-     "label": "applause",
+     "label": "Dolly Parton",
      "count": 11,
      "aliases": [
-      "clapping",
-      "cheers"
+      "dolly",
+      "parton"
      ]
     },
     {
-     "label": "letter by letter whispering",
+     "label": "Taylor Swift",
      "count": 7,
      "aliases": [
-      "whispering letters"
+      "taylor",
+      "swift"
      ]
     },
     {
-     "label": "parents filming",
+     "label": "LeBron James",
      "count": 5,
      "aliases": [
-      "camera clicks",
-      "phones"
+      "lebron",
+      "king james"
      ]
     },
     {
-     "label": "gasp at hard word",
+     "label": "Warren Buffett",
      "count": 4,
      "aliases": [
-      "groans",
-      "oohs"
+      "buffett",
+      "warren"
      ]
     }
    ]
   },
   {
-   "prompt": "Name a reason a kite comes down",
+   "prompt": "Name a sport where one player can take over the whole game",
    "responses": [
     {
-     "label": "wind died",
+     "label": "basketball",
      "count": 32,
      "aliases": [
-      "no wind",
-      "calm",
-      "wind stopped"
+      "nba",
+      "college basketball"
      ]
     },
     {
-     "label": "string tangled",
+     "label": "football",
      "count": 24,
      "aliases": [
-      "tangled string",
-      "knot",
-      "string broke"
+      "nfl",
+      "quarterback takes over"
      ]
     },
     {
-     "label": "stuck in a tree",
+     "label": "soccer",
      "count": 16,
      "aliases": [
-      "tree",
-      "branches"
+      "world cup soccer",
+      "futbol"
      ]
     },
     {
-     "label": "kid let go",
+     "label": "baseball",
      "count": 11,
      "aliases": [
-      "let go of string",
-      "dropped string"
+      "mlb",
+      "pitcher dominates"
      ]
     },
     {
-     "label": "nosedive",
+     "label": "hockey",
      "count": 8,
      "aliases": [
-      "crash",
-      "dove",
-      "crash landing"
+      "ice hockey",
+      "goalie stands on head"
      ]
     },
     {
-     "label": "rain",
+     "label": "tennis",
      "count": 5,
      "aliases": [
-      "drizzle",
-      "storm"
+      "tennis match",
+      "singles tennis"
      ]
     },
     {
-     "label": "boredom",
+     "label": "golf",
      "count": 4,
      "aliases": [
-      "lost interest",
-      "gave up"
+      "golfing",
+      "playing golf"
      ]
     }
    ]
@@ -8523,61 +8635,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a thing people do with a finished puzzle",
+   "prompt": "Name a video game people rage-quit",
    "responses": [
     {
-     "label": "glue and frame",
+     "label": "Call of Duty",
      "count": 27,
      "aliases": [
-      "frame it",
-      "glue it"
+      "cod",
+      "call of duty game"
      ]
     },
     {
-     "label": "take photo then box",
+     "label": "Fortnite",
      "count": 22,
      "aliases": [
-      "photo",
-      "disassemble"
+      "fortnite game",
+      "battle royale fortnite"
      ]
     },
     {
-     "label": "leave on table",
+     "label": "Mario Kart",
      "count": 18,
      "aliases": [
-      "display on table",
-      "admire"
+      "mario kart game",
+      "kart racing"
      ]
     },
     {
-     "label": "swap with friend",
+     "label": "Elden Ring",
      "count": 13,
      "aliases": [
-      "trade puzzles",
-      "exchange"
+      "elden ring game",
+      "dark souls"
      ]
     },
     {
-     "label": "donate",
+     "label": "EA FC",
      "count": 9,
      "aliases": [
-      "give away",
-      "library"
+      "fifa",
+      "fifa game"
      ]
     },
     {
-     "label": "redo next winter",
+     "label": "League of Legends",
      "count": 6,
      "aliases": [
-      "store it",
-      "repeat"
+      "league",
+      "lol game"
      ]
     },
     {
-     "label": "lose one piece",
+     "label": "Rocket League",
      "count": 5,
      "aliases": [
-      "missing piece"
+      "rocket league game",
+      "car soccer"
      ]
     }
    ]
@@ -8827,58 +8940,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a sound that means summer",
+   "prompt": "Name a movie that makes grown adults cry",
    "responses": [
     {
-     "label": "ice cream truck",
+     "label": "Up",
      "count": 32,
      "aliases": [
-      "ice cream truck music"
+      "up movie",
+      "pixar up"
      ]
     },
     {
-     "label": "cicadas",
+     "label": "Titanic",
      "count": 24,
      "aliases": [
-      "crickets",
-      "bugs chirping"
+      "titanic movie",
+      "jack and rose"
      ]
     },
     {
-     "label": "pool splashing",
+     "label": "The Notebook",
      "count": 16,
      "aliases": [
-      "splashing",
-      "kids in pool"
+      "notebook movie",
+      "noah and allie"
      ]
     },
     {
-     "label": "lawn mower",
+     "label": "Toy Story 3",
      "count": 11,
      "aliases": [
-      "mowing"
+      "toy story three",
+      "toy story"
      ]
     },
     {
-     "label": "fireworks",
+     "label": "Coco",
      "count": 8,
      "aliases": [
-      "firecrackers"
+      "coco movie",
+      "pixar coco"
      ]
     },
     {
-     "label": "waves",
+     "label": "Forrest Gump",
      "count": 5,
      "aliases": [
-      "ocean waves",
-      "beach"
+      "forrest gump movie",
+      "run forrest run"
      ]
     },
     {
-     "label": "grill sizzling",
+     "label": "Marley & Me",
      "count": 4,
      "aliases": [
-      "barbecue"
+      "marley and me",
+      "marley movie"
      ]
     }
    ]
@@ -8999,56 +9116,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something that melts",
+   "prompt": "Name something people do when they can't find their phone",
    "responses": [
     {
-     "label": "ice cream",
+     "label": "call it from another phone",
      "count": 26,
      "aliases": [
-      "icecream cone"
+      "call it",
+      "ring it"
      ]
     },
     {
-     "label": "cheese",
+     "label": "retrace their steps",
      "count": 20,
      "aliases": [
-      "grilled cheese"
+      "retrace steps",
+      "think where they left it"
      ]
     },
     {
-     "label": "chocolate",
+     "label": "check their pockets",
      "count": 17,
      "aliases": [
-      "chocolate bar"
+      "pat pockets",
+      "check pocket"
      ]
     },
     {
-     "label": "butter",
+     "label": "use Find My Phone",
      "count": 15,
      "aliases": [
-      "stick of butter"
+      "find my",
+      "track it"
      ]
     },
     {
-     "label": "ice",
+     "label": "ask someone to call it",
      "count": 11,
      "aliases": [
-      "ice cubes",
-      "snowman"
+      "have someone call",
+      "ask for help finding it"
      ]
     },
     {
-     "label": "candles",
+     "label": "panic",
      "count": 7,
      "aliases": [
-      "wax"
+      "freak out",
+      "stress out"
      ]
     },
     {
-     "label": "popsicles",
+     "label": "check the couch cushions",
      "count": 4,
      "aliases": [
-      "popsicle"
+      "look in couch",
+      "search sofa"
      ]
     }
    ]
@@ -9114,58 +9237,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something people do while brushing teeth",
+   "prompt": "Name a celebrity with a famous laugh",
    "responses": [
     {
-     "label": "scroll phone",
+     "label": "Seth Rogen",
      "count": 20,
      "aliases": [
-      "check phone"
+      "rogen",
+      "seth"
      ]
     },
     {
-     "label": "walk around",
+     "label": "Eddie Murphy",
      "count": 17,
      "aliases": [
-      "pace",
-      "wander"
+      "eddie",
+      "murphy"
      ]
     },
     {
-     "label": "stare in mirror",
+     "label": "Julia Roberts",
      "count": 15,
      "aliases": [
-      "look in mirror"
+      "julia",
+      "roberts"
      ]
     },
     {
-     "label": "plan day",
+     "label": "Fran Drescher",
      "count": 14,
      "aliases": [
-      "think",
-      "daydream"
+      "fran",
+      "drescher"
      ]
     },
     {
-     "label": "dance",
+     "label": "Jimmy Carr",
      "count": 12,
      "aliases": [
-      "hum",
-      "sing"
+      "carr",
+      "jimmy"
      ]
     },
     {
-     "label": "make faces",
+     "label": "Adele",
      "count": 11,
      "aliases": [
-      "faces in mirror"
+      "adele singer",
+      "adele adkins"
      ]
     },
     {
-     "label": "water plants",
+     "label": "Ricky Gervais",
      "count": 11,
      "aliases": [
-      "multitask chores"
+      "ricky",
+      "gervais"
      ]
     }
    ]
@@ -9173,60 +9300,62 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name a thing that gets louder as it gets older",
+   "prompt": "Name a sport where fans paint their faces",
    "responses": [
     {
-     "label": "car",
+     "label": "football",
      "count": 35,
      "aliases": [
-      "old car",
-      "muffler"
+      "nfl",
+      "american football"
      ]
     },
     {
-     "label": "washing machine",
+     "label": "hockey",
      "count": 23,
      "aliases": [
-      "washer",
-      "spin cycle"
+      "ice hockey",
+      "nhl"
      ]
     },
     {
-     "label": "refrigerator",
+     "label": "soccer",
      "count": 16,
      "aliases": [
-      "fridge hum",
-      "fridge"
+      "world cup soccer",
+      "futbol"
      ]
     },
     {
-     "label": "furnace",
+     "label": "baseball",
      "count": 11,
      "aliases": [
-      "heater",
-      "ac unit"
+      "mlb",
+      "world series"
      ]
     },
     {
-     "label": "knees",
+     "label": "basketball",
      "count": 7,
      "aliases": [
-      "joints",
-      "creaking knees"
+      "nba",
+      "college basketball"
      ]
     },
     {
-     "label": "snoring",
+     "label": "auto racing",
      "count": 5,
      "aliases": [
-      "snore"
+      "nascar",
+      "racing"
      ]
     },
     {
-     "label": "dryer",
+     "label": "rugby",
      "count": 3,
      "aliases": [
-      "clothes dryer"
+      "rugby match",
+      "rugby union"
      ]
     }
    ]
@@ -9293,61 +9422,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason a book is hard to finish",
+   "prompt": "Name a reality show people are embarrassed to love",
    "responses": [
     {
-     "label": "slow start",
+     "label": "Love Island",
      "count": 30,
      "aliases": [
-      "boring beginning",
-      "slow"
+      "love island show",
+      "love island usa"
      ]
     },
     {
-     "label": "too long",
+     "label": "The Bachelor",
      "count": 22,
      "aliases": [
-      "length",
-      "thick book"
+      "bachelor",
+      "bachelorette"
      ]
     },
     {
-     "label": "confusing plot",
+     "label": "The Real Housewives",
      "count": 18,
      "aliases": [
-      "too many characters",
-      "confusing"
+      "real housewives",
+      "housewives"
      ]
     },
     {
-     "label": "no time",
+     "label": "Keeping Up with the Kardashians",
      "count": 12,
      "aliases": [
-      "busy",
-      "life"
+      "kardashians",
+      "kuwtk"
      ]
     },
     {
-     "label": "small print",
+     "label": "Jersey Shore",
      "count": 8,
      "aliases": [
-      "font",
-      "dense pages"
+      "jersey shore show",
+      "snooki show"
      ]
     },
     {
-     "label": "unlikeable characters",
+     "label": "Too Hot to Handle",
      "count": 6,
      "aliases": [
-      "characters"
+      "too hot to handle show",
+      "thth"
      ]
     },
     {
-     "label": "lost interest",
+     "label": "Selling Sunset",
      "count": 4,
      "aliases": [
-      "distractions",
-      "phone"
+      "selling sunset show",
+      "oppenheim group"
      ]
     }
    ]
@@ -9475,62 +9605,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something that expires in a pantry",
+   "prompt": "Name a genre of music people pretend to like",
    "responses": [
     {
-     "label": "spices",
+     "label": "jazz",
      "count": 23,
      "aliases": [
-      "old spices",
-      "seasoning"
+      "jazz music",
+      "smooth jazz"
      ]
     },
     {
-     "label": "baking powder",
+     "label": "classical music",
      "count": 19,
      "aliases": [
-      "baking soda",
-      "yeast"
+      "classical",
+      "orchestra music"
      ]
     },
     {
-     "label": "canned soup",
-     "count": 16,
+     "label": "opera",
+     "count": 17,
      "aliases": [
-      "cans",
-      "canned goods"
+      "opera music",
+      "operas"
      ]
     },
     {
-     "label": "crackers",
+     "label": "country music",
      "count": 14,
      "aliases": [
-      "stale crackers",
-      "chips"
+      "country",
+      "country songs"
      ]
     },
     {
-     "label": "oils",
+     "label": "heavy metal",
      "count": 11,
      "aliases": [
-      "olive oil",
-      "cooking oil"
+      "metal",
+      "metal music"
      ]
     },
     {
-     "label": "condiments",
+     "label": "indie music",
      "count": 9,
      "aliases": [
-      "ketchup packets",
-      "sauces"
+      "indie",
+      "indie rock"
      ]
     },
     {
-     "label": "tea",
-     "count": 8,
+     "label": "EDM",
+     "count": 7,
      "aliases": [
-      "coffee beans",
-      "coffee"
+      "electronic dance music",
+      "techno"
      ]
     }
    ]
@@ -9658,61 +9788,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something that makes a museum visit better",
+   "prompt": "Name an actor known for playing the same type of character",
    "responses": [
     {
-     "label": "audio guide",
+     "label": "Jason Statham",
      "count": 32,
      "aliases": [
-      "headphones tour",
-      "guide"
+      "statham",
+      "jason"
      ]
     },
     {
-     "label": "fewer crowds",
+     "label": "Dwayne Johnson",
      "count": 24,
      "aliases": [
-      "quiet galleries",
-      "weekday visit"
+      "the rock",
+      "dwayne the rock johnson"
      ]
     },
     {
-     "label": "hands on exhibits",
+     "label": "Adam Sandler",
      "count": 16,
      "aliases": [
-      "interactive exhibits"
+      "sandler",
+      "adam"
      ]
     },
     {
-     "label": "cafe break",
+     "label": "Liam Neeson",
      "count": 11,
      "aliases": [
-      "museum cafe",
-      "coffee"
+      "liam",
+      "neeson"
      ]
     },
     {
-     "label": "gift shop",
+     "label": "Tom Cruise",
      "count": 8,
      "aliases": [
-      "shop",
-      "souvenirs"
+      "cruise",
+      "tom"
      ]
     },
     {
-     "label": "bench seating",
+     "label": "Samuel L. Jackson",
      "count": 5,
      "aliases": [
-      "benches",
-      "rest spots"
+      "samuel l jackson",
+      "sam jackson"
      ]
     },
     {
-     "label": "special exhibit",
+     "label": "Jennifer Aniston",
      "count": 4,
      "aliases": [
-      "traveling exhibit",
-      "blockbuster show"
+      "aniston",
+      "jennifer"
      ]
     }
    ]
@@ -9779,62 +9910,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something people do with a snow globe",
+   "prompt": "Name a sport where trash talk is part of the fun",
    "responses": [
     {
-     "label": "shake it",
+     "label": "basketball",
      "count": 27,
      "aliases": [
-      "shake",
-      "watch snow fall"
+      "nba",
+      "college basketball"
      ]
     },
     {
-     "label": "display on shelf",
+     "label": "football",
      "count": 22,
      "aliases": [
-      "shelf display",
-      "mantel"
+      "nfl",
+      "american football"
      ]
     },
     {
-     "label": "gift it",
+     "label": "boxing",
      "count": 18,
      "aliases": [
-      "souvenir gift",
-      "gift"
+      "boxers",
+      "prize fighting"
      ]
     },
     {
-     "label": "collect cities",
+     "label": "MMA",
      "count": 13,
      "aliases": [
-      "travel collection",
-      "cities"
+      "ufc",
+      "mixed martial arts"
      ]
     },
     {
-     "label": "desk decoration",
+     "label": "hockey",
      "count": 9,
      "aliases": [
-      "desk",
-      "office decor"
+      "ice hockey",
+      "nhl"
      ]
     },
     {
-     "label": "photograph it",
+     "label": "soccer",
      "count": 6,
      "aliases": [
-      "photos",
-      "social posts"
+      "world cup soccer",
+      "futbol"
      ]
     },
     {
-     "label": "store with holiday decor",
+     "label": "tennis",
      "count": 5,
      "aliases": [
-      "christmas box",
-      "seasonal storage"
+      "tennis match",
+      "wimbledon"
      ]
     }
    ]
@@ -9962,62 +10093,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason a recipe card is unreadable",
+   "prompt": "Name something people do when autocorrect betrays them",
    "responses": [
     {
-     "label": "sauce splatters",
+     "label": "send a correction",
      "count": 20,
      "aliases": [
-      "splatters",
-      "stains"
+      "follow up correction",
+      "asterisk correction"
      ]
     },
     {
-     "label": "faded ink",
+     "label": "laugh it off",
      "count": 17,
      "aliases": [
-      "faded writing",
-      "pencil faded"
+      "laugh",
+      "send laughing emoji"
      ]
     },
     {
-     "label": "grandma handwriting",
+     "label": "blame the phone",
      "count": 15,
      "aliases": [
-      "cursive",
-      "handwriting"
+      "blame autocorrect",
+      "stupid autocorrect"
      ]
     },
     {
-     "label": "abbreviations",
+     "label": "delete the message",
      "count": 14,
      "aliases": [
-      "short hand",
-      "measurements shorthand"
+      "unsend it",
+      "delete text"
      ]
     },
     {
-     "label": "torn corner",
+     "label": "screenshot it",
      "count": 12,
      "aliases": [
-      "torn",
-      "missing piece"
+      "take a screenshot",
+      "save screenshot"
      ]
     },
     {
-     "label": "water damage",
+     "label": "pretend it was intentional",
      "count": 11,
      "aliases": [
-      "wet card",
-      "warped"
+      "play it off",
+      "act normal"
      ]
     },
     {
-     "label": "notes in margins",
+     "label": "turn autocorrect off",
      "count": 11,
      "aliases": [
-      "scribbles",
-      "adjustments"
+      "disable autocorrect",
+      "turn off autocorrect"
      ]
     }
    ]
@@ -10025,58 +10156,62 @@ export const estimatedBoards: BoardData[] = [
  ],
  [
   {
-   "prompt": "Name a thing that is harder to fold than it looks",
+   "prompt": "Name a movie franchise people will watch forever",
    "responses": [
     {
-     "label": "fitted sheet",
+     "label": "Marvel movies",
      "count": 35,
      "aliases": [
-      "fitted sheets",
-      "bed sheet"
+      "marvel",
+      "mcu"
      ]
     },
     {
-     "label": "road map",
+     "label": "Star Wars",
      "count": 23,
      "aliases": [
-      "map",
-      "paper map"
+      "star wars movies",
+      "star wars saga"
      ]
     },
     {
-     "label": "tent",
+     "label": "Harry Potter",
      "count": 16,
      "aliases": [
-      "camping tent"
+      "harry potter movies",
+      "wizarding world"
      ]
     },
     {
-     "label": "dress shirt",
+     "label": "Fast & Furious",
      "count": 11,
      "aliases": [
-      "button up shirt"
+      "fast and furious",
+      "fast furious"
      ]
     },
     {
-     "label": "origami crane",
+     "label": "Jurassic Park",
      "count": 7,
      "aliases": [
-      "origami",
-      "paper crane"
+      "jurassic world",
+      "jurassic park movies"
      ]
     },
     {
-     "label": "sleeping bag",
+     "label": "James Bond",
      "count": 5,
      "aliases": [
-      "sleeping bags"
+      "bond movies",
+      "007"
      ]
     },
     {
-     "label": "burrito",
+     "label": "Toy Story",
      "count": 3,
      "aliases": [
-      "wrap"
+      "toy story movies",
+      "pixar toy story"
      ]
     }
    ]
@@ -10257,60 +10392,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason a cat knocks things off a table",
+   "prompt": "Name an athlete known for a signature celebration",
    "responses": [
     {
-     "label": "boredom",
+     "label": "Stephen Curry",
      "count": 26,
      "aliases": [
-      "bored",
-      "entertainment"
+      "curry",
+      "night night celebration"
      ]
     },
     {
-     "label": "attention",
+     "label": "Cristiano Ronaldo",
      "count": 20,
      "aliases": [
-      "wants attention",
-      "look at me"
+      "ronaldo",
+      "siu celebration"
      ]
     },
     {
-     "label": "hunting instinct",
+     "label": "LeBron James",
      "count": 17,
      "aliases": [
-      "instinct",
-      "playing"
+      "lebron",
+      "silencer celebration"
      ]
     },
     {
-     "label": "spite",
+     "label": "Usain Bolt",
      "count": 15,
      "aliases": [
-      "being a jerk",
-      "chaos"
+      "bolt",
+      "lightning pose"
      ]
     },
     {
-     "label": "curiosity",
+     "label": "Tiger Woods",
      "count": 11,
      "aliases": [
-      "curious",
-      "testing gravity"
+      "tiger",
+      "fist pump"
      ]
     },
     {
-     "label": "in the way",
+     "label": "Aaron Rodgers",
      "count": 7,
      "aliases": [
-      "clearing space"
+      "rodgers",
+      "discount double check belt"
      ]
     },
     {
-     "label": "accident",
+     "label": "Tim Tebow",
      "count": 4,
      "aliases": [
-      "clumsy"
+      "tebow",
+      "tebowing"
      ]
     }
    ]
@@ -10373,56 +10510,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a thing that is always cold in a house",
+   "prompt": "Name a celebrity known for oversharing online",
    "responses": [
     {
-     "label": "basement",
+     "label": "Chrissy Teigen",
      "count": 20,
      "aliases": [
-      "cellar"
+      "chrissy",
+      "teigen"
      ]
     },
     {
-     "label": "bathroom tile",
-     "count": 18,
+     "label": "Cardi B",
+     "count": 17,
      "aliases": [
-      "tile floor",
-      "bathroom floor"
+      "cardi",
+      "cardi b rapper"
      ]
     },
     {
-     "label": "bedroom",
-     "count": 16,
+     "label": "Kim Kardashian",
+     "count": 15,
      "aliases": [
-      "guest room"
+      "kim",
+      "kardashian"
      ]
     },
     {
-     "label": "garage",
+     "label": "Doja Cat",
      "count": 14,
      "aliases": [
-      "attached garage"
+      "doja",
+      "doja cat singer"
      ]
     },
     {
-     "label": "kitchen floor",
+     "label": "Lizzo",
      "count": 12,
      "aliases": [
-      "tile"
+      "lizzo singer",
+      "lizzo rapper"
      ]
     },
     {
-     "label": "windows",
-     "count": 10,
+     "label": "Paris Hilton",
+     "count": 11,
      "aliases": [
-      "drafty windows"
+      "paris",
+      "hilton"
      ]
     },
     {
-     "label": "stairs",
-     "count": 10,
+     "label": "Snooki",
+     "count": 11,
      "aliases": [
-      "stairwell"
+      "snooki jersey shore",
+      "nicole polizzi"
      ]
     }
    ]
@@ -10491,60 +10634,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a food people eat with chopsticks besides sushi",
+   "prompt": "Name something people do the second a flight lands",
    "responses": [
     {
-     "label": "noodles",
+     "label": "turn their phone back on",
      "count": 32,
      "aliases": [
-      "ramen",
-      "lo mein",
-      "pad thai"
+      "check phone",
+      "turn off airplane mode"
      ]
     },
     {
-     "label": "dumplings",
+     "label": "stand up in the aisle",
      "count": 24,
      "aliases": [
-      "potstickers",
-      "gyoza"
+      "stand up",
+      "jump up"
      ]
     },
     {
-     "label": "stir fry",
+     "label": "grab their bags",
      "count": 16,
      "aliases": [
-      "rice bowl",
-      "fried rice"
+      "get carry on",
+      "grab luggage"
      ]
     },
     {
-     "label": "spring rolls",
+     "label": "text family they landed",
      "count": 11,
      "aliases": [
-      "egg rolls"
+      "text landed",
+      "message family"
      ]
     },
     {
-     "label": "dim sum",
+     "label": "check email",
      "count": 8,
      "aliases": [
-      "bao",
-      "buns"
+      "read email",
+      "work email"
      ]
     },
     {
-     "label": "salad",
+     "label": "clap",
      "count": 5,
      "aliases": [
-      "asian salad"
+      "applaud",
+      "clap for landing"
      ]
     },
     {
-     "label": "popcorn",
+     "label": "rush to the bathroom",
      "count": 4,
      "aliases": [
-      "snacks"
+      "run to bathroom",
+      "bathroom break"
      ]
     }
    ]
@@ -10611,62 +10756,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason a garden fails",
+   "prompt": "Name a celebrity who launched a makeup or beauty brand",
    "responses": [
     {
-     "label": "drought",
+     "label": "Rihanna",
      "count": 27,
      "aliases": [
-      "no rain",
-      "watering"
+      "rihanna fenty",
+      "fenty beauty"
      ]
     },
     {
-     "label": "pests",
+     "label": "Selena Gomez",
      "count": 22,
      "aliases": [
-      "bugs",
-      "aphids",
-      "rabbits",
-      "deer"
+      "selena",
+      "rare beauty"
      ]
     },
     {
-     "label": "weeds",
+     "label": "Kylie Jenner",
      "count": 18,
      "aliases": [
-      "weed takeover"
+      "kylie",
+      "kylie cosmetics"
      ]
     },
     {
-     "label": "wrong season",
+     "label": "Lady Gaga",
      "count": 13,
      "aliases": [
-      "planted too late",
-      "frost"
+      "gaga",
+      "haus labs"
      ]
     },
     {
-     "label": "poor soil",
+     "label": "Ariana Grande",
      "count": 9,
      "aliases": [
-      "soil",
-      "clay"
+      "ariana",
+      "rem beauty"
      ]
     },
     {
-     "label": "shade",
+     "label": "Hailey Bieber",
      "count": 6,
      "aliases": [
-      "not enough sun"
+      "hailey",
+      "rhode skin"
      ]
     },
     {
-     "label": "neglect",
+     "label": "Kim Kardashian",
      "count": 5,
      "aliases": [
-      "forgot about it",
-      "vacation"
+      "kim",
+      "skkn"
      ]
     }
    ]
@@ -10732,58 +10877,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a thing that gets passed around a campfire",
+   "prompt": "Name a sport that's better live than on TV",
    "responses": [
     {
-     "label": "marshmallow sticks",
+     "label": "hockey",
      "count": 23,
      "aliases": [
-      "roasting sticks",
-      "smores"
+      "ice hockey",
+      "nhl"
      ]
     },
     {
-     "label": "stories",
+     "label": "baseball",
      "count": 19,
      "aliases": [
-      "ghost stories"
+      "mlb",
+      "ballpark baseball"
      ]
     },
     {
-     "label": "guitar",
-     "count": 16,
+     "label": "soccer",
+     "count": 17,
      "aliases": [
-      "songs",
-      "singing"
+      "world cup soccer",
+      "futbol"
      ]
     },
     {
-     "label": "drinks",
+     "label": "basketball",
      "count": 14,
      "aliases": [
-      "beer",
-      "hot chocolate"
+      "nba",
+      "college basketball"
      ]
     },
     {
-     "label": "flashlight",
+     "label": "football",
      "count": 11,
      "aliases": [
-      "torch"
+      "nfl",
+      "american football"
      ]
     },
     {
-     "label": "blanket",
+     "label": "auto racing",
      "count": 9,
      "aliases": [
-      "shared blanket"
+      "nascar",
+      "racing"
      ]
     },
     {
-     "label": "bug spray",
-     "count": 8,
+     "label": "tennis",
+     "count": 7,
      "aliases": [
-      "insect repellent"
+      "tennis match",
+      "wimbledon"
      ]
     }
    ]
@@ -10913,62 +11062,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a reason a farmers market vendor sells out",
+   "prompt": "Name a singer people belt out in the car",
    "responses": [
     {
-     "label": "ripe peaches",
+     "label": "Adele",
      "count": 32,
      "aliases": [
-      "peaches",
-      "stone fruit"
+      "adele singer",
+      "adele adkins"
      ]
     },
     {
-     "label": "fresh eggs",
+     "label": "Whitney Houston",
      "count": 24,
      "aliases": [
-      "eggs",
-      "dozen eggs"
+      "whitney",
+      "houston"
      ]
     },
     {
-     "label": "sourdough loaves",
+     "label": "Mariah Carey",
      "count": 16,
      "aliases": [
-      "bread",
-      "sourdough"
+      "mariah",
+      "carey"
      ]
     },
     {
-     "label": "flowers bouquets",
+     "label": "Taylor Swift",
      "count": 11,
      "aliases": [
-      "bouquets",
-      "flowers"
+      "taylor",
+      "swift"
      ]
     },
     {
-     "label": "sweet corn",
+     "label": "Beyoncé",
      "count": 8,
      "aliases": [
-      "corn",
-      "first corn"
+      "beyonce",
+      "queen bey"
      ]
     },
     {
-     "label": "honey jars",
+     "label": "Celine Dion",
      "count": 5,
      "aliases": [
-      "honey",
-      "local honey"
+      "celine",
+      "dion"
      ]
     },
     {
-     "label": "limited batch jam",
+     "label": "Kelly Clarkson",
      "count": 4,
      "aliases": [
-      "jam",
-      "preserves"
+      "kelly",
+      "clarkson"
      ]
     }
    ]
@@ -11034,62 +11183,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name a thing people do with a beach umbrella",
+   "prompt": "Name a movie soundtrack people still listen to",
    "responses": [
     {
-     "label": "anchor with sand",
+     "label": "Guardians of the Galaxy",
      "count": 27,
      "aliases": [
-      "bury pole",
-      "sand anchor"
+      "guardians soundtrack",
+      "awesome mix"
      ]
     },
     {
-     "label": "chase it in wind",
+     "label": "Top Gun",
      "count": 22,
      "aliases": [
-      "wind blown",
-      "run after it"
+      "top gun soundtrack",
+      "danger zone"
      ]
     },
     {
-     "label": "shade cooler",
+     "label": "Grease",
      "count": 18,
      "aliases": [
-      "shade drinks",
-      "cooler shade"
+      "grease soundtrack",
+      "grease songs"
      ]
     },
     {
-     "label": "mark territory",
+     "label": "Dirty Dancing",
      "count": 13,
      "aliases": [
-      "spot marker",
-      "home base"
+      "dirty dancing soundtrack",
+      "time of my life"
      ]
     },
     {
-     "label": "nap under it",
+     "label": "Titanic",
      "count": 9,
      "aliases": [
-      "sleep in shade",
-      "nap"
+      "titanic soundtrack",
+      "my heart will go on"
      ]
     },
     {
-     "label": "hang towels on it",
+     "label": "Encanto",
      "count": 6,
      "aliases": [
-      "dry towels",
-      "towel rack"
+      "encanto soundtrack",
+      "we dont talk about bruno"
      ]
     },
     {
-     "label": "photograph stripes",
+     "label": "Mamma Mia",
      "count": 5,
      "aliases": [
-      "photos",
-      "striped umbrella"
+      "mamma mia soundtrack",
+      "abba mamma mia"
      ]
     }
    ]
@@ -11217,62 +11366,62 @@ export const estimatedBoards: BoardData[] = [
    ]
   },
   {
-   "prompt": "Name something people do with a porch swing",
+   "prompt": "Name a game show people yell answers at",
    "responses": [
     {
-     "label": "morning coffee",
+     "label": "Jeopardy!",
      "count": 20,
      "aliases": [
-      "coffee",
-      "tea"
+      "jeopardy",
+      "jeopardy game show"
      ]
     },
     {
-     "label": "read",
+     "label": "Family Feud",
      "count": 17,
      "aliases": [
-      "book",
-      "reading"
+      "family feud show",
+      "survey says"
      ]
     },
     {
-     "label": "nap",
+     "label": "Wheel of Fortune",
      "count": 15,
      "aliases": [
-      "doze",
-      "sleep"
+      "wheel of fortune show",
+      "buy a vowel"
      ]
     },
     {
-     "label": "watch storms",
+     "label": "The Price Is Right",
      "count": 14,
      "aliases": [
-      "storm watching",
-      "rain watching"
+      "price is right",
+      "come on down"
      ]
     },
     {
-     "label": "chat with neighbors",
+     "label": "Who Wants to Be a Millionaire",
      "count": 12,
      "aliases": [
-      "talk",
-      "visit"
+      "millionaire",
+      "who wants to be a millionaire show"
      ]
     },
     {
-     "label": "shell peas",
+     "label": "The Chase",
      "count": 11,
      "aliases": [
-      "food prep",
-      "peeling"
+      "the chase show",
+      "chase game show"
      ]
     },
     {
-     "label": "rock and think",
+     "label": "Password",
      "count": 11,
      "aliases": [
-      "thinking",
-      "rocking"
+      "password game show",
+      "password show"
      ]
     }
    ]
