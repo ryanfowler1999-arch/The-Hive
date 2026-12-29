@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   ADSENSE_CONSENT_REGIONS,
   adsTxtLine,
+  adsenseScriptSrc,
   consentDefaultScript,
   parseAdsenseClientId,
   parseAdsenseSlotId,
@@ -62,4 +63,11 @@ test("resolve falls back to Ryan's default publisher id", () => {
   assert.equal(resolveAdsenseClientId("garbage"), DEFAULT_ADSENSE_CLIENT_ID);
   assert.equal(resolveAdsenseClientId(CLIENT), CLIENT); // env overrides
   assert.match(DEFAULT_ADSENSE_CLIENT_ID, /^ca-pub-\d{16}$/);
+});
+
+test("loader script src carries the client id for code-snippet verification", () => {
+  assert.equal(
+    adsenseScriptSrc(CLIENT),
+    `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}`,
+  );
 });

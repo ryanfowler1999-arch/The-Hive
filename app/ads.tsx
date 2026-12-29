@@ -6,8 +6,10 @@
 //   - "interstitial": post-Q4 review screen only, dismissible, and only
 //     while !board.premium. Never during a timed question.
 //   - "results": results screen only, only while !board.premium.
-// Premium players never mount this component, so they never load the
-// AdSense script at all.
+// Premium players never mount this component, so no ad unit ever
+// renders for them. (The adsbygoogle.js loader itself lives in the
+// root layout for Google's code-snippet site verification; without a
+// unit pushed here it displays nothing and Auto ads stay off.)
 //
 // Behavior by configuration (see docs-adsense.md):
 //   - Client id + this slot's id set  -> AdSense unit (labeled "Ad").
@@ -17,7 +19,6 @@
 // NEXT_PUBLIC_* values are inlined at build time; changing them in Vercel
 // requires a redeploy.
 
-import Script from "next/script";
 import { useEffect, useRef } from "react";
 import { parseAdsenseSlotId, resolveAdsenseClientId } from "./ads-config";
 
@@ -32,11 +33,6 @@ const SLOT_IDS = {
   results: parseAdsenseSlotId(process.env.NEXT_PUBLIC_ADSENSE_SLOT_RESULTS),
   interstitial: parseAdsenseSlotId(process.env.NEXT_PUBLIC_ADSENSE_SLOT_INTERSTITIAL),
 } as const;
-
-// Set once the AdSense script has loaded in this page session, so a slot
-// mounting later (e.g. results after the interstitial) can push at once
-// instead of waiting for a script load that already happened.
-let adsenseScriptReady = false;
 
 export function AdSlot({ slot }: { slot: "results" | "interstitial" }) {
   const insRef = useRef<HTMLModElement>(null);
@@ -60,16 +56,17 @@ export function AdSlot({ slot }: { slot: "results" | "interstitial" }) {
   }
 
   useEffect(() => {
-    // Script already loaded by an earlier slot this session: fill now.
-    // Otherwise Script's onReady below pushes when it finishes loading.
-    if (adsenseScriptReady) pushAd();
+    // The loader script is in the root layout head; pushing before it
+    // finishes loading just queues the unit in window.adsbygoogle,
+    // which Google drains on load. Only push when this slot is live.
+    if (CLIENT_ID && slotId) pushAd();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!CLIENT_ID || !slotId) {
     // Unconfigured (or this slot not created yet): original house promo.
     return (
-      <aside className={`house-ad ${slot}`} aria-label="Advertisement">
+    <aside className={`house-ad ${slot}`} aria-label="Advertisement">
         <span className="ad-label">Ad</span>
         <p><strong>🐝 Go Premium — $5 once.</strong> Remove ads, unlock the archive and unlimited practice.</p>
       </aside>
@@ -77,23 +74,9 @@ export function AdSlot({ slot }: { slot: "results" | "interstitial" }) {
   }
 
   return (
-    <>
-      {/* next/script dedupes by id, so the two slots share one script tag
-          and dismissing/remounting a slot never loads it twice. */}
-      <Script
-        id="hive-adsense-script"
-        async
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT_ID}`}
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-        onReady={() => {
-          adsenseScriptReady = true;
-          pushAd();
-        }}
-      />
-      <aside className={`house-ad adsense-ad ${slot}`} aria-label="Advertisement">
-        <span className="ad-label">Ad</span>
-        <ins
+    <aside className={`house-ad adsense-ad ${slot}`} aria-label="Advertisement">
+      <span className="ad-label">Ad</span>
+      <ins
           ref={insRef}
           className="adsbygoogle"
           style={{ display: "block" }}
@@ -102,8 +85,7 @@ export function AdSlot({ slot }: { slot: "results" | "interstitial" }) {
           data-ad-format="auto"
           data-full-width-responsive="true"
         />
-      </aside>
-    </>
+    </aside>
   );
 }
 // ===== end Hive ads (Build D) ==============================================
