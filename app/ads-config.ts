@@ -34,6 +34,17 @@ export function parseAdsenseSlotId(raw: string | null | undefined): string | nul
   return value && /^\d{6,}$/.test(value) ? value : null;
 }
 
+/**
+ * The AdSense loader URL for Google's code-snippet site verification.
+ * The root layout includes this script whenever a client id resolves,
+ * even before any ad-unit slot ids exist. Loading it alone does not
+ * enable Auto ads (no enable_page_level_ads anywhere) and shows no ads
+ * until an <ins class="adsbygoogle"> unit is pushed in app/ads.tsx.
+ */
+export function adsenseScriptSrc(clientId: string): string {
+  return `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clientId}`;
+}
+
 /** "ca-pub-123…" -> "pub-123…" (the form ads.txt expects). */
 export function publisherIdFromClientId(clientId: string): string {
   return clientId.replace(/^ca-/, "");
