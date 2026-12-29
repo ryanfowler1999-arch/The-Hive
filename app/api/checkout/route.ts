@@ -5,10 +5,14 @@
 // shows a "coming soon" state — the game works fully unconfigured.
 import { NextRequest, NextResponse } from "next/server";
 import { stripeKey, logStripeError, logStripeFetchError } from "./stripe";
+import { premiumEnabled } from "../../premium-config";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
+  if (!premiumEnabled) {
+    return NextResponse.json({ error: "Premium is not available right now." }, { status: 503 });
+  }
   const key = stripeKey();
   if (!key) {
     return NextResponse.json({ error: "Premium checkout is coming soon." }, { status: 503 });

@@ -6,7 +6,7 @@ export default function Privacy() {
   return (
     <main className="shell legal">
       <h1>Privacy Policy</h1>
-      <p><em>Last updated December 28, 2026.</em></p>
+      <p><em>Last updated December 29, 2026.</em></p>
       <p>The Hive Mind (thehivemind.me) is a daily guessing game. We collect as little as possible:</p>
       <h2>Cookies</h2>
       <ul>
@@ -28,7 +28,7 @@ export default function Privacy() {
         <li>Hive Premium removes ads entirely: for premium players the AdSense script is not loaded and no advertising cookies are set by us.</li>
       </ul>
       <h2>Analytics</h2>
-      <p>We run no analytics of our own. The only third-party script the free game may load is Google AdSense, described above. If that changes, this page will say what is collected before it goes live.</p>
+      <p>We use <strong>Vercel Web Analytics</strong> for aggregate page-view counts. It is cookieless, does not track you across sites, and does not collect personal information — it tells us how many people visited, not who. The only other third-party script the free game may load is Google AdSense, described above.</p>
       <h2>Survey data</h2>
       <p>Some boards use published ProtoQA survey responses (CC BY 4.0). Other boards use estimated answer distributions. Your individual guesses are not published.</p>
       <h2>Contact</h2>

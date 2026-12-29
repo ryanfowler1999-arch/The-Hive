@@ -14,6 +14,7 @@ import {
   type DuelPayload,
 } from "./minigames";
 import { premiumCookieName, verifyPremiumToken } from "./premium";
+import { premiumEnabled } from "../../premium-config";
 import { boardIndexForDate, isArchiveDate, parseMode, type Mode } from "./modes";
 
 export const dynamic = "force-dynamic";
@@ -52,7 +53,9 @@ function isPremium(request: NextRequest): boolean {
 }
 
 function checkoutAvailable(): boolean {
-  return Boolean(process.env.STRIPE_SECRET_KEY);
+  // Premium hidden while ads are down: flag off = no checkout offered,
+  // even though the Stripe key/code remain configured.
+  return premiumEnabled && Boolean(process.env.STRIPE_SECRET_KEY);
 }
 
 // Daily reset is midnight Central (America/Chicago), DST-aware — see daily.ts.
@@ -80,9 +83,11 @@ function resolveContext(
     // otherwise random. The placeholder index here is replaced in GET/POST.
     return { mode, date: "reverse", board: allBoards[0]!, boardIndex: -1, resetsAt: today.resetsAt, premium };
   }
-  if (!premium) {
+  if (premiumEnabled && !premium) {
     return { error: "Archive and unlimited practice are part of Hive Premium.", status: 403 };
   }
+  // Flag off: archive/practice are free for everyone — no paywall trap
+  // while Premium purchase is hidden. Premium cookie still honored.
   if (mode === "archive") {
     if (!isArchiveDate(archiveDate, today.date)) {
       return { error: "Pick a past date within the last two years for the archive.", status: 400 };
@@ -187,6 +192,7 @@ function state(ctx: Context, progress: Progress) {
     serverNow: Date.now(),
     premium: ctx.premium,
     checkoutAvailable: checkoutAvailable(),
+    premiumEnabled,
     last: graded.length ? { guess: graded.at(-1)!.guess, points: graded.at(-1)!.points } : null,
     count: guesses.length,
     prompt: deadline ? ctx.board[guesses.length]?.prompt ?? null : null,

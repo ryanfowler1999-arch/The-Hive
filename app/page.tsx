@@ -5,6 +5,7 @@ import { ArrowLeftRight, ArrowRight, Check, Crown, Hexagon, Share2, Swords, Zap 
 import { HiveWorld, QueenBee, QueenBelowHint } from "./hive-world";
 import { GamesNav } from "./games-nav";
 import { AdSlot } from "./ads"; // Hive ads (Build D) — see app/ads.tsx
+import { premiumEnabled } from "./premium-config";
 import {
   DEPTH_STEPS,
   MAX_DEPTH,
@@ -510,10 +511,12 @@ export default function Home() {
           </nav>
           {premiumNotice && <p className="premium-notice" role="status">{premiumNotice}</p>}
           {board && (
-            <section className="premium-box" aria-label="Hive Premium">
-              {board.premium ? (
+            <section className="premium-box" aria-label={premiumEnabled || board.premium ? "Hive Premium" : "More boards"}>
+              {board.premium || !premiumEnabled ? (
                 <>
-                  <p><strong>👑 Premium active.</strong> Play any past board or practice without limits.</p>
+                  {board.premium
+                    ? <p><strong>👑 Premium active.</strong> Play any past board or practice without limits.</p>
+                    : <p><strong>More boards.</strong> Replay a past day or practice without limits — free while Premium is paused.</p>}
                   <div className="premium-actions">
                     <label>Archive date <input type="date" value={archiveDate} max={new Date(Date.now() - 86400000).toISOString().slice(0, 10)} onChange={event => setArchiveDate(event.target.value)} /></label>
                     <button disabled={!archiveDate} onClick={() => void enterMode("archive", archiveDate)}>Play archive</button>
