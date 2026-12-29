@@ -577,7 +577,7 @@ export default function Home() {
           <span className={`descending-text${lastVerdict && lastVerdict.step === 0 ? " holding" : ""}`}>{lastVerdict && lastVerdict.step === 0 ? "THE HIVE HOLDS ITS BREATH…" : queenReached ? "INTO THE QUEEN’S CHAMBER…" : "DEEPER INTO THE HIVE…"}</span>
         </button>
       )}
-      <footer>New board at midnight Central · <a href="https://github.com/iesl/protoqa-data">Survey data from ProtoQA</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
+      <footer><span>New board at midnight Central</span><nav aria-label="Footer" style={{display:"flex",gap:"1rem",flexWrap:"wrap"}}><a href="/about">About</a><a href="/how-to-play">How to Play</a><a href="/faq">FAQ</a><a href="/articles">Articles</a><a href="/archive-info">Archive</a><a href="https://github.com/iesl/protoqa-data">Survey data from ProtoQA</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></footer>
     </main>
   );
 }
