@@ -102,7 +102,7 @@ disturb the daily one-play state.
 
 ## Hive Rush (`/api/rush`)
 
-60 seconds, prompts drawn without repeats from all 210 (30 boards × 7),
+60 seconds, prompts drawn without repeats from all 700 (100 boards × 7),
 shuffled server-side. Session cookie `hive-rush-v1` holds
 `{promptIds, index, score, streak, bestStreak, correct, endsAt,
 finished, last}`; the client only sees the current prompt text.

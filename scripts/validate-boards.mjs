@@ -1,16 +1,17 @@
-// Validates all 30 boards: integrity + v3 difficulty design (v4 kept every
-// slot's top share while swapping in pop-culture prompts, so the same
-// checks cover it; category mix is documented in docs-estimated-boards-qa.md).
+// Validates all 100 boards: integrity + difficulty design (v4 kept every
+// slot's top share while swapping in pop-culture prompts; the Dec 31, 2026
+// expansion added 70 estimated boards under the same checks; category mix
+// is documented in docs-estimated-boards-qa.md).
 // Run: node --experimental-strip-types scripts/validate-boards.mjs
 //
 // Estimated boards (LLM priors): shares sum to 100, 6-8 clusters, top share
-// 18-38% (flatter than the old 30-65%), top-vs-#2 gap <= 14 so a plausible
+// 19-36% (flatter than the old 30-65%), top-vs-#2 gap <= 14 so a plausible
 // rival always exists, descending shares, generous aliases (>=4/prompt, no
 // label/alias collisions inside a prompt), and a difficulty ramp: top share
 // non-increasing from Q1 to Q7.
 // ProtoQA boards (surveyed counts, sums vary): descending counts, top count
 // <= 45 (no gimmes), >=5 clusters, same ramp.
-// Everywhere: 30 boards x 7 prompts, no duplicate prompts across sources.
+// Everywhere: 100 boards x 7 prompts, no duplicate prompts across sources.
 // (boards.ts itself is not imported: its extensionless imports only resolve
 // under Next/bundler resolution; composition is covered by tsc + build.)
 import { estimatedBoards } from "../app/api/hive/estimated.ts";
@@ -46,8 +47,8 @@ function checkBoard(board, kind, bi) {
       if (sum !== 100) fail(`"${q.prompt}": shares sum ${sum}, want 100`);
       if (q.responses.length < 6 || q.responses.length > 8)
         fail(`"${q.prompt}": ${q.responses.length} clusters, want 6-8`);
-      if (counts[0] < 18 || counts[0] > 38)
-        fail(`"${q.prompt}": top share ${counts[0]} outside 18-38`);
+      if (counts[0] < 19 || counts[0] > 36)
+        fail(`"${q.prompt}": top share ${counts[0]} outside 19-36`);
       if (counts[0] - counts[1] > 14)
         fail(`"${q.prompt}": top-#2 gap ${counts[0] - counts[1]} > 14 (no plausible rival)`);
       const aliasTotal = q.responses.reduce((a, r) => a + r.aliases.length, 0);
@@ -63,7 +64,8 @@ function checkBoard(board, kind, bi) {
 estimatedBoards.forEach((b, i) => checkBoard(b, "estimated", i));
 publishedBoards.forEach((b, i) => checkBoard(b, "protoqa", i));
 const totalBoards = estimatedBoards.length + publishedBoards.length;
-if (totalBoards !== 30) fail(`estimated + protoqa = ${totalBoards} boards, want 30`);
+if (totalBoards !== 100) fail(`estimated + protoqa = ${totalBoards} boards, want 100`);
+if (estimatedBoards.length !== 97) fail(`estimated = ${estimatedBoards.length} boards, want 97`);
 
 const stats = (boards) => {
   const tops = boards.flat().map((q) => q.responses[0].count);

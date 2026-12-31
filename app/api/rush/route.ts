@@ -7,8 +7,8 @@ import { premiumCookieName, verifyPremiumToken } from "../hive/premium";
 
 export const dynamic = "force-dynamic";
 
-// Hive Rush: 60 seconds, prompts drawn without repeats from all 210
-// (30 boards x 7). The whole session lives in one signed httpOnly cookie;
+// Hive Rush: 60 seconds, prompts drawn without repeats from all 700
+// (100 boards x 7). The whole session lives in one signed httpOnly cookie;
 // the client only ever sees the current prompt text, never answer lists.
 // After answering it learns that prompt's matched/top labels (in `last`)
 // so it can show a verdict — nothing about upcoming prompts leaks.

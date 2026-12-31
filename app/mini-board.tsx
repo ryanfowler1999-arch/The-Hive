@@ -58,6 +58,7 @@ export type DuelChallenger = {
 export type MiniBoardState = {
   mode: "reverse" | "duel";
   date: string;
+  boardIndex: number;
   count: number;
   maxPoints: number;
   deadline: number | null;
@@ -203,6 +204,7 @@ export function MiniBoard(props: MiniBoardProps) {
             mode,
             ...(mode === "duel" ? { token } : {}),
             date: current.date,
+            boardIndex: current.boardIndex,
             index: current.count,
             action,
             guess: entry,

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ctDay } from "../app/api/hive/daily.ts";
-import { boardIndexForDate, dayIndexForDate } from "../app/api/hive/modes.ts";
+import { boardIndexForDate, dailyBoardIndexForDate, dayIndexForDate } from "../app/api/hive/modes.ts";
 
 const utc = (s) => Date.parse(s);
 
@@ -94,5 +94,46 @@ test("consecutive days never repeat, incl. cycle and DST boundaries", () => {
                         ["2027-11-06", "2027-11-07"], ["2027-11-07", "2027-11-08"]]) {
     assert.notEqual(
       boardIndexForDate(a, BOARD_COUNT), boardIndexForDate(b, BOARD_COUNT), `${a} vs ${b}`);
+  }
+});
+
+// --- Dec 31, 2026 expansion: 30 -> 100 boards, today changes too ---
+test("pre-expansion dates keep the legacy 30-board mapping", () => {
+  for (const date of ["2026-12-28", "2026-12-29", "2026-12-30", "2026-06-15", "2025-12-31"]) {
+    assert.equal(dailyBoardIndexForDate(date, 100), boardIndexForDate(date, 30), date);
+    assert.ok(dailyBoardIndexForDate(date, 100) < 30, date);
+  }
+});
+
+test("Dec 31, 2026 is a brand-new board, not the legacy repeat", () => {
+  const dec31 = dailyBoardIndexForDate("2026-12-31", 100);
+  assert.ok(dec31 >= 30, `Dec 31 board ${dec31} should be an expansion board`);
+  assert.notEqual(dec31, boardIndexForDate("2026-12-31", 30)); // legacy was 26
+  assert.notEqual(dec31, dailyBoardIndexForDate("2026-12-30", 100));
+  assert.notEqual(dec31, dailyBoardIndexForDate("2027-01-01", 100));
+});
+
+test("first 70 expansion days are all new boards, legacy returns after", () => {
+  const start = dayIndexForDate("2026-12-31");
+  const firstCycle = Array.from({ length: 100 }, (_, i) =>
+    dailyBoardIndexForDate(dateForDayIndex(start + i), 100));
+  assert.equal(new Set(firstCycle).size, 100);
+  assert.ok(firstCycle.slice(0, 70).every((b) => b >= 30));
+  assert.ok(firstCycle.slice(70).every((b) => b < 30));
+});
+
+test("no board repeats within any 100-day expansion cycle", () => {
+  const start = dayIndexForDate("2026-12-31");
+  for (const cycle of [0, 1, 2, 5]) {
+    const boards = Array.from({ length: 100 }, (_, i) =>
+      dailyBoardIndexForDate(dateForDayIndex(start + cycle * 100 + i), 100));
+    assert.equal(new Set(boards).size, 100, `cycle ${cycle}`);
+  }
+  // Consecutive days never repeat across cycle boundaries either.
+  let previous = dailyBoardIndexForDate("2026-12-31", 100);
+  for (let i = 1; i <= 400; i++) {
+    const board = dailyBoardIndexForDate(dateForDayIndex(start + i), 100);
+    assert.notEqual(board, previous, dateForDayIndex(start + i));
+    previous = board;
   }
 });

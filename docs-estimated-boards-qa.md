@@ -1,4 +1,39 @@
-# Boards — QA notes (v4 pop-culture pass, Dec 28, 2026)
+# Boards — QA notes
+
+## 100-board expansion (Dec 31, 2026)
+
+Ryan reported repeats ("the hive mind is doing repeats. I want every
+single day to be new material") and asked for that day's board to change
+too. The pool grew from 30 boards / 210 prompts to **100 boards / 700
+unique prompts**: 70 new LLM-estimated boards (490 prompts, generated in
+7 themed batches, cross-checked for duplicate/near-duplicate prompts
+against the existing 210 and each other — 12 near-duplicates replaced —
+then interleaved across boards so no daily board is single-theme).
+
+- New prompts: exactly 3 pop prompts per generated board
+  (celebrities/sports/movies-TV/music/games/current-life), keeping the
+  overall mix at ~43% pop (301/700), rest everyday/food/travel/work/
+  school/tech/home. Evergreen, no politics.
+- Difficulty unchanged: estimated top share 19-36% (mean 27.7), 6-8
+  clusters summing to 100, top-vs-#2 gap <= 14, >= 4 aliases per prompt,
+  top share non-increasing Q1->Q7 on every board. Distributions are
+  LLM-estimated priors, not surveyed responses.
+- Transition (`app/api/hive/modes.ts`): dates before Dec 31, 2026 keep
+  the legacy 30-board mapping exactly (archive/duel history preserved,
+  legacy boards frozen at indices 0-29). From Dec 31, 2026, 100-day
+  seeded-permutation cycles anchored at Dec 31 serve every board exactly
+  once per cycle — no repeat within 100 days. The first cycle serves the
+  70 new boards first (Dec 31 itself is a new board, index 56, replacing
+  the legacy board 26 midday), legacy boards last.
+- Progress safety: a saved progress cookie whose boardIndex no longer
+  matches the date's board is reset rather than graded against the new
+  board, and guess POSTs must carry the current boardIndex (stale tabs
+  get the "board changed" 409 with fresh state).
+
+Validator: `100 boards (97 estimated + 3 ProtoQA), 700 unique prompts;
+estimated top 19-36, mean 27.7; ProtoQA top 19-40, mean 31.1 — boards OK`.
+
+## v4 pop-culture pass (Dec 28, 2026)
 
 ## Why v4
 Ryan's verdict on v3: questions "a bit odd, not super easy" — he asked for

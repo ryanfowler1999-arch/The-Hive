@@ -29,6 +29,7 @@ type Board = {
   premium: boolean;
   checkoutAvailable: boolean;
   date: string;
+  boardIndex: number;
   resetsAt: number;
   count: number;
   maxPoints: number;
@@ -298,7 +299,7 @@ export default function Home() {
       const response = await fetch("/api/hive", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, guess: entry, date: board.date, archiveDate: board.mode === "archive" ? board.date : undefined, mode: board.mode, index: board.count }),
+        body: JSON.stringify({ action, guess: entry, date: board.date, boardIndex: board.boardIndex, archiveDate: board.mode === "archive" ? board.date : undefined, mode: board.mode, index: board.count }),
       });
       const data = await response.json();
       if (!response.ok && response.status !== 409) throw new Error(data.error);
@@ -434,6 +435,7 @@ export default function Home() {
           action: "createDuel",
           mode: board.mode,
           date: board.date,
+          boardIndex: board.boardIndex,
           ...(board.mode === "archive" ? { archiveDate: board.date } : {}),
           ...(challengeName.trim() ? { name: challengeName.trim() } : {}),
         }),
