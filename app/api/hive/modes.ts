@@ -34,10 +34,10 @@ function hash32(x: number): number {
   return x >>> 0;
 }
 
-function rawPermutation(cycle: number, attempt: number, boardCount: number): number[] {
+function rawPermutation(cycle: number, attempt: number, boardCount: number, salt = 0): number[] {
   const order = Array.from({ length: boardCount }, (_, i) => i);
   let state = hash32(
-    Math.imul(cycle, 0x9e3779b1) ^ Math.imul(attempt, 0x85ebca6b) ^ 0x27d4eb2f,
+    Math.imul(cycle, 0x9e3779b1) ^ Math.imul(attempt, 0x85ebca6b) ^ 0x27d4eb2f ^ salt,
   );
   const random = () => {
     state = (state + 0x6d2b79f5) >>> 0;
@@ -58,14 +58,14 @@ function rawPermutation(cycle: number, attempt: number, boardCount: number): num
 // day, each a 30-element shuffle, so this is sub-millisecond after warm-up.
 const permutationCache = new Map<string, number[]>();
 
-function cyclePermutation(cycle: number, boardCount: number): number[] {
-  const key = `${boardCount}:${cycle}`;
+function cyclePermutation(cycle: number, boardCount: number, salt = 0): number[] {
+  const key = `${boardCount}:${salt}:${cycle}`;
   const cached = permutationCache.get(key);
   if (cached) return cached;
   let previous: number[] | null = null;
-  let current: number[] = rawPermutation(cycle, 0, boardCount);
+  let current: number[] = rawPermutation(cycle, 0, boardCount, salt);
   for (let c = 0; c <= cycle; c++) {
-    const cKey = `${boardCount}:${c}`;
+    const cKey = `${boardCount}:${salt}:${c}`;
     const hit = permutationCache.get(cKey);
     if (hit) {
       previous = hit;
@@ -74,7 +74,7 @@ function cyclePermutation(cycle: number, boardCount: number): number[] {
     }
     const tail = new Set(previous?.slice(-3) ?? []);
     for (let attempt = 0; attempt < 1000; attempt++) {
-      current = rawPermutation(c, attempt, boardCount);
+      current = rawPermutation(c, attempt, boardCount, salt);
       if (!current.slice(0, 3).some((board) => tail.has(board))) break;
     }
     permutationCache.set(cKey, current);
@@ -93,6 +93,55 @@ export function boardIndexForDate(date: string, boardCount: number): number {
     ? cyclePermutation(cycle, boardCount)
     : rawPermutation(cycle, 0, boardCount);
   return order[offset]!;
+}
+
+// --- 100-board expansion transition (Dec 31, 2026) ---
+// Ryan reported repeats on Dec 31 and asked for new material every day,
+// including changing that day's board midday. Dates before Dec 31, 2026
+// keep the legacy 30-board mapping exactly (archive/duel history is
+// preserved; legacy boards occupy indices 0..29 in boards.ts). From
+// Dec 31, 2026 onward, dates run in 100-day cycles anchored at Dec 31:
+// each cycle is a seeded permutation of all 100 boards, so no board (and
+// therefore no prompt) repeats within 100 days, and cycle heads avoid the
+// previous cycle's tail. The first cycle is partitioned so its first 70
+// days are the brand-new boards (indices >= 30) and the legacy 30 come
+// last — Dec 31 itself is a new board, and no legacy board resurfaces
+// until it has been out of rotation for over two months.
+export const EXPANSION_DATE = "2026-12-31";
+export const LEGACY_BOARD_COUNT = 30;
+const EXPANSION_SALT = 0x5eed100;
+
+function expansionCyclePermutation(cycle: number, boardCount: number): number[] {
+  const key = `expansion:${boardCount}:${cycle}`;
+  const cached = permutationCache.get(key);
+  if (cached) return cached;
+  let previous: number[] | null = null;
+  let current: number[] = [];
+  for (let c = 0; c <= cycle; c++) {
+    const cKey = `expansion:${boardCount}:${c}`;
+    const hit = permutationCache.get(cKey);
+    if (hit) { previous = hit; current = hit; continue; }
+    const tail = new Set(previous?.slice(-3) ?? []);
+    for (let attempt = 0; attempt < 1000; attempt++) {
+      const raw = rawPermutation(c, attempt, boardCount, EXPANSION_SALT);
+      current = c === 0
+        ? [...raw.filter((b) => b >= LEGACY_BOARD_COUNT),
+           ...raw.filter((b) => b < LEGACY_BOARD_COUNT)]
+        : raw;
+      if (!current.slice(0, 3).some((board) => tail.has(board))) break;
+    }
+    permutationCache.set(cKey, current);
+    previous = current;
+  }
+  return current;
+}
+
+/** Board for a calendar date across the Dec 31, 2026 expansion. */
+export function dailyBoardIndexForDate(date: string, boardCount: number): number {
+  if (date < EXPANSION_DATE) return boardIndexForDate(date, LEGACY_BOARD_COUNT);
+  const offset = dayIndexForDate(date) - dayIndexForDate(EXPANSION_DATE);
+  const cycle = Math.floor(offset / boardCount);
+  return expansionCyclePermutation(cycle, boardCount)[offset - cycle * boardCount]!;
 }
 
 // Archive = a real past date (not today, not future), within the last ~2 years.

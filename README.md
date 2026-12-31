@@ -10,7 +10,7 @@ For Vercel, keep `HIVE_GAME_SECRET` in the Preview and Production environment va
 
 ## Survey data and scoring
 
-Three of the 30 boards (21 prompts, interleaved in the rotation) use response counts from the crowdsourced development split of [ProtoQA](https://github.com/iesl/protoqa-data), by Michael Boratko, Xiang Lorraine Li, Rajarshi Das, Tim O'Gorman, Dan Le, and Andrew McCallum. Source revision c6c5696cd0cc18d990499a431c2923cef8003104. See [ProtoQA: A Question Answering Dataset for Prototypical Common-Sense Reasoning](https://arxiv.org/abs/2005.00771). Licensed under Creative Commons Attribution 4.0 International. See PROTOQA-LICENSE.txt.
+Three of the 100 boards (21 prompts, interleaved in the legacy rotation) use response counts from the crowdsourced development split of [ProtoQA](https://github.com/iesl/protoqa-data), by Michael Boratko, Xiang Lorraine Li, Rajarshi Das, Tim O'Gorman, Dan Le, and Andrew McCallum. Source revision c6c5696cd0cc18d990499a431c2923cef8003104. See [ProtoQA: A Question Answering Dataset for Prototypical Common-Sense Reasoning](https://arxiv.org/abs/2005.00771). Licensed under Creative Commons Attribution 4.0 International. See PROTOQA-LICENSE.txt.
 
 Adaptations: selected the hardest, cleanest subset of the prompts (v3 difficulty pass — gimme prompts with 47-87% top answers dropped, survivors regrouped into boards that ramp medium to hardest), corrected one article, chose display labels from the most frequent response text in each published answer cluster, and ordered clusters by published count with alphabetical tie-breaking. Percentages use the sum of included cluster counts for each question. The responses are from the published survey.
 
@@ -20,9 +20,12 @@ Depth movement (`app/api/hive/depth.ts`): each verdict also moves the camera dow
 
 ## Boards
 
-30 boards rotate daily (midnight Central): 27 LLM-estimated boards
-(`app/api/hive/estimated.ts`, 189 prompts) with the 3 curated ProtoQA
-survey boards interleaved at positions 7, 17, and 27. Every board ramps
+100 boards rotate daily (midnight Central): 97 LLM-estimated boards
+(`app/api/hive/estimated.ts`, 679 prompts) plus the 3 curated ProtoQA
+survey boards. Dates before Dec 31, 2026 keep the legacy 30-board mapping
+(ProtoQA interleaved at positions 7, 17, and 27); from Dec 31, 2026 the
+rotation runs in 100-day seeded-permutation cycles with no board repeat,
+serving the 70 new boards first. Every board ramps
 medium to hardest across its seven questions (top-answer share
 non-increasing; estimated tops 19-36%).
 Estimated counts are percentage-share priors, not surveyed responses —

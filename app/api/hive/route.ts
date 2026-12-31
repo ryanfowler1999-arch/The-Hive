@@ -15,7 +15,7 @@ import {
 } from "./minigames";
 import { premiumCookieName, verifyPremiumToken } from "./premium";
 import { premiumEnabled } from "../../premium-config";
-import { boardIndexForDate, isArchiveDate, parseMode, type Mode } from "./modes";
+import { dailyBoardIndexForDate, isArchiveDate, parseMode, type Mode } from "./modes";
 
 export const dynamic = "force-dynamic";
 
@@ -69,13 +69,13 @@ function resolveContext(
   const premium = isPremium(request);
   const today = ctDay(Date.now());
   if (mode === "daily") {
-    const boardIndex = boardIndexForDate(today.date, allBoards.length);
+    const boardIndex = dailyBoardIndexForDate(today.date, allBoards.length);
     return { mode, date: today.date, board: allBoards[boardIndex]!, boardIndex, resetsAt: today.resetsAt, premium };
   }
   if (mode === "duel") {
     const duel = verifyDuelToken(secret(), typeof token === "string" ? token : null);
     if (!duel) return { error: "That duel link is invalid or has been tampered with.", status: 400 };
-    const boardIndex = boardIndexForDate(duel.date, allBoards.length);
+    const boardIndex = dailyBoardIndexForDate(duel.date, allBoards.length);
     return { mode, date: duel.date, board: allBoards[boardIndex]!, boardIndex, resetsAt: today.resetsAt, premium, duel };
   }
   if (mode === "reverse") {
@@ -92,7 +92,7 @@ function resolveContext(
     if (!isArchiveDate(archiveDate, today.date)) {
       return { error: "Pick a past date within the last two years for the archive.", status: 400 };
     }
-    const boardIndex = boardIndexForDate(archiveDate, allBoards.length);
+    const boardIndex = dailyBoardIndexForDate(archiveDate, allBoards.length);
     return { mode, date: archiveDate, board: allBoards[boardIndex]!, boardIndex, resetsAt: today.resetsAt, premium };
   }
   // Practice: board chosen by the practice cookie if present (see
@@ -118,6 +118,12 @@ function readSaved(request: NextRequest, mode: Mode): Saved | null {
 function progressFor(request: NextRequest, ctx: Context): Progress {
   const saved = readSaved(request, ctx.mode);
   if (!saved || saved.date !== ctx.date) return { guesses: [], deadline: null };
+  // Board changed under the same date (the Dec 31, 2026 expansion swapped
+  // that day's board midday): guesses made against the old board must not
+  // be graded against the new one — reset today instead.
+  if (typeof saved.boardIndex === "number" && saved.boardIndex !== ctx.boardIndex) {
+    return { guesses: [], deadline: null };
+  }
   // A different duel resets even on the same board date; the same duel
   // link resumes where it left off.
   if (ctx.mode === "duel" && saved.duelKey !== duelKey(ctx.duel!)) {
@@ -238,7 +244,8 @@ function createDuel(request: NextRequest, body: Record<string, unknown>) {
   }
   const ctx = resolveContext(request, mode, body?.archiveDate ?? body?.date, body?.token);
   if ("error" in ctx) return contextError(request, ctx);
-  if (body?.date !== undefined && body.date !== ctx.date) {
+  if ((body?.date !== undefined && body.date !== ctx.date) ||
+      (body?.boardIndex !== undefined && body.boardIndex !== ctx.boardIndex)) {
     return response({ ...state(ctx, progressFor(request, ctx)), error: "The board changed. Your progress is up to date." }, 409);
   }
   const progress = progressFor(request, ctx);
@@ -281,7 +288,8 @@ export async function POST(request: NextRequest) {
   }
   const progress = progressFor(request, ctx);
   const { guesses, deadline } = progress;
-  if (body?.date !== ctx.date || body.index !== guesses.length || guesses.length >= ctx.board.length) {
+  if (body?.date !== ctx.date || body.boardIndex !== ctx.boardIndex ||
+      body.index !== guesses.length || guesses.length >= ctx.board.length) {
     return response({ ...state(ctx, progress), error: "The board changed. Your progress is up to date." }, 409);
   }
   if (body.action === "start") {
